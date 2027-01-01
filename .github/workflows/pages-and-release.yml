@@ -28,7 +28,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Run unit tests & type check
         run: npm test && npm run lint
@@ -37,6 +37,7 @@ jobs:
         run: node scripts/package-releases.mjs
 
       - name: Upload GitHub Pages artifact (Android & iOS PWA)
+        if: github.event.repository.private == false && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-pages-artifact@v3
         with:
           path: pwa-app
@@ -53,7 +54,9 @@ jobs:
             releases/chrome-extension-v2_android.zip
 
   deploy-pages:
-    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    # GitHub Pages on Free plans only works for Public repositories with Pages enabled
+    # under Settings -> Pages -> Source: GitHub Actions.
+    if: github.event.repository.private == false && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
     needs: build-and-package
     runs-on: ubuntu-latest
     environment:
