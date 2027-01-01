@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "OS New Tab",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Multi-page new tab workspace with smooth swipe navigation, independent per-page themes, Arabic/English support, customizable link behavior, and Ctrl+K Quick Launcher.",
   "icons": {
     "16": "icons/icon-16.png",

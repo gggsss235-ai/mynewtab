@@ -12,10 +12,24 @@ if (
 ) {
   window.addEventListener('load', () => {
     const swUrl = import.meta.env.DEV ? './dev-sw.js?dev-sw' : './sw.js';
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloadedForUpdate = false;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloadedForUpdate) return;
+      reloadedForUpdate = true;
+      window.location.reload();
+    });
+
     navigator.serviceWorker
       .register(swUrl, {
         type: import.meta.env.DEV ? 'module' : 'classic',
         scope: './',
+      })
+      .then((reg) => {
+        reg.update().catch(() => {
+          // Ignore transient update check failures offline
+        });
       })
       .catch(() => {
         // Ignore SW registration errors in restricted previews

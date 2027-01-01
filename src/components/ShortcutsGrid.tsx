@@ -25,6 +25,7 @@ function ShortcutTile({
   deleteLabel,
   isDragging,
   isDragOver,
+  canDragReorder,
   onEdit,
   onDelete,
   onDragStart,
@@ -42,6 +43,7 @@ function ShortcutTile({
   deleteLabel: string;
   isDragging: boolean;
   isDragOver: boolean;
+  canDragReorder: boolean;
   onEdit: () => void;
   onDelete: () => void;
   onDragStart: (e: DragEvent) => void;
@@ -58,7 +60,7 @@ function ShortcutTile({
     <div
       data-shortcut-card="true"
       data-index={index}
-      draggable
+      draggable={canDragReorder}
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
@@ -158,6 +160,11 @@ export function ShortcutsGrid({
 }: ShortcutsGridProps) {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [overIndex, setOverIndex] = useState<number | null>(null);
+  const [canDragReorder] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      : true,
+  );
   const isLight = page.theme.mode === 'light';
   const t = getTranslations(language);
   const pageTitle = getLocalizedPageName(page, language);
@@ -228,6 +235,7 @@ export function ShortcutsGrid({
               deleteLabel={t.deleteShortcutLabel(shortcut.title)}
               isDragging={dragIndex === index}
               isDragOver={overIndex === index && dragIndex !== index}
+              canDragReorder={canDragReorder}
               onEdit={() => onEditShortcut(page.id, shortcut)}
               onDelete={() => onDeleteShortcut(page.id, shortcut.id)}
               onDragStart={(e) => {

@@ -13,6 +13,7 @@ import {
   createDefaultWorkspace,
   LEGACY_BG_KEY,
   LEGACY_SHORTCUTS_KEY,
+  OLD_WORKSPACE_STORAGE_KEY,
   WORKSPACE_STORAGE_KEY,
 } from './data/defaults';
 import { getThemePreset } from './data/themes';
@@ -42,11 +43,11 @@ import {
 
 function loadInitialWorkspace(): WorkspaceState {
   try {
-    return migrateOrLoadState(
-      window.localStorage.getItem(WORKSPACE_STORAGE_KEY),
-      window.localStorage.getItem(LEGACY_SHORTCUTS_KEY),
-      window.localStorage.getItem(LEGACY_BG_KEY),
-    );
+    // Purge legacy keys from earlier versions so stale personal sites never leak back
+    window.localStorage.removeItem(OLD_WORKSPACE_STORAGE_KEY);
+    window.localStorage.removeItem(LEGACY_SHORTCUTS_KEY);
+    window.localStorage.removeItem(LEGACY_BG_KEY);
+    return migrateOrLoadState(window.localStorage.getItem(WORKSPACE_STORAGE_KEY));
   } catch {
     return migrateOrLoadState(null);
   }
@@ -94,10 +95,23 @@ export default function App() {
     pointerId: number;
     startX: number;
     startY: number;
+    sampleX: number;
+    sampleTime: number;
     lastX: number;
     lastTime: number;
     lockedAxis: 'none' | 'x' | 'y';
   } | null>(null);
+  const touchSessionRef = useRef<{
+    startX: number;
+    startY: number;
+    sampleX: number;
+    sampleTime: number;
+    lastX: number;
+    lastTime: number;
+    lockedAxis: 'none' | 'x' | 'y';
+  } | null>(null);
+  const suppressClickRef = useRef(false);
+  const suppressClickTimerRef = useRef<number | null>(null);
 
   const activeIndex = useMemo(() => {
     const idx = workspace.pages.findIndex((p) => p.id === workspace.activePageId);
@@ -204,10 +218,168 @@ export default function App() {
     }
   }
 
-  // Pointer drag swipe (touch + mouse on empty workspace background)
+  // Keep fresh swipe parameters inside refs for native passive:false touch listeners
+  const swipeStateRef = useRef({
+    activeIndex,
+    pageCount: workspace.pages.length,
+    isRtl,
+    anyModalOpen,
+    goToIndex,
+  });
+  swipeStateRef.current = {
+    activeIndex,
+    pageCount: workspace.pages.length,
+    isRtl,
+    anyModalOpen,
+    goToIndex,
+  };
+
+  // Native mobile touch swipe anywhere on viewport (including starting on shortcut cards)
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    function clearSuppressTimer() {
+      if (suppressClickTimerRef.current !== null) {
+        window.clearTimeout(suppressClickTimerRef.current);
+        suppressClickTimerRef.current = null;
+      }
+    }
+
+    function scheduleSuppressReset() {
+      clearSuppressTimer();
+      suppressClickTimerRef.current = window.setTimeout(() => {
+        suppressClickRef.current = false;
+        suppressClickTimerRef.current = null;
+      }, 320);
+    }
+
+    function onTouchStart(e: TouchEvent) {
+      clearSuppressTimer();
+      suppressClickRef.current = false;
+
+      const { anyModalOpen: modalOpen, pageCount } = swipeStateRef.current;
+      if (modalOpen || pageCount <= 1 || e.touches.length !== 1) return;
+
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('input, select, textarea, [data-no-swipe="true"]')) {
+        return;
+      }
+
+      const touch = e.touches[0];
+      const now = performance.now();
+      touchSessionRef.current = {
+        startX: touch.clientX,
+        startY: touch.clientY,
+        sampleX: touch.clientX,
+        sampleTime: now,
+        lastX: touch.clientX,
+        lastTime: now,
+        lockedAxis: 'none',
+      };
+    }
+
+    function onTouchMove(e: TouchEvent) {
+      const session = touchSessionRef.current;
+      if (!session || e.touches.length !== 1) return;
+
+      const touch = e.touches[0];
+      const deltaX = touch.clientX - session.startX;
+      const deltaY = touch.clientY - session.startY;
+      const { activeIndex: curIdx, pageCount, isRtl: rtl } = swipeStateRef.current;
+
+      if (session.lockedAxis === 'none') {
+        if (Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY) * 1.1) {
+          session.lockedAxis = 'x';
+          suppressClickRef.current = true;
+          setIsDragging(true);
+        } else if (Math.abs(deltaY) > 8) {
+          session.lockedAxis = 'y';
+          return;
+        } else {
+          return;
+        }
+      }
+
+      if (session.lockedAxis !== 'x') return;
+
+      if (e.cancelable) {
+        e.preventDefault();
+      }
+
+      const now = performance.now();
+      if (now - session.lastTime >= 35) {
+        session.sampleX = session.lastX;
+        session.sampleTime = session.lastTime;
+      }
+      session.lastX = touch.clientX;
+      session.lastTime = now;
+      setDragOffsetPx(computeRubberBandOffset(deltaX, curIdx, pageCount, rtl));
+    }
+
+    function finishTouch(e: TouchEvent, cancelled = false) {
+      const session = touchSessionRef.current;
+      if (!session) return;
+
+      if (session.lockedAxis === 'x') {
+        const touch = e.changedTouches[0];
+        const endX = touch ? touch.clientX : session.lastX;
+        const deltaX = endX - session.startX;
+        const dt = Math.max(16, performance.now() - session.sampleTime);
+        const velocityX = (endX - session.sampleX) / dt;
+        const width = viewportRef.current?.clientWidth || window.innerWidth;
+        const {
+          activeIndex: curIdx,
+          pageCount,
+          isRtl: rtl,
+          goToIndex: jump,
+        } = swipeStateRef.current;
+
+        if (!cancelled) {
+          const nextIndex = computeSwipeTargetIndex({
+            currentIndex: curIdx,
+            pageCount,
+            deltaX,
+            velocityX,
+            containerWidth: width,
+            isRtl: rtl,
+          });
+          jump(nextIndex);
+        }
+        scheduleSuppressReset();
+      }
+
+      touchSessionRef.current = null;
+      setIsDragging(false);
+      setDragOffsetPx(0);
+    }
+
+    function onTouchEnd(e: TouchEvent) {
+      finishTouch(e, false);
+    }
+
+    function onTouchCancel(e: TouchEvent) {
+      finishTouch(e, true);
+    }
+
+    viewport.addEventListener('touchstart', onTouchStart, { passive: true });
+    viewport.addEventListener('touchmove', onTouchMove, { passive: false });
+    viewport.addEventListener('touchend', onTouchEnd, { passive: true });
+    viewport.addEventListener('touchcancel', onTouchCancel, { passive: true });
+
+    return () => {
+      clearSuppressTimer();
+      viewport.removeEventListener('touchstart', onTouchStart);
+      viewport.removeEventListener('touchmove', onTouchMove);
+      viewport.removeEventListener('touchend', onTouchEnd);
+      viewport.removeEventListener('touchcancel', onTouchCancel);
+    };
+  }, []);
+
+  // Mouse drag swipe on empty workspace background (touch is handled natively above)
   function handlePointerDown(e: ReactPointerEvent<HTMLDivElement>) {
     if (anyModalOpen || workspace.pages.length <= 1) return;
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
 
     const target = e.target as HTMLElement | null;
     if (
@@ -216,12 +388,15 @@ export default function App() {
       return;
     }
 
+    const now = performance.now();
     swipeSessionRef.current = {
       pointerId: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
+      sampleX: e.clientX,
+      sampleTime: now,
       lastX: e.clientX,
-      lastTime: performance.now(),
+      lastTime: now,
       lockedAxis: 'none',
     };
   }
@@ -252,8 +427,13 @@ export default function App() {
 
     if (session.lockedAxis !== 'x') return;
 
+    const now = performance.now();
+    if (now - session.lastTime >= 35) {
+      session.sampleX = session.lastX;
+      session.sampleTime = session.lastTime;
+    }
     session.lastX = e.clientX;
-    session.lastTime = performance.now();
+    session.lastTime = now;
     setDragOffsetPx(computeRubberBandOffset(deltaX, activeIndex, workspace.pages.length, isRtl));
   }
 
@@ -263,8 +443,8 @@ export default function App() {
 
     if (session.lockedAxis === 'x') {
       const deltaX = e.clientX - session.startX;
-      const elapsed = Math.max(16, performance.now() - session.lastTime + 40);
-      const velocityX = deltaX / Math.max(elapsed, 80);
+      const dt = Math.max(16, performance.now() - session.sampleTime);
+      const velocityX = (e.clientX - session.sampleX) / dt;
       const width = viewportRef.current?.clientWidth || window.innerWidth;
 
       const nextIndex = computeSwipeTargetIndex({
@@ -464,6 +644,13 @@ export default function App() {
         dir={isRtl ? 'rtl' : 'ltr'}
         data-testid="swipe-viewport"
         onWheel={handleWheel}
+        onClickCapture={(e) => {
+          if (suppressClickRef.current) {
+            e.preventDefault();
+            e.stopPropagation();
+            suppressClickRef.current = false;
+          }
+        }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finishPointerSwipe}
@@ -477,7 +664,7 @@ export default function App() {
           className={`flex h-full will-change-transform ${
             isDragging
               ? ''
-              : 'swipe-track-transition transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]'
+              : 'swipe-track-transition transition-transform duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
           }`}
           style={{
             transform: `translate3d(calc(${trackOffsetPercent}% + ${dragOffsetPx}px), 0, 0)`,
@@ -490,7 +677,7 @@ export default function App() {
               role="tabpanel"
               aria-label={getLocalizedPageName(page, settings.language)}
               aria-hidden={idx !== activeIndex}
-              className="w-full h-full shrink-0 overflow-y-auto os-scroll pt-[96px] sm:pt-[118px] pb-[124px] px-4 sm:px-10 cursor-auto"
+              className="w-full h-full shrink-0 overflow-y-auto overflow-x-hidden touch-pan-y os-scroll pt-[96px] sm:pt-[118px] pb-[124px] px-4 sm:px-10 cursor-auto"
             >
               <ShortcutsGrid
                 page={page}

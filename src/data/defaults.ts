@@ -2,7 +2,8 @@ import type { AppSettings, Shortcut, WorkspaceState } from '../types';
 import { createThemeFromPreset } from './themes';
 
 export const WORKSPACE_VERSION = 2;
-export const WORKSPACE_STORAGE_KEY = 'os_new_tab_workspace_v1';
+export const WORKSPACE_STORAGE_KEY = 'os_new_tab_workspace_v2';
+export const OLD_WORKSPACE_STORAGE_KEY = 'os_new_tab_workspace_v1';
 export const LEGACY_SHORTCUTS_KEY = 'modern_os_shortcuts';
 export const LEGACY_BG_KEY = 'modern_os_custom_bg';
 
