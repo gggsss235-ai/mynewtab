@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar (Transparent Container) -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <div class="glass-pill">
+        <span class="system-time" id="systemTime">12:00 PM Fri, Oct 30</span>
+      </div>
+    </div>
+
+    <!-- Centered Search with Integrated AI Button -->
+    <div class="nav-center">
+      <form id="searchForm" class="search-container">
+        <!-- Standard Google Search Icon -->
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search Google or enter URL..."
+          autocomplete="off"
+          autofocus
+        >
+
+        <!-- Dedicated AI Search Button -->
+        <button
+          type="button"
+          id="aiSearchBtn"
+          class="ai-search-btn"
+          title="Google AI Search"
+          aria-label="Google AI Search"
+        >
+          <svg class="ai-sparkle-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"></path>
+            <path d="M19 18.5L17.8 14.8L14 13.5L17.8 12.2L19 8.5L20.2 12.2L24 13.5L20.2 14.8L19 18.5Z"></path>
+          </svg>
+          <span class="ai-btn-text">AI</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Top-Right Quick Links -->
+    <div class="nav-right">
+      <button type="button" class="glass-nav-btn icon-link-btn" id="bgSettingsBtn" title="Change Background Image" aria-label="Change Background Image">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+      </button>
+      <a href="https://mail.google.com" class="glass-nav-btn nav-link" title="Gmail" target="_blank" rel="noopener">Gmail</a>
+      <a href="https://images.google.com" class="glass-nav-btn nav-link" title="Images" target="_blank" rel="noopener">Images</a>
+      <a href="https://about.google/products/" class="glass-nav-btn icon-link" title="Google Apps" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <rect x="3" y="3" width="4" height="4" rx="1"></rect>
+          <rect x="10" y="3" width="4" height="4" rx="1"></rect>
+          <rect x="17" y="3" width="4" height="4" rx="1"></rect>
+          <rect x="3" y="10" width="4" height="4" rx="1"></rect>
+          <rect x="10" y="10" width="4" height="4" rx="1"></rect>
+          <rect x="17" y="10" width="4" height="4" rx="1"></rect>
+          <rect x="3" y="17" width="4" height="4" rx="1"></rect>
+          <rect x="10" y="17" width="4" height="4" rx="1"></rect>
+          <rect x="17" y="17" width="4" height="4" rx="1"></rect>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Desktop Icon Grid -->
+  <main class="desktop-workspace">
+    <div class="shortcuts-grid" id="shortcutsGrid"></div>
+  </main>
+
+  <!-- Bottom Left OS New Tab Link -->
+  <footer class="bottom-footer">
+    <a href="#" class="footer-os-link">OS New Tab</a>
+  </footer>
+
+  <!-- Add / Edit Shortcut Modal -->
+  <div class="modal-overlay" id="shortcutModal">
+    <div class="modal-card">
+      <h3 id="modalTitle">Add Shortcut</h3>
+      <form id="shortcutForm">
+        <div class="form-group">
+          <label for="siteName">Name</label>
+          <input type="text" id="siteName" placeholder="e.g. GitHub" required>
+        </div>
+
+        <div class="form-group">
+          <label for="siteUrl">URL</label>
+          <input type="url" id="siteUrl" placeholder="https://github.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="siteIcon">Custom Icon URL (Optional)</label>
+          <input type="url" id="siteIcon" placeholder="https://example.com/icon.png">
+          <span class="hint">Leave empty to automatically grab the site's favicon.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="siteBgColor">Icon Accent Color</label>
+          <div class="color-picker-row">
+            <input type="color" id="siteBgColor" value="#48332f">
+            <span class="color-hex-label" id="colorLabel">#48332f</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Shortcut</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customize Background Modal -->
+  <div class="modal-overlay" id="bgModal">
+    <div class="modal-card">
+      <h3>Change Background Image</h3>
+      <form id="bgForm">
+        <div class="form-group">
+          <label for="bgFileInput">Upload Image from PC</label>
+          <input type="file" id="bgFileInput" accept="image/*">
+          <span class="hint">Select any picture file (JPG, PNG, WebP) from your computer.</span>
+        </div>
+
+        <div class="divider"><span>OR</span></div>
+
+        <div class="form-group">
+          <label for="bgUrlInput">Image Web URL / Pinterest Link</label>
+          <input type="url" id="bgUrlInput" placeholder="https://example.com/image.jpg">
+          <span class="hint">Paste a direct image link from Pinterest, Unsplash, etc.</span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="resetBgBtn">Reset Default</button>
+          <button type="button" class="btn btn-secondary" id="cancelBgModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Background</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "OS New Tab",
+  "description": "Multi-page customizable new tab workspace with smooth swipe navigation, custom page icons, and independent per-page themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
