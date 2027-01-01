@@ -10,17 +10,25 @@
 
 **A calm, multi-page Chrome New Tab workspace with smooth swipe navigation, independent per-page themes, full Arabic (RTL) & English (LTR) support, and a `Ctrl+K` Quick Launcher.**
 
-**مساحة تبويب جديد متعددة الصفحات لمتصفح Chrome مع سحب سلس، ثيم مستقل لكل صفحة، دعم كامل للعربية والإنجليزية، ومنصّة انتقال سريع `Ctrl+K`.**
+**مساحة تبويب جديد متعددة الصفحات مع سحب سلس، ثيم مستقل لكل صفحة، دعم كامل للعربية والإنجليزية، ومنصّة انتقال سريع `Ctrl+K`.**
 
 <p>
-  <img src="https://img.shields.io/badge/Version-2.1.0-e6a972?style=flat-square&labelColor=241c1a" alt="Version 2.1.0" />
+  <a href="https://gggsss235-ai.github.io/mynewtab/">
+    <img src="https://img.shields.io/badge/Live%20Web%20%26%20Mobile%20App-Open%20Now-34d399?style=for-the-badge&labelColor=13221c" alt="Open Live Mobile & Web App" />
+  </a>
+  <a href="https://github.com/gggsss235-ai/mynewtab/releases">
+    <img src="https://img.shields.io/badge/Desktop%20Extension-v2.1.0%20ZIP-e6a972?style=for-the-badge&labelColor=241c1a" alt="Download Chrome Extension" />
+  </a>
+</p>
+
+<p>
   <img src="https://img.shields.io/badge/Manifest-V3-60a5fa?style=flat-square&labelColor=131b26" alt="Manifest V3" />
   <img src="https://img.shields.io/badge/Mobile-PWA%20Ready-34d399?style=flat-square&labelColor=13221c" alt="PWA Ready" />
   <img src="https://img.shields.io/badge/Languages-AR%20%7C%20EN-c084fc?style=flat-square&labelColor=1f1829" alt="Arabic and English" />
   <img src="https://img.shields.io/badge/License-MIT-e6a972?style=flat-square&labelColor=241c1a" alt="MIT License" />
 </p>
 
-[Desktop Extension](#-desktop-chrome-extension) • [Mobile App (PWA)](#-mobile--android--ios-pwa-app) • [Screenshots](#-screenshots--لقطات-الشاشة) • [Development](#-development--التطوير-المحلي)
+[Live Mobile App](https://gggsss235-ai.github.io/mynewtab/) • [Desktop Extension](#-desktop-chrome-extension-release) • [Screenshots](#-screenshots--لقطات-الشاشة) • [Development](#-development--التطوير-المحلي)
 
 </div>
 
@@ -38,7 +46,7 @@
 | **Arabic (RTL) & English (LTR)** | Switch languages live inside Settings — automatically mirrors layout direction, swipe track, arrows, and labels. |
 | **`Ctrl+K` / `⌘+K` Quick Launcher** | Jump to any shortcut across all pages, switch pages, or run quick actions from the keyboard. |
 | **Smart Search + AI Button** | Search Google, open URLs directly, or launch Google AI search in one click. |
-| **Installable Mobile PWA** | Works offline and installs straight to the Android & iPhone home screen like a native app. |
+| **Installable Mobile PWA** | Open the live URL on Android or iPhone and install it straight to your home screen with offline support. |
 | **Zero Tracking & Offline Ready** | Everything persists locally in `localStorage` with zero external accounts or extension permissions. |
 
 ---
@@ -66,50 +74,44 @@
 
 ---
 
-## 📦 Release Downloads / ملفات الإصدار
+## 💻 Desktop Chrome Extension Release
 
-| Platform | File | Notes |
+Only the **desktop Chrome Extension** is packaged in **Releases**:
+
+| Platform | Release Asset | Install Method |
 | :--- | :--- | :--- |
-| **Windows / Desktop (Chrome, Edge, Brave)** | `releases/chrome-extension-v2_windows.zip` | Unzip and load via `chrome://extensions/` → **Load unpacked** |
-| **Android / iPhone (PWA Web App)** | `releases/chrome-extension-v2_android.zip` | Self-hostable PWA bundle (offline Service Worker + Home Screen icons) |
+| **Windows / macOS / Linux** (Chrome, Edge, Brave) | `chrome-extension-v2_windows.zip` | Unzip and load via `chrome://extensions/` → **Load unpacked** |
 
----
-
-## 💻 Desktop Chrome Extension
-
-The repo includes a **pre-built, ready-to-load** Chrome extension inside `chrome-extension-v2/` (and packaged in `releases/chrome-extension-v2_windows.zip`) — no Node.js or build step required.
-
-1. Download `chrome-extension-v2_windows.zip` (from **Releases** or `releases/`) and unzip it.
-2. Open Chrome and navigate to:
+### English Steps
+1. Download `chrome-extension-v2_windows.zip` from **[Releases](https://github.com/gggsss235-ai/mynewtab/releases)** (or the `releases/` folder) and unzip it.
+2. Open Chrome and go to:
    ```text
    chrome://extensions/
    ```
 3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked**.
-5. Select the extracted folder (`chrome-extension-v2`).
-6. Open a new tab — **OS New Tab v2.1.0** is ready!
+4. Click **Load unpacked** and select the extracted folder.
+5. Open a new tab — **OS New Tab v2.1.0** is ready!
 
-### التثبيت على الكمبيوتر (Chrome / Edge / Brave)
-
-1. حمّل ملف `chrome-extension-v2_windows.zip` وفك الضغط عنه.
+### خطوات التثبيت على الكمبيوتر
+1. حمّل ملف `chrome-extension-v2_windows.zip` من قسم **[Releases](https://github.com/gggsss235-ai/mynewtab/releases)** أو مجلد `releases/` وفك الضغط عنه.
 2. افتح `chrome://extensions/` وفعّل **وضع المطوّر (Developer mode)**.
-3. اضغط **تحميل إضافة غير مضغوطة (Load unpacked)** واختر مجلد الإضافة.
+3. اضغط **تحميل إضافة غير مضغوطة (Load unpacked)** واختر المجلد بعد فك الضغط.
 
 ---
 
-## 📱 Mobile / Android & iOS (PWA App)
+## 📱 Phone / Mobile App (No Download Needed)
 
-**OS New Tab** includes full **Progressive Web App (PWA)** support (Service Worker, offline cache, maskable icons, and an in-app **Install App** button inside Settings).
+Use **OS New Tab** directly on your phone from the live link — no ZIP file needed:
 
-> **Best experience:** Enable **GitHub Pages** (`Settings → Pages → Source: GitHub Actions`). The included workflow `.github/workflows/pages-and-release.yml` automatically publishes the mobile web app to `https://<username>.github.io/<repo>/` so phone users never need to unzip anything!
+👉 **[https://gggsss235-ai.github.io/mynewtab/](https://gggsss235-ai.github.io/mynewtab/)**
 
-- **Android (Chrome):** Open the live HTTPS link → tap **Settings → Install App** (or Chrome menu `⋮` → **Add to Home screen / Install app**).
-- **iPhone / iPad (Safari):** Open the live HTTPS link → tap **Share** → **Add to Home Screen**.
-- **Self-host from ZIP:** Upload the contents of `releases/chrome-extension-v2_android.zip` to any static HTTPS host (GitHub Pages, Netlify Drop, Cloudflare Pages, or Vercel). *(Note: PWAs require HTTPS or `localhost`; opening `index.html` over `file://` will not register the app icon or offline mode.)*
+- **Android (Chrome):** Open the link → tap **Settings → Install App** (or Chrome menu `⋮` → **Add to Home screen / Install app**).
+- **iPhone / iPad (Safari):** Open the link → tap **Share** → **Add to Home Screen**.
 
-### التثبيت على الهاتف (Android / iPhone)
-
-أسهل طريقة لمستخدمي الهاتف هي تفعيل **GitHub Pages** (`Settings → Pages → Source: GitHub Actions`) ليُنشئ GitHub رابطاً مباشراً (`https://<username>.github.io/<repo>/`) يفتحه المستخدم من هاتفه ويضغط **«تثبيت التطبيق»** أو **«إضافة إلى الشاشة الرئيسية»** ليظهر كأيقونة تطبيق مستقلة على سطح الهاتف وتعمل حتى بدون إنترنت.
+### التثبيت على الهاتف (مباشرة بدون تحميل ملفات)
+افتح الرابط **[https://gggsss235-ai.github.io/mynewtab/](https://gggsss235-ai.github.io/mynewtab/)** من متصفح هاتفك:
+- **Android (Chrome):** اضغط **الإعدادات ← تثبيت التطبيق** أو قائمة **`⋮` ← إضافة إلى الشاشة الرئيسية**.
+- **iPhone / iPad (Safari):** اضغط **مشاركة (Share) ← إضافة إلى الشاشة الرئيسية (Add to Home Screen)**.
 
 ---
 
@@ -130,7 +132,7 @@ Built with **React 19**, **TypeScript**, **Tailwind CSS v4**, **Vite**, and **Lu
 
 ```bash
 # Install dependencies
-npm install
+npm install --legacy-peer-deps
 
 # Start local dev server (http://localhost:3000)
 npm run dev
@@ -140,36 +142,21 @@ npm test
 
 # Type-check & build production bundle
 npm run lint && npm run build
-```
 
-### Packaging both Windows Extension & Android PWA releases
-
-```bash
+# Build Desktop Chrome Extension release ZIP & GitHub Pages PWA bundle
 npm run package:releases
 ```
-
-This builds and validates both targets cleanly:
-- `chrome-extension-v2/` + `releases/chrome-extension-v2_windows.zip` (pure MV3 Chrome extension)
-- `pwa-app/` + `releases/chrome-extension-v2_android.zip` (installable PWA web app)
-
----
-
-## 🏷️ Suggested GitHub Topics
-
-Add these in your repo sidebar (**About ⚙ → Topics**):
-
-`chrome-extension` `new-tab` `manifest-v3` `pwa` `progressive-web-app` `rtl` `arabic` `dashboard` `productivity` `react` `tailwindcss` `typescript` `vite`
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-├── .github/workflows/     # Auto-deploy Android PWA (Pages) & build GitHub Releases
+├── .github/workflows/     # Auto-deploy live PWA (Pages) & Desktop Release ZIP
 ├── chrome-extension-v2/   # Ready-to-load Chrome MV3 extension (v2.1.0)
-├── pwa-app/               # Built installable PWA bundle for Android / iOS / Web
-├── releases/              # Pre-built windows & android release .zip archives
-├── scripts/               # Dual-target packaging & validation script
+├── pwa-app/               # Built web/mobile PWA deployed to GitHub Pages
+├── releases/              # Desktop Chrome Extension ZIP (chrome-extension-v2_windows.zip)
+├── scripts/               # Dual-target build & validation script
 ├── docs/                  # README banner, app icon, and real screenshots
 ├── public/
 │   ├── icons/             # Extension & PWA PNG icons (16–512 + maskable + apple-touch)
@@ -189,7 +176,7 @@ Add these in your repo sidebar (**About ⚙ → Topics**):
 
 - **0 extension permissions** required in `manifest.json`.
 - Your pages, shortcuts, custom wallpapers, and preferences stay **100% locally** in your browser's `localStorage`.
-- Use **Settings → Export backup (JSON)** anytime to back up or move your workspace between browsers.
+- Use **Settings → Export backup (JSON)** anytime to back up or move your workspace between devices.
 
 ## 📄 License
 

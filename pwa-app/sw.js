@@ -81,7 +81,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "2c4d788a1d960ef423beda5c56841b3d"
   }, {
     "url": "index.html",
-    "revision": "3f4591157b062a0a0db196dd688dedd2"
+    "revision": "7af590d58a8fa3de1430d5012e3ea4f6"
   }, {
     "url": "icons/pwa-maskable-512x512.png",
     "revision": "655f5725602b57e39bc3ea56bc7f2d4a"
@@ -104,10 +104,10 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "icons/apple-touch-icon.png",
     "revision": "f20e106b3b063ed98ed52252132aa31f"
   }, {
-    "url": "assets/index-D67x0gJo.js",
+    "url": "assets/index-MvAfi0Hy.css",
     "revision": null
   }, {
-    "url": "assets/index-D4gSvnTd.css",
+    "url": "assets/index-K6EVtWRz.js",
     "revision": null
   }, {
     "url": "icons/apple-touch-icon.png",

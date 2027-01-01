@@ -122,10 +122,10 @@ GitHub Pages أو Netlify Drop أو Cloudflare Pages أو Vercel.
   'utf8',
 );
 
-// 3. Create release zip archives
+// 3. Create desktop release zip archive (mobile is served live via GitHub Pages)
 fs.mkdirSync(RELEASES_DIR, { recursive: true });
+fs.rmSync(path.join(RELEASES_DIR, 'chrome-extension-v2_android.zip'), { force: true });
 createZip(EXT_DIR, path.join(RELEASES_DIR, 'chrome-extension-v2_windows.zip'));
-createZip(PWA_DIR, path.join(RELEASES_DIR, 'chrome-extension-v2_android.zip'));
 
 // 4. Validate both outputs
 const extManifest = JSON.parse(fs.readFileSync(path.join(EXT_DIR, 'manifest.json'), 'utf8'));

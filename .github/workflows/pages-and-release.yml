@@ -51,7 +51,6 @@ jobs:
           generate_release_notes: true
           files: |
             releases/chrome-extension-v2_windows.zip
-            releases/chrome-extension-v2_android.zip
 
   deploy-pages:
     # GitHub Pages on Free plans only works for Public repositories with Pages enabled
