@@ -21,12 +21,7 @@
   </a>
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Manifest-V3-60a5fa?style=flat-square&labelColor=131b26" alt="Manifest V3" />
-  <img src="https://img.shields.io/badge/Mobile-PWA%20Ready-34d399?style=flat-square&labelColor=13221c" alt="PWA Ready" />
-  <img src="https://img.shields.io/badge/Languages-AR%20%7C%20EN-c084fc?style=flat-square&labelColor=1f1829" alt="Arabic and English" />
-  <img src="https://img.shields.io/badge/License-MIT-e6a972?style=flat-square&labelColor=241c1a" alt="MIT License" />
-</p>
+
 
 [Live Mobile App](https://gggsss235-ai.github.io/mynewtab/) • [Desktop Extension](#-desktop-chrome-extension-release) • [Screenshots](#-screenshots--لقطات-الشاشة) • [Development](#-development--التطوير-المحلي)
 
