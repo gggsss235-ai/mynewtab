@@ -1,6 +1,11 @@
-import { createDefaultWorkspace, WORKSPACE_VERSION } from '../data/defaults';
+import {
+  createDefaultWorkspace,
+  DEFAULT_SETTINGS,
+  WORKSPACE_VERSION,
+} from '../data/defaults';
 import { createThemeFromPreset, DEFAULT_PRESET_ID, getThemePreset } from '../data/themes';
 import type {
+  AppSettings,
   PageIcon,
   PageTheme,
   Shortcut,
@@ -357,6 +362,72 @@ function sanitizeIcon(raw: unknown): PageIcon {
   return { kind: 'lucide', value: 'globe' };
 }
 
+function sanitizeSettings(raw: unknown): AppSettings {
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_SETTINGS };
+  const s = raw as Record<string, unknown>;
+  return {
+    language: s.language === 'en' ? 'en' : 'ar',
+    openLinksInNewTab:
+      typeof s.openLinksInNewTab === 'boolean'
+        ? s.openLinksInNewTab
+        : DEFAULT_SETTINGS.openLinksInNewTab,
+    clock24Hour:
+      typeof s.clock24Hour === 'boolean' ? s.clock24Hour : DEFAULT_SETTINGS.clock24Hour,
+    showQuickLinks:
+      typeof s.showQuickLinks === 'boolean'
+        ? s.showQuickLinks
+        : DEFAULT_SETTINGS.showQuickLinks,
+  };
+}
+
+export function updateSettings(
+  state: WorkspaceState,
+  patch: Partial<AppSettings>,
+): WorkspaceState {
+  return {
+    ...state,
+    settings: {
+      ...state.settings,
+      ...patch,
+    },
+  };
+}
+
+export function searchWorkspaceItems(
+  pages: WorkspacePage[],
+  query: string,
+  getPageDisplayName: (page: WorkspacePage) => string = (p) => p.name,
+): {
+  pages: WorkspacePage[];
+  shortcuts: Array<{ page: WorkspacePage; shortcut: Shortcut }>;
+} {
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    return {
+      pages,
+      shortcuts: pages.flatMap((page) => page.shortcuts.map((shortcut) => ({ page, shortcut }))),
+    };
+  }
+
+  return {
+    pages: pages.filter(
+      (page) =>
+        page.name.toLowerCase().includes(q) ||
+        getPageDisplayName(page).toLowerCase().includes(q),
+    ),
+    shortcuts: pages.flatMap((page) =>
+      page.shortcuts
+        .filter(
+          (shortcut) =>
+            shortcut.title.toLowerCase().includes(q) ||
+            shortcut.url.toLowerCase().includes(q) ||
+            getPageDisplayName(page).toLowerCase().includes(q),
+        )
+        .map((shortcut) => ({ page, shortcut })),
+    ),
+  };
+}
+
 export function migrateOrLoadState(
   rawWorkspaceJson: string | null,
   legacyShortcutsJson?: string | null,
@@ -386,6 +457,7 @@ export function migrateOrLoadState(
             version: WORKSPACE_VERSION,
             activePageId,
             pages,
+            settings: sanitizeSettings(parsed.settings),
           };
         }
       }

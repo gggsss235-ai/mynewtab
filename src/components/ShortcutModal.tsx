@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import type { FormEvent } from 'react';
-import type { Shortcut, ThemeMode, WorkspacePage } from '../types';
+import { getLocalizedPageName, getTranslations } from '../i18n/translations';
+import type { Language, Shortcut, ThemeMode, WorkspacePage } from '../types';
 
 interface ShortcutModalProps {
   open: boolean;
   pages: WorkspacePage[];
   sourcePageId: string;
   editingShortcut: Shortcut | null;
+  language: Language;
   themeMode: ThemeMode;
   accentColor: string;
   onClose: () => void;
@@ -25,6 +27,7 @@ export function ShortcutModal({
   pages,
   sourcePageId,
   editingShortcut,
+  language,
   themeMode,
   accentColor,
   onClose,
@@ -36,6 +39,8 @@ export function ShortcutModal({
   const [bgColor, setBgColor] = useState('#382825');
   const [targetPageId, setTargetPageId] = useState(sourcePageId);
   const [error, setError] = useState('');
+
+  const t = getTranslations(language);
 
   useEffect(() => {
     if (!open) return;
@@ -82,11 +87,11 @@ export function ShortcutModal({
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!title.trim()) {
-      setError('يرجى إدخال اسم الموقع.');
+      setError(t.errSiteName);
       return;
     }
     if (!url.trim()) {
-      setError('يرجى إدخال رابط الموقع.');
+      setError(t.errSiteUrl);
       return;
     }
     onSave({
@@ -107,6 +112,7 @@ export function ShortcutModal({
       onClick={onClose}
     >
       <div
+        dir={language === 'ar' ? 'rtl' : 'ltr'}
         className={`w-full max-w-[430px] rounded-2xl border shadow-2xl overflow-hidden ${surfaceClass}`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -116,12 +122,12 @@ export function ShortcutModal({
           }`}
         >
           <h3 id="shortcut-modal-title" className="text-lg font-semibold">
-            {editingShortcut ? 'تعديل الاختصار' : 'إضافة موقع'}
+            {editingShortcut ? t.editSiteModalTitle : t.addSiteModalTitle}
           </h3>
           <button
             type="button"
             onClick={onClose}
-            aria-label="إغلاق"
+            aria-label={t.close}
             className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
               isLight ? 'hover:bg-slate-100 text-slate-600' : 'hover:bg-white/10 text-white/70'
             }`}
@@ -133,7 +139,7 @@ export function ShortcutModal({
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
           <div>
             <label htmlFor="siteNameInput" className={`block text-xs font-medium mb-1.5 ${mutedText}`}>
-              الاسم
+              {t.nameLabel}
             </label>
             <input
               id="siteNameInput"
@@ -143,7 +149,7 @@ export function ShortcutModal({
                 setTitle(e.target.value);
                 if (error) setError('');
               }}
-              placeholder="مثال: GitHub"
+              placeholder="GitHub"
               autoFocus
               className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${inputClass}`}
             />
@@ -151,7 +157,7 @@ export function ShortcutModal({
 
           <div>
             <label htmlFor="siteUrlInput" className={`block text-xs font-medium mb-1.5 ${mutedText}`}>
-              الرابط (URL)
+              {t.urlLabel}
             </label>
             <input
               id="siteUrlInput"
@@ -169,7 +175,7 @@ export function ShortcutModal({
 
           <div>
             <label htmlFor="siteIconInput" className={`block text-xs font-medium mb-1.5 ${mutedText}`}>
-              رابط أيقونة مخصصة (اختياري)
+              {t.customIconUrlLabel}
             </label>
             <input
               id="siteIconInput"
@@ -180,15 +186,13 @@ export function ShortcutModal({
               placeholder="https://example.com/icon.png"
               className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${inputClass}`}
             />
-            <p className={`text-[11px] mt-1 ${mutedText}`}>
-              اتركه فارغاً لجلب أيقونة الموقع تلقائياً.
-            </p>
+            <p className={`text-[11px] mt-1 ${mutedText}`}>{t.customIconHint}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-4 items-end">
             <div>
               <label htmlFor="siteBgColorInput" className={`block text-xs font-medium mb-1.5 ${mutedText}`}>
-                لون خلفية الأيقونة
+                {t.iconBgColorLabel}
               </label>
               <div className="flex items-center gap-2.5 h-10">
                 <input
@@ -207,7 +211,7 @@ export function ShortcutModal({
             {pages.length > 1 && (
               <div>
                 <label htmlFor="sitePageSelect" className={`block text-xs font-medium mb-1.5 ${mutedText}`}>
-                  الصفحة
+                  {t.pageLabel}
                 </label>
                 <select
                   id="sitePageSelect"
@@ -221,7 +225,7 @@ export function ShortcutModal({
                       value={p.id}
                       className={isLight ? 'bg-white text-slate-900' : 'bg-neutral-900 text-white'}
                     >
-                      {p.name}
+                      {getLocalizedPageName(p, language)}
                     </option>
                   ))}
                 </select>
@@ -245,7 +249,7 @@ export function ShortcutModal({
                   : 'bg-white/10 text-white/80 hover:bg-white/16'
               }`}
             >
-              إلغاء
+              {t.cancel}
             </button>
             <button
               type="submit"
@@ -255,7 +259,7 @@ export function ShortcutModal({
                 color: isLight ? '#ffffff' : '#181211',
               }}
             >
-              {editingShortcut ? 'حفظ التعديلات' : 'حفظ الاختصار'}
+              {editingShortcut ? t.saveChangesBtn : t.saveShortcutBtn}
             </button>
           </div>
         </form>

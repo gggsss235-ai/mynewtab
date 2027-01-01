@@ -1,10 +1,17 @@
-import type { Shortcut, WorkspaceState } from '../types';
+import type { AppSettings, Shortcut, WorkspaceState } from '../types';
 import { createThemeFromPreset } from './themes';
 
-export const WORKSPACE_VERSION = 1;
+export const WORKSPACE_VERSION = 2;
 export const WORKSPACE_STORAGE_KEY = 'os_new_tab_workspace_v1';
 export const LEGACY_SHORTCUTS_KEY = 'modern_os_shortcuts';
 export const LEGACY_BG_KEY = 'modern_os_custom_bg';
+
+export const DEFAULT_SETTINGS: AppSettings = {
+  language: 'ar',
+  openLinksInNewTab: false,
+  clock24Hour: false,
+  showQuickLinks: true,
+};
 
 export const ORIGINAL_DEFAULT_SHORTCUTS: Shortcut[] = [
   { id: 'sc_1', title: 'YouTube', url: 'https://www.youtube.com', customIcon: '', bgColor: '#3f2723' },
@@ -40,6 +47,7 @@ export function createDefaultWorkspace(): WorkspaceState {
   return {
     version: WORKSPACE_VERSION,
     activePageId: 'page_home',
+    settings: { ...DEFAULT_SETTINGS },
     pages: [
       {
         id: 'page_home',

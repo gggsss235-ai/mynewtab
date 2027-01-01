@@ -11271,6 +11271,19 @@ var ArrowRight = createLucideIcon("arrow-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowUpRight = createLucideIcon("arrow-up-right", [["path", {
+	d: "M7 7h10v10",
+	key: "1tivn9"
+}], ["path", {
+	d: "M7 17 17 7",
+	key: "1vkiza"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Bookmark = createLucideIcon("bookmark", [["path", {
 	d: "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z",
 	key: "1fy3hk"
@@ -11377,6 +11390,16 @@ var Coffee = createLucideIcon("coffee", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Command = createLucideIcon("command", [["path", {
+	d: "M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3",
+	key: "11bfej"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Compass = createLucideIcon("compass", [["path", {
 	d: "m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z",
 	key: "9ktpf1"
@@ -11386,6 +11409,46 @@ var Compass = createLucideIcon("compass", [["path", {
 	r: "10",
 	key: "1mglay"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Download = createLucideIcon("download", [
+	["path", {
+		d: "M12 15V3",
+		key: "m9g1x1"
+	}],
+	["path", {
+		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+		key: "ih7n3h"
+	}],
+	["path", {
+		d: "m7 10 5 5 5-5",
+		key: "brsn70"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ExternalLink = createLucideIcon("external-link", [
+	["path", {
+		d: "M15 3h6v6",
+		key: "1q9fwt"
+	}],
+	["path", {
+		d: "M10 14 21 3",
+		key: "gplh6r"
+	}],
+	["path", {
+		d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
+		key: "a6xqqp"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11777,6 +11840,21 @@ var Search = createLucideIcon("search", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Settings = createLucideIcon("settings", [["path", {
+	d: "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915",
+	key: "1i5ecw"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "3",
+	key: "1v7zrd"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ShoppingBag = createLucideIcon("shopping-bag", [
 	["path", {
 		d: "M16 10a4 4 0 0 1-8 0",
@@ -11944,6 +12022,340 @@ var X = createLucideIcon("x", [["path", {
 	d: "m6 6 12 12",
 	key: "d8bk6v"
 }]]);
+// src/i18n/translations.ts
+var import_client = require_client();
+var AR = {
+	appName: "OS New Tab",
+	searchPlaceholder: "ابحث في Google أو أدخل رابطاً...",
+	searchAria: "ابحث في Google أو أدخل رابطاً",
+	searchAiHint: "اكتب سؤالك للبحث بالذكاء الاصطناعي...",
+	aiSearchTitle: "بحث Google AI",
+	themeBtnTitle: "تخصيص ثيم وخلفية الصفحة الحالية",
+	settingsBtnTitle: "الإعدادات",
+	quickJumpTitle: "الانتقال السريع (Ctrl+K)",
+	appsTitle: "تطبيقات Google",
+	addSite: "إضافة موقع",
+	addSiteTo: (p) => `إضافة موقع إلى ${p}`,
+	editShortcutLabel: (t) => `تعديل ${t}`,
+	deleteShortcutLabel: (t) => `حذف ${t}`,
+	siteCount: (n) => n === 0 ? "لا توجد مواقع" : n === 1 ? "موقع واحد" : n === 2 ? "موقعان" : `${n} مواقع`,
+	emptyTitle: "هذه الصفحة جاهزة لمواقعك المفضلة",
+	emptySubtitle: (p) => `أضف أول اختصار لتنظيم قسم "${p}" بالطريقة التي تناسبك.`,
+	addFirstSite: "إضافة أول موقع",
+	addPage: "إضافة صفحة",
+	addPageTitle: "إضافة صفحة جديدة",
+	editPageTitle: (n) => `تخصيص "${n}"`,
+	prevPage: "الصفحة السابقة",
+	nextPage: "الصفحة التالية",
+	editCurrentPage: (n) => `تعديل الصفحة الحالية ${n}`,
+	pagesNavAria: "التنقل بين الصفحات",
+	pagesTablistAria: "الصفحات",
+	swipeHint: "اسحب أو اضغط Ctrl+K للتنقل السريع",
+	close: "إغلاق",
+	cancel: "إلغاء",
+	save: "حفظ",
+	confirm: "تأكيد",
+	undo: "تراجع",
+	remove: "إزالة",
+	reset: "إعادة ضبط",
+	uploading: "جارٍ التحميل...",
+	pageNameLabel: "اسم الصفحة",
+	pageNamePlaceholder: "مثال: العمل، التواصل، الألعاب...",
+	pageIconLabel: "أيقونة الصفحة",
+	iconTabIcons: "أيقونات",
+	iconTabEmoji: "إيموجي",
+	iconTabImage: "صورة",
+	customEmojiPlaceholder: "اكتب أي إيموجي مثل 🎯",
+	customEmojiAria: "إيموجي مخصص",
+	iconUrlAria: "رابط صورة الأيقونة",
+	uploadIconBtn: "رفع أيقونة من الجهاز",
+	pageThemeLabel: "ثيم الصفحة المستقل",
+	modeDark: "داكن",
+	modeLight: "فاتح",
+	modeDarkLong: "نص فاتح (داكن)",
+	modeLightLong: "نص داكن (فاتح)",
+	accentColorLabel: "لون التمييز",
+	customBgLabel: "خلفية مخصصة",
+	changeBgLabel: "تغيير الخلفية",
+	orderLabel: "ترتيب:",
+	moveEarlier: "تقديم",
+	moveLater: "تأخير",
+	deletePage: "حذف الصفحة",
+	deletePageConfirm: "حذف الصفحة ومواقعها؟",
+	createPageBtn: "إنشاء الصفحة",
+	saveChangesBtn: "حفظ التغييرات",
+	errPageName: "يرجى إدخال اسم للصفحة.",
+	errIconImage: "يرجى إدخال رابط صورة الأيقونة أو رفع صورة.",
+	errIconUpload: "تعذر تحميل صورة الأيقونة.",
+	errBgUpload: "تعذر تحميل صورة الخلفية.",
+	themeModalTitle: (n) => `ثيم وخلفية "${n}"`,
+	themeModalSub: "يُطبَّق هذا الثيم على هذه الصفحة فقط دون التأثير على الصفحات الأخرى.",
+	themePresetsLabel: "ثيمات جاهزة",
+	overlayLabel: "تعتيم الخلفية",
+	customBgSection: "صورة خلفية مخصصة",
+	removeImage: "إزالة الصورة",
+	uploadBgLong: "رفع صورة من الجهاز (JPG, PNG, WebP)",
+	pasteBgUrlLabel: "أو الصق رابط صورة مباشر",
+	saveThemeBtn: "حفظ الثيم",
+	errImageRead: "تعذر قراءة الصورة. جرّب ملفاً آخر.",
+	addSiteModalTitle: "إضافة موقع",
+	editSiteModalTitle: "تعديل الاختصار",
+	nameLabel: "الاسم",
+	urlLabel: "الرابط (URL)",
+	customIconUrlLabel: "رابط أيقونة مخصصة (اختياري)",
+	customIconHint: "اتركه فارغاً لجلب أيقونة الموقع تلقائياً.",
+	iconBgColorLabel: "لون خلفية الأيقونة",
+	pageLabel: "الصفحة",
+	saveShortcutBtn: "حفظ الاختصار",
+	errSiteName: "يرجى إدخال اسم الموقع.",
+	errSiteUrl: "يرجى إدخال رابط الموقع.",
+	settingsTitle: "الإعدادات",
+	settingsSubtitle: "تحكّم في طريقة فتح الروابط، اللغة، والنسخ الاحتياطي.",
+	languageLabel: "اللغة",
+	languageHint: "يتم تغيير اتجاه الواجهة تلقائياً بين العربية (RTL) والإنجليزية (LTR).",
+	linkBehaviorTitle: "فتح الروابط والبحث",
+	openSameTab: "نفس التبويب",
+	openNewTab: "تبويب جديد",
+	linkBehaviorHint: "ينطبق هذا الخيار على الاختصارات وشريط البحث والروابط السريعة.",
+	displayTitle: "العرض",
+	clockFormatLabel: "صيغة الساعة",
+	clock12h: "12 ساعة",
+	clock24h: "24 ساعة",
+	quickLinksLabel: "إظهار روابط Gmail و Images و Apps",
+	quickLinksHint: "أخفِها لمظهر أكثر هدوءاً وبساطة أعلى الشاشة.",
+	backupTitle: "النسخ الاحتياطي",
+	exportBackupBtn: "تصدير نسخة احتياطية (JSON)",
+	importBackupBtn: "استيراد نسخة احتياطية",
+	backupSuccess: "تم استيراد النسخة الاحتياطية بنجاح.",
+	backupError: "ملف النسخة الاحتياطية غير صالح.",
+	resetAllBtn: "استعادة الإعدادات الافتراضية",
+	resetConfirmText: "حذف كل الصفحات المخصصة والعودة للبداية؟",
+	commandPlaceholder: "ابحث عن موقع، صفحة، أو إجراء... (Esc للإغلاق)",
+	commandEmpty: "لا توجد نتائج مطابقة.",
+	commandSectionSites: "المواقع",
+	commandSectionPages: "الصفحات",
+	commandSectionActions: "إجراءات سريعة",
+	commandActionNewPage: "إضافة صفحة جديدة",
+	commandActionAddSite: "إضافة موقع إلى الصفحة الحالية",
+	commandActionTheme: "تخصيص ثيم الصفحة الحالية",
+	commandActionSettings: "فتح الإعدادات",
+	commandActionLanguage: "التبديل إلى English",
+	commandActionLinkMode: (newTab) => newTab ? "تحويل فتح الروابط إلى: نفس التبويب" : "تحويل فتح الروابط إلى: تبويب جديد",
+	commandFooterHint: "استخدم ↑ ↓ للتنقل و Enter للفتح",
+	themeNames: {
+		"espresso-warm": "إسبريسو دافئ",
+		"slate-ocean": "محيط العمل",
+		"twilight-plum": "مساء التواصل",
+		"midnight-forest": "غابة هادئة",
+		"desert-dusk": "رمال الغروب",
+		"amber-glow": "كهرمان ليلي",
+		"cloud-daylight": "نهار زجاجي",
+		"obsidian-mono": "فحمي أنيق"
+	},
+	iconLabels: {
+		home: "الرئيسية",
+		briefcase: "عمل",
+		users: "تواصل",
+		"gamepad-2": "ألعاب",
+		"graduation-cap": "تعلم",
+		"code-2": "برمجة",
+		music: "موسيقى",
+		video: "فيديو",
+		"shopping-bag": "تسوق",
+		bookmark: "مفضلة",
+		globe: "ويب",
+		sparkles: "ذكاء",
+		palette: "تصميم",
+		folder: "ملفات",
+		star: "نجوم",
+		heart: "اهتمامات",
+		coffee: "استراحة",
+		compass: "استكشاف",
+		layers: "مشاريع",
+		terminal: "طرفية",
+		camera: "تصوير",
+		headphones: "بودكاست",
+		rocket: "إنتاجية",
+		newspaper: "أخبار"
+	},
+	storageFullWarning: "مساحة التخزين المحلي ممتلئة. جرّب صورة خلفية أصغر حجماً.",
+	defaultPageNames: {
+		page_home: "الرئيسية",
+		page_work: "العمل",
+		page_social: "التواصل"
+	}
+};
+var EN = {
+	appName: "OS New Tab",
+	searchPlaceholder: "Search Google or enter URL...",
+	searchAria: "Search Google or enter URL",
+	searchAiHint: "Type a question for AI search...",
+	aiSearchTitle: "Google AI Search",
+	themeBtnTitle: "Customize current page theme & wallpaper",
+	settingsBtnTitle: "Settings",
+	quickJumpTitle: "Quick Launcher (Ctrl+K)",
+	appsTitle: "Google Apps",
+	addSite: "Add Site",
+	addSiteTo: (p) => `Add site to ${p}`,
+	editShortcutLabel: (t) => `Edit ${t}`,
+	deleteShortcutLabel: (t) => `Delete ${t}`,
+	siteCount: (n) => n === 0 ? "No sites" : n === 1 ? "1 site" : `${n} sites`,
+	emptyTitle: "This page is ready for your favorite sites",
+	emptySubtitle: (p) => `Add your first shortcut to organize "${p}" your way.`,
+	addFirstSite: "Add first site",
+	addPage: "Add Page",
+	addPageTitle: "Add New Page",
+	editPageTitle: (n) => `Customize "${n}"`,
+	prevPage: "Previous page",
+	nextPage: "Next page",
+	editCurrentPage: (n) => `Customize current page ${n}`,
+	pagesNavAria: "Page navigation",
+	pagesTablistAria: "Pages",
+	swipeHint: "Swipe or press Ctrl+K to jump fast",
+	close: "Close",
+	cancel: "Cancel",
+	save: "Save",
+	confirm: "Confirm",
+	undo: "Undo",
+	remove: "Remove",
+	reset: "Reset",
+	uploading: "Loading...",
+	pageNameLabel: "Page Name",
+	pageNamePlaceholder: "e.g. Work, Social, Gaming...",
+	pageIconLabel: "Page Icon",
+	iconTabIcons: "Icons",
+	iconTabEmoji: "Emoji",
+	iconTabImage: "Image",
+	customEmojiPlaceholder: "Type any emoji, e.g. 🎯",
+	customEmojiAria: "Custom emoji",
+	iconUrlAria: "Custom icon image URL",
+	uploadIconBtn: "Upload icon from computer",
+	pageThemeLabel: "Independent Page Theme",
+	modeDark: "Dark",
+	modeLight: "Light",
+	modeDarkLong: "Light text (Dark)",
+	modeLightLong: "Dark text (Light)",
+	accentColorLabel: "Accent color",
+	customBgLabel: "Custom wallpaper",
+	changeBgLabel: "Change wallpaper",
+	orderLabel: "Order:",
+	moveEarlier: "Earlier",
+	moveLater: "Later",
+	deletePage: "Delete Page",
+	deletePageConfirm: "Delete this page and its sites?",
+	createPageBtn: "Create Page",
+	saveChangesBtn: "Save Changes",
+	errPageName: "Please enter a page name.",
+	errIconImage: "Please paste an icon image URL or upload an image.",
+	errIconUpload: "Could not load icon image.",
+	errBgUpload: "Could not load wallpaper image.",
+	themeModalTitle: (n) => `Theme & Wallpaper — "${n}"`,
+	themeModalSub: "Applies only to this page without affecting your other pages.",
+	themePresetsLabel: "Theme presets",
+	overlayLabel: "Background dim",
+	customBgSection: "Custom background image",
+	removeImage: "Remove image",
+	uploadBgLong: "Upload image from computer (JPG, PNG, WebP)",
+	pasteBgUrlLabel: "Or paste a direct image URL",
+	saveThemeBtn: "Save Theme",
+	errImageRead: "Could not read image file. Try another image.",
+	addSiteModalTitle: "Add Shortcut",
+	editSiteModalTitle: "Edit Shortcut",
+	nameLabel: "Name",
+	urlLabel: "URL",
+	customIconUrlLabel: "Custom Icon URL (Optional)",
+	customIconHint: "Leave empty to automatically fetch the site's favicon.",
+	iconBgColorLabel: "Icon Background",
+	pageLabel: "Page",
+	saveShortcutBtn: "Save Shortcut",
+	errSiteName: "Please enter a site name.",
+	errSiteUrl: "Please enter a valid URL.",
+	settingsTitle: "Settings",
+	settingsSubtitle: "Control link behavior, language, display, and backups.",
+	languageLabel: "Language",
+	languageHint: "Automatically switches layout direction between Arabic (RTL) and English (LTR).",
+	linkBehaviorTitle: "Links & Search Behavior",
+	openSameTab: "Same tab",
+	openNewTab: "New tab",
+	linkBehaviorHint: "Applies to shortcut tiles, search queries, and top quick links.",
+	displayTitle: "Display",
+	clockFormatLabel: "Clock format",
+	clock12h: "12-hour",
+	clock24h: "24-hour",
+	quickLinksLabel: "Show Gmail, Images & Apps links",
+	quickLinksHint: "Hide them for a calmer, more minimal top bar.",
+	backupTitle: "Backup & Restore",
+	exportBackupBtn: "Export backup (JSON)",
+	importBackupBtn: "Import backup",
+	backupSuccess: "Backup imported successfully.",
+	backupError: "Invalid backup JSON file.",
+	resetAllBtn: "Reset to defaults",
+	resetConfirmText: "Erase custom pages and restore defaults?",
+	commandPlaceholder: "Search shortcuts, pages, or actions... (Esc to close)",
+	commandEmpty: "No matching results.",
+	commandSectionSites: "Shortcuts",
+	commandSectionPages: "Pages",
+	commandSectionActions: "Quick Actions",
+	commandActionNewPage: "Add new page",
+	commandActionAddSite: "Add shortcut to current page",
+	commandActionTheme: "Customize current page theme",
+	commandActionSettings: "Open settings",
+	commandActionLanguage: "Switch to العربية",
+	commandActionLinkMode: (newTab) => newTab ? "Switch link mode to: Same tab" : "Switch link mode to: New tab",
+	commandFooterHint: "Use ↑ ↓ to navigate and Enter to open",
+	themeNames: {
+		"espresso-warm": "Espresso Warm",
+		"slate-ocean": "Slate Ocean",
+		"twilight-plum": "Twilight Plum",
+		"midnight-forest": "Midnight Forest",
+		"desert-dusk": "Desert Dusk",
+		"amber-glow": "Amber Glow",
+		"cloud-daylight": "Cloud Daylight",
+		"obsidian-mono": "Obsidian Mono"
+	},
+	iconLabels: {
+		home: "Home",
+		briefcase: "Work",
+		users: "Social",
+		"gamepad-2": "Gaming",
+		"graduation-cap": "Learning",
+		"code-2": "Code",
+		music: "Music",
+		video: "Video",
+		"shopping-bag": "Shopping",
+		bookmark: "Bookmarks",
+		globe: "Web",
+		sparkles: "AI",
+		palette: "Design",
+		folder: "Files",
+		star: "Favorites",
+		heart: "Interests",
+		coffee: "Break",
+		compass: "Explore",
+		layers: "Projects",
+		terminal: "Terminal",
+		camera: "Photos",
+		headphones: "Podcasts",
+		rocket: "Productivity",
+		newspaper: "News"
+	},
+	storageFullWarning: "Local storage is full. Try using a smaller wallpaper image.",
+	defaultPageNames: {
+		page_home: "Home",
+		page_work: "Work",
+		page_social: "Social"
+	}
+};
+function getTranslations(language) {
+	return language === "en" ? EN : AR;
+}
+function getLocalizedPageName(page, language) {
+	const dict = getTranslations(language);
+	const arDefault = AR.defaultPageNames[page.id];
+	const enDefault = EN.defaultPageNames[page.id];
+	if (arDefault && enDefault && (page.name === arDefault || page.name === enDefault)) return dict.defaultPageNames[page.id];
+	return page.name;
+}
 // node_modules/react/cjs/react-jsx-runtime.production.js
 /**
 * @license React
@@ -11973,16 +12385,14 @@ var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((expor
 			props: maybeKey
 		};
 	}
+	exports.Fragment = Symbol.for("react.fragment");
 	exports.jsx = jsxProd;
 	exports.jsxs = jsxProd;
 }));
-// node_modules/react/jsx-runtime.js
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = require_react_jsx_runtime_production();
-}));
 // src/components/PageIconDisplay.tsx
-var import_client = require_client();
-var import_jsx_runtime = require_jsx_runtime();
+var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = require_react_jsx_runtime_production();
+})))();
 var LUCIDE_ICON_MAP = {
 	home: House,
 	briefcase: Briefcase,
@@ -12046,8 +12456,10 @@ function PageIconDisplay({ icon, size = 18, className = "" }) {
 	});
 }
 // src/components/BottomDock.tsx
-function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, onAddPage, onEditPage, onPrevPage, onNextPage }) {
+function BottomDock({ pages, activeIndex, language, themeMode, accentColor, onSelectPage, onAddPage, onEditPage, onPrevPage, onNextPage }) {
 	const activeTabRef = import_react.useRef(null);
+	const t = getTranslations(language);
+	const isRtl = language === "ar";
 	import_react.useEffect(() => {
 		activeTabRef.current?.scrollIntoView({
 			behavior: "smooth",
@@ -12057,6 +12469,7 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 	}, [activeIndex, pages.length]);
 	const isLight = themeMode === "light";
 	const activePage = pages[activeIndex] ?? pages[0];
+	const activePageName = activePage ? getLocalizedPageName(activePage, language) : "";
 	const canPrev = activeIndex > 0;
 	const canNext = activeIndex < pages.length - 1;
 	const dockBg = isLight ? "bg-white/75 border-slate-900/12 shadow-[0_14px_40px_rgba(15,23,42,0.12)]" : "bg-neutral-950/48 border-white/18 shadow-[0_14px_40px_rgba(0,0,0,0.45)]";
@@ -12067,10 +12480,10 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: `hidden md:block absolute start-0 bottom-2 text-xs font-medium select-none ${isLight ? "text-slate-600" : "text-white/65 drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)]"}`,
-					children: "OS New Tab"
+					children: t.appName
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("nav", {
-					"aria-label": "التنقل بين الصفحات",
+					"aria-label": t.pagesNavAria,
 					className: "pointer-events-auto flex flex-col items-center gap-2 max-w-full",
 					children: [pages.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "flex items-center gap-1.5",
@@ -12086,17 +12499,20 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 							}, page.id);
 						})
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						dir: "rtl",
+						dir: isRtl ? "rtl" : "ltr",
 						className: `flex items-center gap-1 sm:gap-1.5 p-1.5 backdrop-blur-2xl border rounded-2xl max-w-[calc(100vw-24px)] ${dockBg}`,
 						children: [
 							pages.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: onPrevPage,
 								disabled: !canPrev,
-								"aria-label": "الصفحة السابقة",
-								title: "الصفحة السابقة",
+								"aria-label": t.prevPage,
+								title: t.prevPage,
 								className: `hidden sm:inline-flex min-h-[40px] min-w-[34px] items-center justify-center rounded-xl transition-colors cursor-pointer shrink-0 disabled:opacity-25 disabled:cursor-default ${isLight ? "text-slate-700 hover:bg-slate-900/8" : "text-white/75 hover:bg-white/12 hover:text-white"}`,
-								children: /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
+								children: isRtl ? /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
+									size: 17,
+									"aria-hidden": "true"
+								}) : /* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
 									size: 17,
 									"aria-hidden": "true"
 								})
@@ -12104,9 +12520,10 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "flex items-center gap-1 min-w-0 overflow-x-auto no-scrollbar",
 								role: "tablist",
-								"aria-label": "الصفحات",
+								"aria-label": t.pagesTablistAria,
 								children: pages.map((page, idx) => {
 									const isActive = idx === activeIndex;
+									const displayName = getLocalizedPageName(page, language);
 									return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										ref: isActive ? activeTabRef : null,
 										type: "button",
@@ -12117,7 +12534,7 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 											e.preventDefault();
 											onEditPage(page);
 										},
-										title: page.name,
+										title: displayName,
 										className: `dock-pill-transition relative min-h-[44px] px-2.5 sm:px-3.5 rounded-xl flex items-center gap-1.5 sm:gap-2 text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${isActive ? isLight ? "bg-white text-slate-900 shadow-sm" : "bg-white/18 text-white shadow-sm" : isLight ? "text-slate-600 hover:bg-slate-900/6 hover:text-slate-900" : "text-white/70 hover:bg-white/10 hover:text-white"}`,
 										style: isActive ? { boxShadow: `inset 0 0 0 1px ${page.theme.accentColor}66` } : void 0,
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -12129,7 +12546,7 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 											})
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											className: "max-w-[76px] sm:max-w-[120px] truncate",
-											children: page.name
+											children: displayName
 										})]
 									}, page.id);
 								})
@@ -12138,10 +12555,13 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 								type: "button",
 								onClick: onNextPage,
 								disabled: !canNext,
-								"aria-label": "الصفحة التالية",
-								title: "الصفحة التالية",
+								"aria-label": t.nextPage,
+								title: t.nextPage,
 								className: `hidden sm:inline-flex min-h-[40px] min-w-[34px] items-center justify-center rounded-xl transition-colors cursor-pointer shrink-0 disabled:opacity-25 disabled:cursor-default ${isLight ? "text-slate-700 hover:bg-slate-900/8" : "text-white/75 hover:bg-white/12 hover:text-white"}`,
-								children: /* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
+								children: isRtl ? /* @__PURE__ */ import_jsx_runtime.jsx(ChevronLeft, {
+									size: 17,
+									"aria-hidden": "true"
+								}) : /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, {
 									size: 17,
 									"aria-hidden": "true"
 								})
@@ -12153,8 +12573,8 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 							activePage && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => onEditPage(activePage),
-								title: `تخصيص صفحة ${activePage.name}`,
-								"aria-label": `تعديل الصفحة الحالية ${activePage.name}`,
+								title: t.editCurrentPage(activePageName),
+								"aria-label": t.editCurrentPage(activePageName),
 								className: `min-h-[44px] min-w-[38px] sm:min-w-[40px] inline-flex items-center justify-center rounded-xl transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 ${isLight ? "text-slate-700 hover:bg-slate-900/8" : "text-white/80 hover:bg-white/14 hover:text-white"}`,
 								children: /* @__PURE__ */ import_jsx_runtime.jsx(Pencil, {
 									size: 15,
@@ -12164,8 +12584,8 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: onAddPage,
-								title: "إضافة صفحة جديدة",
-								"aria-label": "إضافة صفحة جديدة",
+								title: t.addPageTitle,
+								"aria-label": t.addPageTitle,
 								className: "min-h-[44px] min-w-[40px] px-2.5 sm:px-3.5 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs sm:text-[13px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2",
 								style: {
 									backgroundColor: accentColor,
@@ -12177,7 +12597,7 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 									"aria-hidden": "true"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "hidden sm:inline",
-									children: "إضافة صفحة"
+									children: t.addPage
 								})]
 							})
 						]
@@ -12185,7 +12605,7 @@ function BottomDock({ pages, activeIndex, themeMode, accentColor, onSelectPage, 
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: `hidden lg:block absolute end-0 bottom-2 text-xs select-none ${isLight ? "text-slate-500" : "text-white/50"}`,
-					children: "اسحب أو استخدم الأسهم للتنقل"
+					children: t.swipeHint
 				})
 			]
 		})
@@ -12413,729 +12833,15 @@ var QUICK_EMOJIS = [
 	"✨",
 	"⭐"
 ];
-// src/utils/imageUpload.ts
-/**
-* Reads an image file and downscales it gently so multiple custom per-page
-* wallpapers fit comfortably inside browser localStorage.
-*/
-function readImageAsDataUrl(file, maxDimension = 1600, quality = .82) {
-	return new Promise((resolve, reject) => {
-		const reader = new FileReader();
-		reader.onerror = () => reject(/* @__PURE__ */ new Error("تعذر قراءة ملف الصورة."));
-		reader.onload = () => {
-			const result = typeof reader.result === "string" ? reader.result : "";
-			if (!result) {
-				reject(/* @__PURE__ */ new Error("ملف الصورة فارغ."));
-				return;
-			}
-			if (file.type === "image/svg+xml" || file.size < 16e4) {
-				resolve(result);
-				return;
-			}
-			const img = new Image();
-			img.onerror = () => resolve(result);
-			img.onload = () => {
-				const largest = Math.max(img.width, img.height);
-				if (largest <= maxDimension && file.size < 65e4) {
-					resolve(result);
-					return;
-				}
-				const scale = Math.min(1, maxDimension / largest);
-				const width = Math.max(1, Math.round(img.width * scale));
-				const height = Math.max(1, Math.round(img.height * scale));
-				const canvas = document.createElement("canvas");
-				canvas.width = width;
-				canvas.height = height;
-				const ctx = canvas.getContext("2d");
-				if (!ctx) {
-					resolve(result);
-					return;
-				}
-				ctx.drawImage(img, 0, 0, width, height);
-				try {
-					const compressed = canvas.toDataURL("image/webp", quality);
-					resolve(compressed.startsWith("data:image/webp") ? compressed : canvas.toDataURL("image/jpeg", quality));
-				} catch {
-					resolve(result);
-				}
-			};
-			img.src = result;
-		};
-		reader.readAsDataURL(file);
-	});
-}
-// src/components/PageModal.tsx
-function PageModal({ open, editingPage, pageIndex, pageCount, activeThemeMode, onClose, onSave, onDelete, onMove }) {
-	const [name, setName] = import_react.useState("");
-	const [iconTab, setIconTab] = import_react.useState("lucide");
-	const [lucideIcon, setLucideIcon] = import_react.useState("folder");
-	const [emojiValue, setEmojiValue] = import_react.useState("📚");
-	const [imageUrlInput, setImageUrlInput] = import_react.useState("");
-	const [theme, setTheme] = import_react.useState(() => createThemeFromPreset("slate-ocean"));
-	const [error, setError] = import_react.useState("");
-	const [uploading, setUploading] = import_react.useState(false);
-	const [confirmDelete, setConfirmDelete] = import_react.useState(false);
-	import_react.useEffect(() => {
-		if (!open) return;
-		setError("");
-		setConfirmDelete(false);
-		if (editingPage) {
-			setName(editingPage.name);
-			setIconTab(editingPage.icon.kind);
-			setLucideIcon(editingPage.icon.kind === "lucide" ? editingPage.icon.value : "folder");
-			setEmojiValue(editingPage.icon.kind === "emoji" ? editingPage.icon.value : "✨");
-			setImageUrlInput(editingPage.icon.kind === "image" ? editingPage.icon.value : "");
-			setTheme({ ...editingPage.theme });
-		} else {
-			const nextPreset = THEME_PRESETS[(pageCount + 1) % THEME_PRESETS.length];
-			setName("");
-			setIconTab("lucide");
-			setLucideIcon("folder");
-			setEmojiValue("📚");
-			setImageUrlInput("");
-			setTheme(createThemeFromPreset(nextPreset.id));
-		}
-	}, [
-		open,
-		editingPage,
-		pageCount
-	]);
-	import_react.useEffect(() => {
-		if (!open) return;
-		const onKeyDown = (e) => {
-			if (e.key === "Escape") onClose();
-		};
-		window.addEventListener("keydown", onKeyDown);
-		return () => window.removeEventListener("keydown", onKeyDown);
-	}, [open, onClose]);
-	if (!open) return null;
-	const isLight = activeThemeMode === "light";
-	const currentIcon = iconTab === "emoji" ? {
-		kind: "emoji",
-		value: emojiValue.trim() || "✨"
-	} : iconTab === "image" ? {
-		kind: "image",
-		value: imageUrlInput.trim()
-	} : {
-		kind: "lucide",
-		value: lucideIcon || "globe"
-	};
-	async function handleIconUpload(e) {
-		const file = e.target.files?.[0];
-		if (!file) return;
-		setUploading(true);
-		setError("");
-		try {
-			const dataUrl = await readImageAsDataUrl(file, 160, .85);
-			setImageUrlInput(dataUrl);
-			setIconTab("image");
-		} catch {
-			setError("تعذر تحميل صورة الأيقونة.");
-		} finally {
-			setUploading(false);
-		}
-	}
-	async function handleBgUpload(e) {
-		const file = e.target.files?.[0];
-		if (!file) return;
-		setUploading(true);
-		setError("");
-		try {
-			const dataUrl = await readImageAsDataUrl(file, 1600, .8);
-			setTheme((prev) => ({
-				...prev,
-				customBgImage: dataUrl
-			}));
-		} catch {
-			setError("تعذر تحميل صورة الخلفية.");
-		} finally {
-			setUploading(false);
-		}
-	}
-	function handleSubmit(e) {
-		e.preventDefault();
-		const trimmed = name.trim();
-		if (!trimmed) {
-			setError("يرجى إدخال اسم للصفحة.");
-			return;
-		}
-		if (iconTab === "image" && !currentIcon.value) {
-			setError("يرجى إدخال رابط صورة الأيقونة أو رفع صورة.");
-			return;
-		}
-		onSave({
-			name: trimmed,
-			icon: currentIcon,
-			theme
-		});
-	}
-	const surfaceClass = isLight ? "bg-white/95 text-slate-900 border-slate-900/12" : "bg-[#1f1817]/95 text-[#f5ece9] border-white/15";
-	const inputClass = isLight ? "bg-slate-100/90 border-slate-300/80 text-slate-900 placeholder:text-slate-400 focus:border-slate-500" : "bg-white/8 border-white/14 text-white placeholder:text-white/40 focus:border-white/45";
-	const mutedText = isLight ? "text-slate-600" : "text-white/65";
-	const tabIdle = isLight ? "text-slate-600 hover:bg-slate-200/70" : "text-white/65 hover:bg-white/10";
-	const tabActive = isLight ? "bg-white text-slate-900 shadow-sm" : "bg-white/18 text-white";
-	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm",
-		role: "dialog",
-		"aria-modal": "true",
-		"aria-labelledby": "page-modal-title",
-		onClick: onClose,
-		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: `w-full max-w-[540px] max-h-[90vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${surfaceClass}`,
-			onClick: (e) => e.stopPropagation(),
-			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: `flex items-center justify-between px-6 py-4 border-b ${isLight ? "border-slate-200" : "border-white/10"}`,
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-center gap-3 min-w-0",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: `w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${isLight ? "bg-slate-100" : "bg-white/10"}`,
-						style: { color: theme.accentColor },
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(PageIconDisplay, {
-							icon: currentIcon,
-							size: 20
-						})
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-						id: "page-modal-title",
-						className: "text-lg font-semibold truncate",
-						children: editingPage ? `تخصيص "${editingPage.name}"` : "إضافة صفحة جديدة"
-					})]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-					type: "button",
-					onClick: onClose,
-					"aria-label": "إغلاق",
-					className: `w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${isLight ? "hover:bg-slate-100 text-slate-600" : "hover:bg-white/10 text-white/70"}`,
-					children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { size: 18 })
-				})]
-			}), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
-				onSubmit: handleSubmit,
-				className: "overflow-y-auto os-scroll px-6 py-5 space-y-5",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-						htmlFor: "pageNameInput",
-						className: `block text-xs font-medium mb-1.5 ${mutedText}`,
-						children: "اسم الصفحة"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-						id: "pageNameInput",
-						type: "text",
-						value: name,
-						onChange: (e) => {
-							setName(e.target.value);
-							if (error) setError("");
-						},
-						placeholder: "مثال: العمل، التواصل، الألعاب...",
-						maxLength: 28,
-						autoFocus: true,
-						className: `w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${inputClass}`
-					})] }),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center justify-between mb-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: `text-xs font-medium ${mutedText}`,
-								children: "أيقونة الصفحة"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: `flex items-center gap-1 p-1 rounded-xl ${isLight ? "bg-slate-100" : "bg-white/8"}`,
-								children: [
-									["lucide", "أيقونات"],
-									["emoji", "إيموجي"],
-									["image", "صورة"]
-								].map(([kind, label]) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => setIconTab(kind),
-									className: `px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${iconTab === kind ? tabActive : tabIdle}`,
-									children: label
-								}, kind))
-							})]
-						}),
-						iconTab === "lucide" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "grid grid-cols-6 sm:grid-cols-8 gap-2",
-							children: PAGE_ICON_OPTIONS.map((opt) => {
-								const selected = lucideIcon === opt.id;
-								return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => setLucideIcon(opt.id),
-									title: opt.label,
-									"aria-label": opt.label,
-									"aria-pressed": selected,
-									className: `h-10 rounded-xl flex items-center justify-center border transition-all cursor-pointer ${selected ? isLight ? "bg-slate-900/8 border-slate-900/30" : "bg-white/18 border-white/45" : isLight ? "bg-slate-50 border-slate-200/70 text-slate-600 hover:bg-slate-100" : "bg-white/5 border-white/10 text-white/75 hover:bg-white/12"}`,
-									style: selected ? {
-										color: theme.accentColor,
-										borderColor: theme.accentColor
-									} : void 0,
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(PageIconDisplay, {
-										icon: {
-											kind: "lucide",
-											value: opt.id
-										},
-										size: 18
-									})
-								}, opt.id);
-							})
-						}),
-						iconTab === "emoji" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "space-y-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "flex items-center gap-2",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									type: "text",
-									value: emojiValue,
-									onChange: (e) => setEmojiValue(e.target.value),
-									placeholder: "اكتب أي إيموجي مثل 🎯",
-									"aria-label": "إيموجي مخصص",
-									maxLength: 8,
-									className: `flex-1 rounded-xl border px-3.5 py-2 text-sm outline-none ${inputClass}`
-								})
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "grid grid-cols-8 gap-1.5",
-								children: QUICK_EMOJIS.map((em) => {
-									const selected = emojiValue === em;
-									return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: () => setEmojiValue(em),
-										"aria-label": `اختر إيموجي ${em}`,
-										className: `h-9 rounded-lg text-lg flex items-center justify-center border transition-all cursor-pointer ${selected ? isLight ? "bg-slate-200 border-slate-400" : "bg-white/20 border-white/45" : isLight ? "bg-slate-50 border-slate-200 hover:bg-slate-100" : "bg-white/5 border-white/10 hover:bg-white/12"}`,
-										children: em
-									}, em);
-								})
-							})]
-						}),
-						iconTab === "image" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "space-y-2.5",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-								type: "url",
-								dir: "ltr",
-								value: imageUrlInput.startsWith("data:") ? "" : imageUrlInput,
-								onChange: (e) => setImageUrlInput(e.target.value),
-								placeholder: "https://example.com/icon.png",
-								"aria-label": "رابط صورة الأيقونة",
-								className: `w-full rounded-xl border px-3.5 py-2 text-sm outline-none ${inputClass}`
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-								className: `inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium cursor-pointer transition-colors ${isLight ? "bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200" : "bg-white/8 border-white/16 text-white/85 hover:bg-white/14"}`,
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx(Upload, {
-										size: 14,
-										"aria-hidden": "true"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: uploading ? "جارٍ التحميل..." : "رفع أيقونة من الجهاز" }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										type: "file",
-										accept: "image/*",
-										onChange: handleIconUpload,
-										className: "hidden"
-									})
-								]
-							})]
-						})
-					] }),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center justify-between mb-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: `text-xs font-medium ${mutedText}`,
-								children: "ثيم الصفحة المستقل"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: `flex items-center gap-1 p-0.5 rounded-lg ${isLight ? "bg-slate-100" : "bg-white/8"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => setTheme((prev) => ({
-										...prev,
-										mode: "dark"
-									})),
-									className: `px-2.5 py-1 rounded-md text-[11px] font-medium cursor-pointer transition-colors ${theme.mode === "dark" ? tabActive : tabIdle}`,
-									children: "داكن"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => setTheme((prev) => ({
-										...prev,
-										mode: "light"
-									})),
-									className: `px-2.5 py-1 rounded-md text-[11px] font-medium cursor-pointer transition-colors ${theme.mode === "light" ? tabActive : tabIdle}`,
-									children: "فاتح"
-								})]
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "grid grid-cols-2 sm:grid-cols-4 gap-2",
-							children: THEME_PRESETS.map((preset) => {
-								const selected = theme.presetId === preset.id && !theme.customBgImage;
-								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => setTheme({
-										presetId: preset.id,
-										mode: preset.mode,
-										accentColor: preset.accentColor,
-										shortcutSurface: preset.shortcutSurface,
-										customBgImage: "",
-										overlayOpacity: preset.overlayOpacity
-									}),
-									className: `group rounded-xl overflow-hidden border text-start transition-all cursor-pointer ${selected ? "ring-2 ring-offset-1 ring-offset-transparent" : isLight ? "border-slate-200 hover:border-slate-400" : "border-white/12 hover:border-white/35"}`,
-									style: selected ? {
-										borderColor: preset.accentColor,
-										["--tw-ring-color"]: `${preset.accentColor}80`
-									} : void 0,
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "h-10 w-full relative",
-										style: { background: preset.previewBackground },
-										children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "absolute bottom-1.5 end-1.5 w-3 h-3 rounded-full border border-white/50",
-											style: { backgroundColor: preset.accentColor }
-										})
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: `px-2 py-1.5 text-[11px] font-medium truncate ${isLight ? "bg-slate-50 text-slate-800" : "bg-white/6 text-white/90"}`,
-										children: preset.name
-									})]
-								}, preset.id);
-							})
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "mt-3 flex flex-wrap items-center justify-between gap-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2.5",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-										htmlFor: "pageAccentColor",
-										className: `text-xs font-medium ${mutedText}`,
-										children: "لون التمييز"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										id: "pageAccentColor",
-										type: "color",
-										value: theme.accentColor,
-										onChange: (e) => setTheme((prev) => ({
-											...prev,
-											accentColor: e.target.value
-										})),
-										className: "w-8 h-8 rounded-full border-0 cursor-pointer bg-transparent p-0"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										dir: "ltr",
-										className: `text-xs font-mono ${mutedText}`,
-										children: theme.accentColor
-									})
-								]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									className: `inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${isLight ? "bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200" : "bg-white/8 border-white/16 text-white/85 hover:bg-white/14"}`,
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx(ImagePlus, {
-											size: 14,
-											"aria-hidden": "true"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: theme.customBgImage ? "تغيير الخلفية" : "خلفية مخصصة" }),
-										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-											type: "file",
-											accept: "image/*",
-											onChange: handleBgUpload,
-											className: "hidden"
-										})
-									]
-								}), theme.customBgImage && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => setTheme((prev) => ({
-										...prev,
-										customBgImage: ""
-									})),
-									className: `text-xs underline cursor-pointer ${mutedText}`,
-									children: "إزالة"
-								})]
-							})]
-						})
-					] }),
-					editingPage && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `pt-4 border-t flex flex-wrap items-center justify-between gap-3 ${isLight ? "border-slate-200" : "border-white/10"}`,
-						children: [onMove && pageCount > 1 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-1.5",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: `text-xs ${mutedText} me-1`,
-									children: "ترتيب:"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									disabled: pageIndex <= 0,
-									onClick: () => onMove(pageIndex, pageIndex - 1),
-									"aria-label": "تحريك الصفحة لليسار",
-									className: `h-8 px-2.5 rounded-lg border inline-flex items-center gap-1 text-xs cursor-pointer disabled:opacity-35 disabled:cursor-default ${isLight ? "border-slate-300 hover:bg-slate-100" : "border-white/14 hover:bg-white/10"}`,
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
-										size: 13,
-										"aria-hidden": "true"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تقديم" })]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									disabled: pageIndex >= pageCount - 1,
-									onClick: () => onMove(pageIndex, pageIndex + 1),
-									"aria-label": "تحريك الصفحة لليمين",
-									className: `h-8 px-2.5 rounded-lg border inline-flex items-center gap-1 text-xs cursor-pointer disabled:opacity-35 disabled:cursor-default ${isLight ? "border-slate-300 hover:bg-slate-100" : "border-white/14 hover:bg-white/10"}`,
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تأخير" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, {
-										size: 13,
-										"aria-hidden": "true"
-									})]
-								})
-							]
-						}), onDelete && pageCount > 1 && /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: confirmDelete ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-xs text-rose-400",
-									children: "حذف الصفحة ومواقعها؟"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => onDelete(editingPage.id),
-									className: "h-8 px-3 rounded-lg bg-rose-500 text-white text-xs font-semibold cursor-pointer hover:bg-rose-600",
-									children: "تأكيد"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => setConfirmDelete(false),
-									className: `h-8 px-2.5 rounded-lg text-xs cursor-pointer ${mutedText}`,
-									children: "تراجع"
-								})
-							]
-						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: () => setConfirmDelete(true),
-							className: "h-8 px-3 rounded-lg text-xs font-medium text-rose-400 hover:bg-rose-500/15 inline-flex items-center gap-1.5 cursor-pointer transition-colors",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, {
-								size: 14,
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "حذف الصفحة" })]
-						}) })]
-					}),
-					error && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						role: "alert",
-						className: "text-xs text-rose-400 font-medium",
-						children: error
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center justify-end gap-2.5 pt-1",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: onClose,
-							className: `rounded-xl px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer ${isLight ? "bg-slate-100 text-slate-700 hover:bg-slate-200" : "bg-white/10 text-white/80 hover:bg-white/16"}`,
-							children: "إلغاء"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "submit",
-							disabled: uploading,
-							className: "rounded-xl px-5 py-2.5 text-sm font-semibold transition-all cursor-pointer hover:brightness-110 active:scale-95 disabled:opacity-60",
-							style: {
-								backgroundColor: theme.accentColor,
-								color: theme.mode === "light" ? "#ffffff" : "#181211"
-							},
-							children: editingPage ? "حفظ التغييرات" : "إنشاء الصفحة"
-						})]
-					})
-				]
-			})]
-		})
-	});
-}
-// src/components/ShortcutModal.tsx
-function ShortcutModal({ open, pages, sourcePageId, editingShortcut, themeMode, accentColor, onClose, onSave }) {
-	const [title, setTitle] = import_react.useState("");
-	const [url, setUrl] = import_react.useState("");
-	const [customIcon, setCustomIcon] = import_react.useState("");
-	const [bgColor, setBgColor] = import_react.useState("#382825");
-	const [targetPageId, setTargetPageId] = import_react.useState(sourcePageId);
-	const [error, setError] = import_react.useState("");
-	import_react.useEffect(() => {
-		if (!open) return;
-		setError("");
-		setTargetPageId(sourcePageId);
-		if (editingShortcut) {
-			setTitle(editingShortcut.title);
-			setUrl(editingShortcut.url);
-			setCustomIcon(editingShortcut.customIcon);
-			setBgColor(editingShortcut.bgColor || "#382825");
-		} else {
-			const sourcePage = pages.find((p) => p.id === sourcePageId);
-			setTitle("");
-			setUrl("");
-			setCustomIcon("");
-			setBgColor(sourcePage?.theme.mode === "light" ? "#1e293b" : sourcePage?.theme.shortcutSurface || "#382825");
-		}
-	}, [
-		open,
-		editingShortcut,
-		sourcePageId,
-		pages
-	]);
-	import_react.useEffect(() => {
-		if (!open) return;
-		const onKeyDown = (e) => {
-			if (e.key === "Escape") onClose();
-		};
-		window.addEventListener("keydown", onKeyDown);
-		return () => window.removeEventListener("keydown", onKeyDown);
-	}, [open, onClose]);
-	if (!open) return null;
-	const isLight = themeMode === "light";
-	const surfaceClass = isLight ? "bg-white/95 text-slate-900 border-slate-900/12" : "bg-[#1f1817]/95 text-[#f5ece9] border-white/15";
-	const inputClass = isLight ? "bg-slate-100/90 border-slate-300/80 text-slate-900 placeholder:text-slate-400 focus:border-slate-500" : "bg-white/8 border-white/14 text-white placeholder:text-white/40 focus:border-white/45";
-	const mutedText = isLight ? "text-slate-600" : "text-white/65";
-	function handleSubmit(e) {
-		e.preventDefault();
-		if (!title.trim()) {
-			setError("يرجى إدخال اسم الموقع.");
-			return;
-		}
-		if (!url.trim()) {
-			setError("يرجى إدخال رابط الموقع.");
-			return;
-		}
-		onSave({
-			title: title.trim(),
-			url: url.trim(),
-			customIcon: customIcon.trim(),
-			bgColor,
-			targetPageId
-		});
-	}
-	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm",
-		role: "dialog",
-		"aria-modal": "true",
-		"aria-labelledby": "shortcut-modal-title",
-		onClick: onClose,
-		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: `w-full max-w-[430px] rounded-2xl border shadow-2xl overflow-hidden ${surfaceClass}`,
-			onClick: (e) => e.stopPropagation(),
-			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: `flex items-center justify-between px-6 py-4 border-b ${isLight ? "border-slate-200" : "border-white/10"}`,
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-					id: "shortcut-modal-title",
-					className: "text-lg font-semibold",
-					children: editingShortcut ? "تعديل الاختصار" : "إضافة موقع"
-				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-					type: "button",
-					onClick: onClose,
-					"aria-label": "إغلاق",
-					className: `w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${isLight ? "hover:bg-slate-100 text-slate-600" : "hover:bg-white/10 text-white/70"}`,
-					children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { size: 18 })
-				})]
-			}), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
-				onSubmit: handleSubmit,
-				className: "px-6 py-5 space-y-4",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-						htmlFor: "siteNameInput",
-						className: `block text-xs font-medium mb-1.5 ${mutedText}`,
-						children: "الاسم"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-						id: "siteNameInput",
-						type: "text",
-						value: title,
-						onChange: (e) => {
-							setTitle(e.target.value);
-							if (error) setError("");
-						},
-						placeholder: "مثال: GitHub",
-						autoFocus: true,
-						className: `w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${inputClass}`
-					})] }),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-						htmlFor: "siteUrlInput",
-						className: `block text-xs font-medium mb-1.5 ${mutedText}`,
-						children: "الرابط (URL)"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-						id: "siteUrlInput",
-						type: "text",
-						dir: "ltr",
-						value: url,
-						onChange: (e) => {
-							setUrl(e.target.value);
-							if (error) setError("");
-						},
-						placeholder: "https://github.com",
-						className: `w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${inputClass}`
-					})] }),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-							htmlFor: "siteIconInput",
-							className: `block text-xs font-medium mb-1.5 ${mutedText}`,
-							children: "رابط أيقونة مخصصة (اختياري)"
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-							id: "siteIconInput",
-							type: "url",
-							dir: "ltr",
-							value: customIcon,
-							onChange: (e) => setCustomIcon(e.target.value),
-							placeholder: "https://example.com/icon.png",
-							className: `w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${inputClass}`
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: `text-[11px] mt-1 ${mutedText}`,
-							children: "اتركه فارغاً لجلب أيقونة الموقع تلقائياً."
-						})
-					] }),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "grid grid-cols-2 gap-4 items-end",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-							htmlFor: "siteBgColorInput",
-							className: `block text-xs font-medium mb-1.5 ${mutedText}`,
-							children: "لون خلفية الأيقونة"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2.5 h-10",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-								id: "siteBgColorInput",
-								type: "color",
-								value: bgColor,
-								onChange: (e) => setBgColor(e.target.value),
-								className: "w-9 h-9 rounded-full border-0 cursor-pointer bg-transparent p-0"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								dir: "ltr",
-								className: `text-xs font-mono ${mutedText}`,
-								children: bgColor
-							})]
-						})] }), pages.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-							htmlFor: "sitePageSelect",
-							className: `block text-xs font-medium mb-1.5 ${mutedText}`,
-							children: "الصفحة"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
-							id: "sitePageSelect",
-							value: targetPageId,
-							onChange: (e) => setTargetPageId(e.target.value),
-							className: `w-full h-10 rounded-xl border px-3 text-sm outline-none cursor-pointer ${inputClass}`,
-							children: pages.map((p) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
-								value: p.id,
-								className: isLight ? "bg-white text-slate-900" : "bg-neutral-900 text-white",
-								children: p.name
-							}, p.id))
-						})] })]
-					}),
-					error && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						role: "alert",
-						className: "text-xs text-rose-400 font-medium",
-						children: error
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center justify-end gap-2.5 pt-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: onClose,
-							className: `rounded-xl px-4 py-2.5 text-sm font-medium cursor-pointer transition-colors ${isLight ? "bg-slate-100 text-slate-700 hover:bg-slate-200" : "bg-white/10 text-white/80 hover:bg-white/16"}`,
-							children: "إلغاء"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "submit",
-							className: "rounded-xl px-5 py-2.5 text-sm font-semibold cursor-pointer transition-all hover:brightness-110 active:scale-95",
-							style: {
-								backgroundColor: accentColor,
-								color: isLight ? "#ffffff" : "#181211"
-							},
-							children: editingShortcut ? "حفظ التعديلات" : "حفظ الاختصار"
-						})]
-					})
-				]
-			})]
-		})
-	});
-}
 var WORKSPACE_STORAGE_KEY = "os_new_tab_workspace_v1";
 var LEGACY_SHORTCUTS_KEY = "modern_os_shortcuts";
 var LEGACY_BG_KEY = "modern_os_custom_bg";
+var DEFAULT_SETTINGS = {
+	language: "ar",
+	openLinksInNewTab: false,
+	clock24Hour: false,
+	showQuickLinks: true
+};
 var ORIGINAL_DEFAULT_SHORTCUTS = [
 	{
 		id: "sc_1",
@@ -13291,8 +12997,9 @@ var SOCIAL_DEFAULT_SHORTCUTS = [
 ];
 function createDefaultWorkspace() {
 	return {
-		version: 1,
+		version: 2,
 		activePageId: "page_home",
+		settings: { ...DEFAULT_SETTINGS },
 		pages: [
 			{
 				id: "page_home",
@@ -13560,6 +13267,42 @@ function sanitizeIcon(raw) {
 		value: "globe"
 	};
 }
+function sanitizeSettings(raw) {
+	if (!raw || typeof raw !== "object") return { ...DEFAULT_SETTINGS };
+	const s = raw;
+	return {
+		language: s.language === "en" ? "en" : "ar",
+		openLinksInNewTab: typeof s.openLinksInNewTab === "boolean" ? s.openLinksInNewTab : DEFAULT_SETTINGS.openLinksInNewTab,
+		clock24Hour: typeof s.clock24Hour === "boolean" ? s.clock24Hour : DEFAULT_SETTINGS.clock24Hour,
+		showQuickLinks: typeof s.showQuickLinks === "boolean" ? s.showQuickLinks : DEFAULT_SETTINGS.showQuickLinks
+	};
+}
+function updateSettings(state, patch) {
+	return {
+		...state,
+		settings: {
+			...state.settings,
+			...patch
+		}
+	};
+}
+function searchWorkspaceItems(pages, query, getPageDisplayName = (p) => p.name) {
+	const q = query.trim().toLowerCase();
+	if (!q) return {
+		pages,
+		shortcuts: pages.flatMap((page) => page.shortcuts.map((shortcut) => ({
+			page,
+			shortcut
+		})))
+	};
+	return {
+		pages: pages.filter((page) => page.name.toLowerCase().includes(q) || getPageDisplayName(page).toLowerCase().includes(q)),
+		shortcuts: pages.flatMap((page) => page.shortcuts.filter((shortcut) => shortcut.title.toLowerCase().includes(q) || shortcut.url.toLowerCase().includes(q) || getPageDisplayName(page).toLowerCase().includes(q)).map((shortcut) => ({
+			page,
+			shortcut
+		})))
+	};
+}
 function migrateOrLoadState(rawWorkspaceJson, legacyShortcutsJson, legacyBgImage) {
 	if (rawWorkspaceJson) try {
 		const parsed = JSON.parse(rawWorkspaceJson);
@@ -13572,9 +13315,10 @@ function migrateOrLoadState(rawWorkspaceJson, legacyShortcutsJson, legacyBgImage
 				shortcuts: Array.isArray(p.shortcuts) ? p.shortcuts.map(sanitizeShortcut).filter((s) => s !== null) : []
 			}));
 			if (pages.length > 0) return {
-				version: 1,
+				version: 2,
 				activePageId: pages.some((p) => p.id === parsed.activePageId) ? parsed.activePageId : pages[0].id,
-				pages
+				pages,
+				settings: sanitizeSettings(parsed.settings)
 			};
 		}
 	} catch {}
@@ -13589,8 +13333,1291 @@ function migrateOrLoadState(rawWorkspaceJson, legacyShortcutsJson, legacyBgImage
 	if (legacyBgImage && typeof legacyBgImage === "string" && legacyBgImage.trim()) defaults.pages[0].theme.customBgImage = legacyBgImage.trim();
 	return defaults;
 }
+// src/components/CommandPalette.tsx
+function CommandPalette({ open, pages, settings, themeMode, accentColor, onClose, onSelectPage, onOpenShortcut, onAddPage, onAddSite, onOpenTheme, onOpenSettings, onToggleLanguage, onToggleLinkMode }) {
+	const [query, setQuery] = import_react.useState("");
+	const [activeIdx, setActiveIdx] = import_react.useState(0);
+	const inputRef = import_react.useRef(null);
+	const t = getTranslations(settings.language);
+	const isLight = themeMode === "light";
+	import_react.useEffect(() => {
+		if (!open) return;
+		setQuery("");
+		setActiveIdx(0);
+		window.setTimeout(() => inputRef.current?.focus(), 20);
+	}, [open]);
+	const entries = import_react.useMemo(() => {
+		const getName = (p) => getLocalizedPageName(p, settings.language);
+		const filtered = searchWorkspaceItems(pages, query, getName);
+		const siteEntries = filtered.shortcuts.slice(0, 12).map(({ page, shortcut }) => {
+			const domain = (() => {
+				try {
+					return new URL(shortcut.url).hostname.replace(/^www\./, "");
+				} catch {
+					return shortcut.url;
+				}
+			})();
+			return {
+				key: `sc-${page.id}-${shortcut.id}`,
+				section: "sites",
+				title: shortcut.title,
+				subtitle: `${getName(page)} · ${domain}`,
+				icon: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-7 h-7 rounded-lg flex items-center justify-center overflow-hidden shrink-0",
+					style: { backgroundColor: shortcut.bgColor || "#382825" },
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+						src: shortcut.customIcon || getFaviconUrl(shortcut.url),
+						alt: "",
+						width: 18,
+						height: 18,
+						referrerPolicy: "no-referrer",
+						className: "w-[18px] h-[18px] object-contain"
+					})
+				}),
+				run: () => {
+					onClose();
+					onOpenShortcut(shortcut);
+				}
+			};
+		});
+		const pageEntries = filtered.pages.map((page) => ({
+			key: `pg-${page.id}`,
+			section: "pages",
+			title: getName(page),
+			subtitle: t.siteCount(page.shortcuts.length),
+			icon: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isLight ? "bg-slate-200/80" : "bg-white/10"}`,
+				style: { color: page.theme.accentColor },
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(PageIconDisplay, {
+					icon: page.icon,
+					size: 16
+				})
+			}),
+			run: () => {
+				onSelectPage(page.id);
+				onClose();
+			}
+		}));
+		const q = query.trim().toLowerCase();
+		const rawActions = [
+			{
+				key: "act-new-page",
+				section: "actions",
+				title: t.commandActionNewPage,
+				icon: /* @__PURE__ */ import_jsx_runtime.jsx(Plus, { size: 16 }),
+				run: () => {
+					onClose();
+					onAddPage();
+				}
+			},
+			{
+				key: "act-add-site",
+				section: "actions",
+				title: t.commandActionAddSite,
+				icon: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, { size: 16 }),
+				run: () => {
+					onClose();
+					onAddSite();
+				}
+			},
+			{
+				key: "act-theme",
+				section: "actions",
+				title: t.commandActionTheme,
+				icon: /* @__PURE__ */ import_jsx_runtime.jsx(Palette, { size: 16 }),
+				run: () => {
+					onClose();
+					onOpenTheme();
+				}
+			},
+			{
+				key: "act-settings",
+				section: "actions",
+				title: t.commandActionSettings,
+				icon: /* @__PURE__ */ import_jsx_runtime.jsx(Settings, { size: 16 }),
+				run: () => {
+					onClose();
+					onOpenSettings();
+				}
+			},
+			{
+				key: "act-lang",
+				section: "actions",
+				title: t.commandActionLanguage,
+				icon: /* @__PURE__ */ import_jsx_runtime.jsx(Globe, { size: 16 }),
+				run: () => {
+					onToggleLanguage();
+					onClose();
+				}
+			},
+			{
+				key: "act-link-mode",
+				section: "actions",
+				title: t.commandActionLinkMode(settings.openLinksInNewTab),
+				icon: /* @__PURE__ */ import_jsx_runtime.jsx(ExternalLink, { size: 16 }),
+				run: () => {
+					onToggleLinkMode();
+					onClose();
+				}
+			}
+		];
+		const actionEntries = q ? rawActions.filter((a) => a.title.toLowerCase().includes(q)) : rawActions;
+		return [
+			...siteEntries,
+			...pageEntries,
+			...actionEntries
+		];
+	}, [
+		pages,
+		query,
+		settings.language,
+		settings.openLinksInNewTab,
+		isLight,
+		t,
+		onClose,
+		onOpenShortcut,
+		onSelectPage,
+		onAddPage,
+		onAddSite,
+		onOpenTheme,
+		onOpenSettings,
+		onToggleLanguage,
+		onToggleLinkMode
+	]);
+	import_react.useEffect(() => {
+		setActiveIdx(0);
+	}, [query]);
+	import_react.useEffect(() => {
+		if (!open) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") {
+				e.preventDefault();
+				onClose();
+			} else if (e.key === "ArrowDown") {
+				e.preventDefault();
+				setActiveIdx((prev) => entries.length ? (prev + 1) % entries.length : 0);
+			} else if (e.key === "ArrowUp") {
+				e.preventDefault();
+				setActiveIdx((prev) => entries.length ? (prev - 1 + entries.length) % entries.length : 0);
+			} else if (e.key === "Enter" && entries[activeIdx]) {
+				e.preventDefault();
+				entries[activeIdx].run();
+			}
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [
+		open,
+		entries,
+		activeIdx,
+		onClose
+	]);
+	if (!open) return null;
+	const surfaceClass = isLight ? "bg-white/95 text-slate-900 border-slate-900/12" : "bg-[#1f1817]/95 text-[#f5ece9] border-white/15";
+	const mutedText = isLight ? "text-slate-500" : "text-white/55";
+	const dividerClass = isLight ? "border-slate-200" : "border-white/10";
+	const sections = [
+		{
+			id: "sites",
+			label: t.commandSectionSites
+		},
+		{
+			id: "pages",
+			label: t.commandSectionPages
+		},
+		{
+			id: "actions",
+			label: t.commandSectionActions
+		}
+	];
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed inset-0 z-50 flex items-start justify-center pt-[12vh] p-4 bg-black/55 backdrop-blur-sm",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": t.quickJumpTitle,
+		onClick: onClose,
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			dir: settings.language === "ar" ? "rtl" : "ltr",
+			className: `w-full max-w-[540px] rounded-2xl border shadow-2xl overflow-hidden flex flex-col max-h-[72vh] ${surfaceClass}`,
+			onClick: (e) => e.stopPropagation(),
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: `flex items-center gap-3 px-4 py-3.5 border-b ${dividerClass}`,
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
+							size: 18,
+							className: mutedText,
+							"aria-hidden": "true"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							ref: inputRef,
+							type: "text",
+							value: query,
+							onChange: (e) => setQuery(e.target.value),
+							placeholder: t.commandPlaceholder,
+							"aria-label": t.quickJumpTitle,
+							className: `w-full bg-transparent outline-none text-sm ${isLight ? "text-slate-900 placeholder:text-slate-400" : "text-white placeholder:text-white/45"}`
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("kbd", {
+							dir: "ltr",
+							className: `hidden sm:inline-block px-2 py-0.5 rounded-md text-[11px] font-mono border shrink-0 ${isLight ? "bg-slate-100 border-slate-300 text-slate-500" : "bg-white/8 border-white/15 text-white/60"}`,
+							children: "Esc"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "overflow-y-auto os-scroll p-2 space-y-2",
+					children: entries.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: `py-10 text-center text-sm ${mutedText}`,
+						children: t.commandEmpty
+					}) : sections.map((section) => {
+						const items = entries.map((item, globalIdx) => ({
+							item,
+							globalIdx
+						})).filter(({ item }) => item.section === section.id);
+						if (items.length === 0) return null;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: `px-3 py-1 text-[11px] font-medium ${mutedText}`,
+							children: section.label
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "space-y-0.5",
+							children: items.map(({ item, globalIdx }) => {
+								const active = globalIdx === activeIdx;
+								return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onMouseEnter: () => setActiveIdx(globalIdx),
+									onClick: item.run,
+									className: `w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-start transition-colors cursor-pointer ${active ? isLight ? "bg-slate-900/7 text-slate-900" : "bg-white/14 text-white" : isLight ? "text-slate-700 hover:bg-slate-900/5" : "text-white/85 hover:bg-white/8"}`,
+									style: active ? { boxShadow: `inset 0 0 0 1px ${accentColor}55` } : void 0,
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-3 min-w-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: `shrink-0 flex items-center justify-center ${item.section === "actions" ? mutedText : ""}`,
+											children: item.icon
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "text-sm font-medium truncate",
+												children: item.title
+											}), item.subtitle && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: `text-[11px] truncate ${mutedText}`,
+												children: item.subtitle
+											})]
+										})]
+									})
+								}, item.key);
+							})
+						})] }, section.id);
+					})
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: `px-4 py-2 border-t text-[11px] flex items-center justify-between ${dividerClass} ${mutedText}`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t.commandFooterHint }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						dir: "ltr",
+						className: "font-mono",
+						children: "Ctrl + K"
+					})]
+				})
+			]
+		})
+	});
+}
+// src/utils/imageUpload.ts
+/**
+* Reads an image file and downscales it gently so multiple custom per-page
+* wallpapers fit comfortably inside browser localStorage.
+*/
+function readImageAsDataUrl(file, maxDimension = 1600, quality = .82) {
+	return new Promise((resolve, reject) => {
+		const reader = new FileReader();
+		reader.onerror = () => reject(/* @__PURE__ */ new Error("تعذر قراءة ملف الصورة."));
+		reader.onload = () => {
+			const result = typeof reader.result === "string" ? reader.result : "";
+			if (!result) {
+				reject(/* @__PURE__ */ new Error("ملف الصورة فارغ."));
+				return;
+			}
+			if (file.type === "image/svg+xml" || file.size < 16e4) {
+				resolve(result);
+				return;
+			}
+			const img = new Image();
+			img.onerror = () => resolve(result);
+			img.onload = () => {
+				const largest = Math.max(img.width, img.height);
+				if (largest <= maxDimension && file.size < 65e4) {
+					resolve(result);
+					return;
+				}
+				const scale = Math.min(1, maxDimension / largest);
+				const width = Math.max(1, Math.round(img.width * scale));
+				const height = Math.max(1, Math.round(img.height * scale));
+				const canvas = document.createElement("canvas");
+				canvas.width = width;
+				canvas.height = height;
+				const ctx = canvas.getContext("2d");
+				if (!ctx) {
+					resolve(result);
+					return;
+				}
+				ctx.drawImage(img, 0, 0, width, height);
+				try {
+					const compressed = canvas.toDataURL("image/webp", quality);
+					resolve(compressed.startsWith("data:image/webp") ? compressed : canvas.toDataURL("image/jpeg", quality));
+				} catch {
+					resolve(result);
+				}
+			};
+			img.src = result;
+		};
+		reader.readAsDataURL(file);
+	});
+}
+// src/components/PageModal.tsx
+function PageModal({ open, editingPage, pageIndex, pageCount, language, activeThemeMode, onClose, onSave, onDelete, onMove }) {
+	const [name, setName] = import_react.useState("");
+	const [iconTab, setIconTab] = import_react.useState("lucide");
+	const [lucideIcon, setLucideIcon] = import_react.useState("folder");
+	const [emojiValue, setEmojiValue] = import_react.useState("📚");
+	const [imageUrlInput, setImageUrlInput] = import_react.useState("");
+	const [theme, setTheme] = import_react.useState(() => createThemeFromPreset("slate-ocean"));
+	const [error, setError] = import_react.useState("");
+	const [uploading, setUploading] = import_react.useState(false);
+	const [confirmDelete, setConfirmDelete] = import_react.useState(false);
+	const t = getTranslations(language);
+	const isRtl = language === "ar";
+	import_react.useEffect(() => {
+		if (!open) return;
+		setError("");
+		setConfirmDelete(false);
+		if (editingPage) {
+			setName(getLocalizedPageName(editingPage, language));
+			setIconTab(editingPage.icon.kind);
+			setLucideIcon(editingPage.icon.kind === "lucide" ? editingPage.icon.value : "folder");
+			setEmojiValue(editingPage.icon.kind === "emoji" ? editingPage.icon.value : "✨");
+			setImageUrlInput(editingPage.icon.kind === "image" ? editingPage.icon.value : "");
+			setTheme({ ...editingPage.theme });
+		} else {
+			const nextPreset = THEME_PRESETS[(pageCount + 1) % THEME_PRESETS.length];
+			setName("");
+			setIconTab("lucide");
+			setLucideIcon("folder");
+			setEmojiValue("📚");
+			setImageUrlInput("");
+			setTheme(createThemeFromPreset(nextPreset.id));
+		}
+	}, [
+		open,
+		editingPage,
+		pageCount,
+		language
+	]);
+	import_react.useEffect(() => {
+		if (!open) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [open, onClose]);
+	if (!open) return null;
+	const isLight = activeThemeMode === "light";
+	const currentIcon = iconTab === "emoji" ? {
+		kind: "emoji",
+		value: emojiValue.trim() || "✨"
+	} : iconTab === "image" ? {
+		kind: "image",
+		value: imageUrlInput.trim()
+	} : {
+		kind: "lucide",
+		value: lucideIcon || "globe"
+	};
+	async function handleIconUpload(e) {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		setUploading(true);
+		setError("");
+		try {
+			const dataUrl = await readImageAsDataUrl(file, 160, .85);
+			setImageUrlInput(dataUrl);
+			setIconTab("image");
+		} catch {
+			setError(t.errIconUpload);
+		} finally {
+			setUploading(false);
+		}
+	}
+	async function handleBgUpload(e) {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		setUploading(true);
+		setError("");
+		try {
+			const dataUrl = await readImageAsDataUrl(file, 1600, .8);
+			setTheme((prev) => ({
+				...prev,
+				customBgImage: dataUrl
+			}));
+		} catch {
+			setError(t.errBgUpload);
+		} finally {
+			setUploading(false);
+		}
+	}
+	function handleSubmit(e) {
+		e.preventDefault();
+		const trimmed = name.trim();
+		if (!trimmed) {
+			setError(t.errPageName);
+			return;
+		}
+		if (iconTab === "image" && !currentIcon.value) {
+			setError(t.errIconImage);
+			return;
+		}
+		onSave({
+			name: trimmed,
+			icon: currentIcon,
+			theme
+		});
+	}
+	const surfaceClass = isLight ? "bg-white/95 text-slate-900 border-slate-900/12" : "bg-[#1f1817]/95 text-[#f5ece9] border-white/15";
+	const inputClass = isLight ? "bg-slate-100/90 border-slate-300/80 text-slate-900 placeholder:text-slate-400 focus:border-slate-500" : "bg-white/8 border-white/14 text-white placeholder:text-white/40 focus:border-white/45";
+	const mutedText = isLight ? "text-slate-600" : "text-white/65";
+	const tabIdle = isLight ? "text-slate-600 hover:bg-slate-200/70" : "text-white/65 hover:bg-white/10";
+	const tabActive = isLight ? "bg-white text-slate-900 shadow-sm" : "bg-white/18 text-white";
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "page-modal-title",
+		onClick: onClose,
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			dir: isRtl ? "rtl" : "ltr",
+			className: `w-full max-w-[540px] max-h-[90vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${surfaceClass}`,
+			onClick: (e) => e.stopPropagation(),
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: `flex items-center justify-between px-6 py-4 border-b ${isLight ? "border-slate-200" : "border-white/10"}`,
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-3 min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: `w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${isLight ? "bg-slate-100" : "bg-white/10"}`,
+						style: { color: theme.accentColor },
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(PageIconDisplay, {
+							icon: currentIcon,
+							size: 20
+						})
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+						id: "page-modal-title",
+						className: "text-lg font-semibold truncate",
+						children: editingPage ? t.editPageTitle(getLocalizedPageName(editingPage, language)) : t.addPageTitle
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": t.close,
+					className: `w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${isLight ? "hover:bg-slate-100 text-slate-600" : "hover:bg-white/10 text-white/70"}`,
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { size: 18 })
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+				onSubmit: handleSubmit,
+				className: "overflow-y-auto os-scroll px-6 py-5 space-y-5",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+						htmlFor: "pageNameInput",
+						className: `block text-xs font-medium mb-1.5 ${mutedText}`,
+						children: t.pageNameLabel
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+						id: "pageNameInput",
+						type: "text",
+						value: name,
+						onChange: (e) => {
+							setName(e.target.value);
+							if (error) setError("");
+						},
+						placeholder: t.pageNamePlaceholder,
+						maxLength: 28,
+						autoFocus: true,
+						className: `w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${inputClass}`
+					})] }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between mb-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: `text-xs font-medium ${mutedText}`,
+								children: t.pageIconLabel
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: `flex items-center gap-1 p-1 rounded-xl ${isLight ? "bg-slate-100" : "bg-white/8"}`,
+								children: [
+									["lucide", t.iconTabIcons],
+									["emoji", t.iconTabEmoji],
+									["image", t.iconTabImage]
+								].map(([kind, label]) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setIconTab(kind),
+									className: `px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${iconTab === kind ? tabActive : tabIdle}`,
+									children: label
+								}, kind))
+							})]
+						}),
+						iconTab === "lucide" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "grid grid-cols-6 sm:grid-cols-8 gap-2",
+							children: PAGE_ICON_OPTIONS.map((opt) => {
+								const selected = lucideIcon === opt.id;
+								const label = t.iconLabels[opt.id] ?? opt.label;
+								return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setLucideIcon(opt.id),
+									title: label,
+									"aria-label": label,
+									"aria-pressed": selected,
+									className: `h-10 rounded-xl flex items-center justify-center border transition-all cursor-pointer ${selected ? isLight ? "bg-slate-900/8 border-slate-900/30" : "bg-white/18 border-white/45" : isLight ? "bg-slate-50 border-slate-200/70 text-slate-600 hover:bg-slate-100" : "bg-white/5 border-white/10 text-white/75 hover:bg-white/12"}`,
+									style: selected ? {
+										color: theme.accentColor,
+										borderColor: theme.accentColor
+									} : void 0,
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(PageIconDisplay, {
+										icon: {
+											kind: "lucide",
+											value: opt.id
+										},
+										size: 18
+									})
+								}, opt.id);
+							})
+						}),
+						iconTab === "emoji" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "text",
+								value: emojiValue,
+								onChange: (e) => setEmojiValue(e.target.value),
+								placeholder: t.customEmojiPlaceholder,
+								"aria-label": t.customEmojiAria,
+								maxLength: 8,
+								className: `w-full rounded-xl border px-3.5 py-2 text-sm outline-none ${inputClass}`
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "grid grid-cols-8 gap-1.5",
+								children: QUICK_EMOJIS.map((em) => {
+									return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => setEmojiValue(em),
+										"aria-label": em,
+										className: `h-9 rounded-lg text-lg flex items-center justify-center border transition-all cursor-pointer ${emojiValue === em ? isLight ? "bg-slate-200 border-slate-400" : "bg-white/20 border-white/45" : isLight ? "bg-slate-50 border-slate-200 hover:bg-slate-100" : "bg-white/5 border-white/10 hover:bg-white/12"}`,
+										children: em
+									}, em);
+								})
+							})]
+						}),
+						iconTab === "image" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "url",
+								dir: "ltr",
+								value: imageUrlInput.startsWith("data:") ? "" : imageUrlInput,
+								onChange: (e) => setImageUrlInput(e.target.value),
+								placeholder: "https://example.com/icon.png",
+								"aria-label": t.iconUrlAria,
+								className: `w-full rounded-xl border px-3.5 py-2 text-sm outline-none ${inputClass}`
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								className: `inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium cursor-pointer transition-colors ${isLight ? "bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200" : "bg-white/8 border-white/16 text-white/85 hover:bg-white/14"}`,
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx(Upload, {
+										size: 14,
+										"aria-hidden": "true"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: uploading ? t.uploading : t.uploadIconBtn }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "file",
+										accept: "image/*",
+										onChange: handleIconUpload,
+										className: "hidden"
+									})
+								]
+							})]
+						})
+					] }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between mb-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: `text-xs font-medium ${mutedText}`,
+								children: t.pageThemeLabel
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: `flex items-center gap-1 p-0.5 rounded-lg ${isLight ? "bg-slate-100" : "bg-white/8"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setTheme((prev) => ({
+										...prev,
+										mode: "dark"
+									})),
+									className: `px-2.5 py-1 rounded-md text-[11px] font-medium cursor-pointer transition-colors ${theme.mode === "dark" ? tabActive : tabIdle}`,
+									children: t.modeDark
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setTheme((prev) => ({
+										...prev,
+										mode: "light"
+									})),
+									className: `px-2.5 py-1 rounded-md text-[11px] font-medium cursor-pointer transition-colors ${theme.mode === "light" ? tabActive : tabIdle}`,
+									children: t.modeLight
+								})]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "grid grid-cols-2 sm:grid-cols-4 gap-2",
+							children: THEME_PRESETS.map((preset) => {
+								const selected = theme.presetId === preset.id && !theme.customBgImage;
+								const presetLabel = t.themeNames[preset.id] ?? preset.name;
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => setTheme({
+										presetId: preset.id,
+										mode: preset.mode,
+										accentColor: preset.accentColor,
+										shortcutSurface: preset.shortcutSurface,
+										customBgImage: "",
+										overlayOpacity: preset.overlayOpacity
+									}),
+									className: `rounded-xl overflow-hidden border text-start transition-all cursor-pointer ${selected ? "ring-2 ring-offset-1 ring-offset-transparent" : isLight ? "border-slate-200 hover:border-slate-400" : "border-white/12 hover:border-white/35"}`,
+									style: selected ? {
+										borderColor: preset.accentColor,
+										["--tw-ring-color"]: `${preset.accentColor}80`
+									} : void 0,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "h-10 w-full relative",
+										style: { background: preset.previewBackground },
+										children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "absolute bottom-1.5 end-1.5 w-3 h-3 rounded-full border border-white/50",
+											style: { backgroundColor: preset.accentColor }
+										})
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: `px-2 py-1.5 text-[11px] font-medium truncate ${isLight ? "bg-slate-50 text-slate-800" : "bg-white/6 text-white/90"}`,
+										children: presetLabel
+									})]
+								}, preset.id);
+							})
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mt-3 flex flex-wrap items-center justify-between gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+										htmlFor: "pageAccentColor",
+										className: `text-xs font-medium ${mutedText}`,
+										children: t.accentColorLabel
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										id: "pageAccentColor",
+										type: "color",
+										value: theme.accentColor,
+										onChange: (e) => setTheme((prev) => ({
+											...prev,
+											accentColor: e.target.value
+										})),
+										className: "w-8 h-8 rounded-full border-0 cursor-pointer bg-transparent p-0"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										dir: "ltr",
+										className: `text-xs font-mono ${mutedText}`,
+										children: theme.accentColor
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: `inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${isLight ? "bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200" : "bg-white/8 border-white/16 text-white/85 hover:bg-white/14"}`,
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(ImagePlus, {
+											size: 14,
+											"aria-hidden": "true"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: theme.customBgImage ? t.changeBgLabel : t.customBgLabel }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "file",
+											accept: "image/*",
+											onChange: handleBgUpload,
+											className: "hidden"
+										})
+									]
+								}), theme.customBgImage && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setTheme((prev) => ({
+										...prev,
+										customBgImage: ""
+									})),
+									className: `text-xs underline cursor-pointer ${mutedText}`,
+									children: t.remove
+								})]
+							})]
+						})
+					] }),
+					editingPage && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: `pt-4 border-t flex flex-wrap items-center justify-between gap-3 ${isLight ? "border-slate-200" : "border-white/10"}`,
+						children: [onMove && pageCount > 1 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-1.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: `text-xs ${mutedText} me-1`,
+									children: t.orderLabel
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									disabled: pageIndex <= 0,
+									onClick: () => onMove(pageIndex, pageIndex - 1),
+									"aria-label": t.moveEarlier,
+									className: `h-8 px-2.5 rounded-lg border inline-flex items-center gap-1 text-xs cursor-pointer disabled:opacity-35 disabled:cursor-default ${isLight ? "border-slate-300 hover:bg-slate-100" : "border-white/14 hover:bg-white/10"}`,
+									children: [isRtl ? /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
+										size: 13,
+										"aria-hidden": "true"
+									}) : /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, {
+										size: 13,
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t.moveEarlier })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									disabled: pageIndex >= pageCount - 1,
+									onClick: () => onMove(pageIndex, pageIndex + 1),
+									"aria-label": t.moveLater,
+									className: `h-8 px-2.5 rounded-lg border inline-flex items-center gap-1 text-xs cursor-pointer disabled:opacity-35 disabled:cursor-default ${isLight ? "border-slate-300 hover:bg-slate-100" : "border-white/14 hover:bg-white/10"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t.moveLater }), isRtl ? /* @__PURE__ */ import_jsx_runtime.jsx(ArrowLeft, {
+										size: 13,
+										"aria-hidden": "true"
+									}) : /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, {
+										size: 13,
+										"aria-hidden": "true"
+									})]
+								})
+							]
+						}), onDelete && pageCount > 1 && /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: confirmDelete ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-xs text-rose-400",
+									children: t.deletePageConfirm
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => onDelete(editingPage.id),
+									className: "h-8 px-3 rounded-lg bg-rose-500 text-white text-xs font-semibold cursor-pointer hover:bg-rose-600",
+									children: t.confirm
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setConfirmDelete(false),
+									className: `h-8 px-2.5 rounded-lg text-xs cursor-pointer ${mutedText}`,
+									children: t.undo
+								})
+							]
+						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => setConfirmDelete(true),
+							className: "h-8 px-3 rounded-lg text-xs font-medium text-rose-400 hover:bg-rose-500/15 inline-flex items-center gap-1.5 cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, {
+								size: 14,
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t.deletePage })]
+						}) })]
+					}),
+					error && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						role: "alert",
+						className: "text-xs text-rose-400 font-medium",
+						children: error
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-end gap-2.5 pt-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: onClose,
+							className: `rounded-xl px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer ${isLight ? "bg-slate-100 text-slate-700 hover:bg-slate-200" : "bg-white/10 text-white/80 hover:bg-white/16"}`,
+							children: t.cancel
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "submit",
+							disabled: uploading,
+							className: "rounded-xl px-5 py-2.5 text-sm font-semibold transition-all cursor-pointer hover:brightness-110 active:scale-95 disabled:opacity-60",
+							style: {
+								backgroundColor: theme.accentColor,
+								color: theme.mode === "light" ? "#ffffff" : "#181211"
+							},
+							children: editingPage ? t.saveChangesBtn : t.createPageBtn
+						})]
+					})
+				]
+			})]
+		})
+	});
+}
+// src/components/SettingsModal.tsx
+function SettingsModal({ open, settings, themeMode, accentColor, onClose, onUpdateSettings, onExportBackup, onImportBackup, onResetAll }) {
+	const [backupMessage, setBackupMessage] = import_react.useState(null);
+	const [confirmReset, setConfirmReset] = import_react.useState(false);
+	const t = getTranslations(settings.language);
+	const isLight = themeMode === "light";
+	import_react.useEffect(() => {
+		if (!open) return;
+		setBackupMessage(null);
+		setConfirmReset(false);
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [open, onClose]);
+	if (!open) return null;
+	const surfaceClass = isLight ? "bg-white/95 text-slate-900 border-slate-900/12" : "bg-[#1f1817]/95 text-[#f5ece9] border-white/15";
+	const dividerClass = isLight ? "border-slate-200" : "border-white/10";
+	const mutedText = isLight ? "text-slate-600" : "text-white/65";
+	const segWrap = isLight ? "bg-slate-100" : "bg-white/8";
+	const segActive = isLight ? "bg-white text-slate-900 shadow-sm" : "bg-white/20 text-white";
+	const segIdle = isLight ? "text-slate-600 hover:bg-slate-200/70" : "text-white/65 hover:bg-white/10";
+	function handleImportFile(e) {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		const reader = new FileReader();
+		reader.onerror = () => setBackupMessage({
+			kind: "err",
+			text: t.backupError
+		});
+		reader.onload = () => {
+			const ok = onImportBackup(typeof reader.result === "string" ? reader.result : "");
+			setBackupMessage(ok ? {
+				kind: "ok",
+				text: t.backupSuccess
+			} : {
+				kind: "err",
+				text: t.backupError
+			});
+		};
+		reader.readAsText(file);
+		e.target.value = "";
+	}
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "settings-modal-title",
+		onClick: onClose,
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			dir: settings.language === "ar" ? "rtl" : "ltr",
+			className: `w-full max-w-[500px] max-h-[90vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${surfaceClass}`,
+			onClick: (e) => e.stopPropagation(),
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: `flex items-center justify-between px-6 py-4 border-b ${dividerClass}`,
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+					id: "settings-modal-title",
+					className: "text-lg font-semibold",
+					children: t.settingsTitle
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: `text-xs mt-0.5 ${mutedText}`,
+					children: t.settingsSubtitle
+				})] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": t.close,
+					className: `w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer shrink-0 ${isLight ? "hover:bg-slate-100 text-slate-600" : "hover:bg-white/10 text-white/70"}`,
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { size: 18 })
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "overflow-y-auto os-scroll px-6 py-5 space-y-5",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start justify-between gap-4",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-sm font-medium",
+								children: t.languageLabel
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: `text-xs mt-0.5 ${mutedText}`,
+								children: t.languageHint
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: `flex items-center gap-1 p-1 rounded-xl shrink-0 ${segWrap}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								"aria-pressed": settings.language === "ar",
+								onClick: () => onUpdateSettings({ language: "ar" }),
+								className: `px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${settings.language === "ar" ? segActive : segIdle}`,
+								children: "العربية"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								"aria-pressed": settings.language === "en",
+								onClick: () => onUpdateSettings({ language: "en" }),
+								className: `px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${settings.language === "en" ? segActive : segIdle}`,
+								children: "English"
+							})]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: `pt-4 border-t ${dividerClass} flex items-start justify-between gap-4`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-sm font-medium",
+								children: t.linkBehaviorTitle
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: `text-xs mt-0.5 ${mutedText}`,
+								children: t.linkBehaviorHint
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: `flex items-center gap-1 p-1 rounded-xl shrink-0 ${segWrap}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								"aria-pressed": !settings.openLinksInNewTab,
+								onClick: () => onUpdateSettings({ openLinksInNewTab: false }),
+								className: `px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${!settings.openLinksInNewTab ? segActive : segIdle}`,
+								children: t.openSameTab
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								"aria-pressed": settings.openLinksInNewTab,
+								onClick: () => onUpdateSettings({ openLinksInNewTab: true }),
+								className: `px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${settings.openLinksInNewTab ? segActive : segIdle}`,
+								children: t.openNewTab
+							})]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: `pt-4 border-t ${dividerClass} space-y-4`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between gap-4",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-sm font-medium",
+								children: t.clockFormatLabel
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: `flex items-center gap-1 p-1 rounded-xl shrink-0 ${segWrap}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									"aria-pressed": !settings.clock24Hour,
+									onClick: () => onUpdateSettings({ clock24Hour: false }),
+									className: `px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${!settings.clock24Hour ? segActive : segIdle}`,
+									children: t.clock12h
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									"aria-pressed": settings.clock24Hour,
+									onClick: () => onUpdateSettings({ clock24Hour: true }),
+									className: `px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${settings.clock24Hour ? segActive : segIdle}`,
+									children: t.clock24h
+								})]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-start justify-between gap-4",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-sm font-medium",
+									children: t.quickLinksLabel
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: `text-xs mt-0.5 ${mutedText}`,
+									children: t.quickLinksHint
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								role: "switch",
+								"aria-checked": settings.showQuickLinks,
+								"aria-label": t.quickLinksLabel,
+								onClick: () => onUpdateSettings({ showQuickLinks: !settings.showQuickLinks }),
+								className: `relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors cursor-pointer ${settings.showQuickLinks ? "" : isLight ? "bg-slate-300" : "bg-white/20"}`,
+								style: settings.showQuickLinks ? { backgroundColor: accentColor } : void 0,
+								children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: `inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${settings.showQuickLinks ? settings.language === "ar" ? "-translate-x-6" : "translate-x-6" : settings.language === "ar" ? "-translate-x-1" : "translate-x-1"}` })
+							})]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: `pt-4 border-t ${dividerClass} space-y-3`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-sm font-medium",
+								children: t.backupTitle
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-2.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: onExportBackup,
+									className: `inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium cursor-pointer transition-colors ${isLight ? "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200" : "bg-white/8 border-white/16 text-white/90 hover:bg-white/14"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, {
+										size: 14,
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t.exportBackupBtn })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: `inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium cursor-pointer transition-colors ${isLight ? "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200" : "bg-white/8 border-white/16 text-white/90 hover:bg-white/14"}`,
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Upload, {
+											size: 14,
+											"aria-hidden": "true"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t.importBackupBtn }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "file",
+											accept: "application/json,.json",
+											onChange: handleImportFile,
+											className: "hidden"
+										})
+									]
+								})]
+							}),
+							backupMessage && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								role: "status",
+								className: `text-xs font-medium ${backupMessage.kind === "ok" ? "text-emerald-400" : "text-rose-400"}`,
+								children: backupMessage.text
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: `pt-4 border-t ${dividerClass} flex flex-wrap items-center justify-between gap-3`,
+						children: [confirmReset ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-2.5 w-full justify-between",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-xs text-rose-400 font-medium",
+								children: t.resetConfirmText
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => {
+										onResetAll();
+										setConfirmReset(false);
+									},
+									className: "h-8 px-3 rounded-lg bg-rose-500 text-white text-xs font-semibold cursor-pointer hover:bg-rose-600",
+									children: t.confirm
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setConfirmReset(false),
+									className: `h-8 px-2.5 rounded-lg text-xs cursor-pointer ${mutedText}`,
+									children: t.undo
+								})]
+							})]
+						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => setConfirmReset(true),
+							className: "inline-flex items-center gap-1.5 text-xs font-medium text-rose-400 hover:bg-rose-500/12 rounded-lg px-2.5 py-1.5 cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, {
+								size: 13,
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t.resetAllBtn })]
+						}), !confirmReset && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: onClose,
+							className: "rounded-xl px-5 py-2 text-sm font-semibold cursor-pointer transition-all hover:brightness-110 active:scale-95",
+							style: {
+								backgroundColor: accentColor,
+								color: isLight ? "#ffffff" : "#181211"
+							},
+							children: t.close
+						})]
+					})
+				]
+			})]
+		})
+	});
+}
+// src/components/ShortcutModal.tsx
+function ShortcutModal({ open, pages, sourcePageId, editingShortcut, language, themeMode, accentColor, onClose, onSave }) {
+	const [title, setTitle] = import_react.useState("");
+	const [url, setUrl] = import_react.useState("");
+	const [customIcon, setCustomIcon] = import_react.useState("");
+	const [bgColor, setBgColor] = import_react.useState("#382825");
+	const [targetPageId, setTargetPageId] = import_react.useState(sourcePageId);
+	const [error, setError] = import_react.useState("");
+	const t = getTranslations(language);
+	import_react.useEffect(() => {
+		if (!open) return;
+		setError("");
+		setTargetPageId(sourcePageId);
+		if (editingShortcut) {
+			setTitle(editingShortcut.title);
+			setUrl(editingShortcut.url);
+			setCustomIcon(editingShortcut.customIcon);
+			setBgColor(editingShortcut.bgColor || "#382825");
+		} else {
+			const sourcePage = pages.find((p) => p.id === sourcePageId);
+			setTitle("");
+			setUrl("");
+			setCustomIcon("");
+			setBgColor(sourcePage?.theme.mode === "light" ? "#1e293b" : sourcePage?.theme.shortcutSurface || "#382825");
+		}
+	}, [
+		open,
+		editingShortcut,
+		sourcePageId,
+		pages
+	]);
+	import_react.useEffect(() => {
+		if (!open) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [open, onClose]);
+	if (!open) return null;
+	const isLight = themeMode === "light";
+	const surfaceClass = isLight ? "bg-white/95 text-slate-900 border-slate-900/12" : "bg-[#1f1817]/95 text-[#f5ece9] border-white/15";
+	const inputClass = isLight ? "bg-slate-100/90 border-slate-300/80 text-slate-900 placeholder:text-slate-400 focus:border-slate-500" : "bg-white/8 border-white/14 text-white placeholder:text-white/40 focus:border-white/45";
+	const mutedText = isLight ? "text-slate-600" : "text-white/65";
+	function handleSubmit(e) {
+		e.preventDefault();
+		if (!title.trim()) {
+			setError(t.errSiteName);
+			return;
+		}
+		if (!url.trim()) {
+			setError(t.errSiteUrl);
+			return;
+		}
+		onSave({
+			title: title.trim(),
+			url: url.trim(),
+			customIcon: customIcon.trim(),
+			bgColor,
+			targetPageId
+		});
+	}
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "shortcut-modal-title",
+		onClick: onClose,
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			dir: language === "ar" ? "rtl" : "ltr",
+			className: `w-full max-w-[430px] rounded-2xl border shadow-2xl overflow-hidden ${surfaceClass}`,
+			onClick: (e) => e.stopPropagation(),
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: `flex items-center justify-between px-6 py-4 border-b ${isLight ? "border-slate-200" : "border-white/10"}`,
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+					id: "shortcut-modal-title",
+					className: "text-lg font-semibold",
+					children: editingShortcut ? t.editSiteModalTitle : t.addSiteModalTitle
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": t.close,
+					className: `w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${isLight ? "hover:bg-slate-100 text-slate-600" : "hover:bg-white/10 text-white/70"}`,
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { size: 18 })
+				})]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+				onSubmit: handleSubmit,
+				className: "px-6 py-5 space-y-4",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+						htmlFor: "siteNameInput",
+						className: `block text-xs font-medium mb-1.5 ${mutedText}`,
+						children: t.nameLabel
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+						id: "siteNameInput",
+						type: "text",
+						value: title,
+						onChange: (e) => {
+							setTitle(e.target.value);
+							if (error) setError("");
+						},
+						placeholder: "GitHub",
+						autoFocus: true,
+						className: `w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${inputClass}`
+					})] }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+						htmlFor: "siteUrlInput",
+						className: `block text-xs font-medium mb-1.5 ${mutedText}`,
+						children: t.urlLabel
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+						id: "siteUrlInput",
+						type: "text",
+						dir: "ltr",
+						value: url,
+						onChange: (e) => {
+							setUrl(e.target.value);
+							if (error) setError("");
+						},
+						placeholder: "https://github.com",
+						className: `w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${inputClass}`
+					})] }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+							htmlFor: "siteIconInput",
+							className: `block text-xs font-medium mb-1.5 ${mutedText}`,
+							children: t.customIconUrlLabel
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							id: "siteIconInput",
+							type: "url",
+							dir: "ltr",
+							value: customIcon,
+							onChange: (e) => setCustomIcon(e.target.value),
+							placeholder: "https://example.com/icon.png",
+							className: `w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none ${inputClass}`
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: `text-[11px] mt-1 ${mutedText}`,
+							children: t.customIconHint
+						})
+					] }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid grid-cols-2 gap-4 items-end",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+							htmlFor: "siteBgColorInput",
+							className: `block text-xs font-medium mb-1.5 ${mutedText}`,
+							children: t.iconBgColorLabel
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2.5 h-10",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "siteBgColorInput",
+								type: "color",
+								value: bgColor,
+								onChange: (e) => setBgColor(e.target.value),
+								className: "w-9 h-9 rounded-full border-0 cursor-pointer bg-transparent p-0"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								dir: "ltr",
+								className: `text-xs font-mono ${mutedText}`,
+								children: bgColor
+							})]
+						})] }), pages.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+							htmlFor: "sitePageSelect",
+							className: `block text-xs font-medium mb-1.5 ${mutedText}`,
+							children: t.pageLabel
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+							id: "sitePageSelect",
+							value: targetPageId,
+							onChange: (e) => setTargetPageId(e.target.value),
+							className: `w-full h-10 rounded-xl border px-3 text-sm outline-none cursor-pointer ${inputClass}`,
+							children: pages.map((p) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+								value: p.id,
+								className: isLight ? "bg-white text-slate-900" : "bg-neutral-900 text-white",
+								children: getLocalizedPageName(p, language)
+							}, p.id))
+						})] })]
+					}),
+					error && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						role: "alert",
+						className: "text-xs text-rose-400 font-medium",
+						children: error
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-end gap-2.5 pt-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: onClose,
+							className: `rounded-xl px-4 py-2.5 text-sm font-medium cursor-pointer transition-colors ${isLight ? "bg-slate-100 text-slate-700 hover:bg-slate-200" : "bg-white/10 text-white/80 hover:bg-white/16"}`,
+							children: t.cancel
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "submit",
+							className: "rounded-xl px-5 py-2.5 text-sm font-semibold cursor-pointer transition-all hover:brightness-110 active:scale-95",
+							style: {
+								backgroundColor: accentColor,
+								color: isLight ? "#ffffff" : "#181211"
+							},
+							children: editingShortcut ? t.saveChangesBtn : t.saveShortcutBtn
+						})]
+					})
+				]
+			})]
+		})
+	});
+}
 // src/components/ShortcutsGrid.tsx
-function ShortcutTile({ shortcut, index, isLight, accentColor, isDragging, isDragOver, onEdit, onDelete, onDragStart, onDragOver, onDragLeave, onDrop, onDragEnd }) {
+function ShortcutTile({ shortcut, index, isLight, accentColor, openLinksInNewTab, editLabel, deleteLabel, isDragging, isDragOver, onEdit, onDelete, onDragStart, onDragOver, onDragLeave, onDrop, onDragEnd }) {
 	const [imgError, setImgError] = import_react.useState(false);
 	const iconSrc = shortcut.customIcon || getFaviconUrl(shortcut.url);
 	const initial = (shortcut.title.trim()[0] || "?").toUpperCase();
@@ -13612,8 +14639,8 @@ function ShortcutTile({ shortcut, index, isLight, accentColor, isDragging, isDra
 					e.stopPropagation();
 					onEdit();
 				},
-				title: `تعديل ${shortcut.title}`,
-				"aria-label": `تعديل ${shortcut.title}`,
+				title: editLabel,
+				"aria-label": editLabel,
 				className: `absolute -top-1.5 start-2 z-10 w-6 h-6 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-150 cursor-pointer shadow-md border ${isLight ? "bg-white text-slate-700 border-slate-200 hover:bg-slate-100" : "bg-neutral-900/90 text-white border-white/20 hover:bg-neutral-800"}`,
 				children: /* @__PURE__ */ import_jsx_runtime.jsx(Pencil, {
 					size: 11,
@@ -13626,8 +14653,8 @@ function ShortcutTile({ shortcut, index, isLight, accentColor, isDragging, isDra
 					e.stopPropagation();
 					onDelete();
 				},
-				title: `حذف ${shortcut.title}`,
-				"aria-label": `حذف ${shortcut.title}`,
+				title: deleteLabel,
+				"aria-label": deleteLabel,
 				className: "absolute -top-1.5 end-2 z-10 w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-150 cursor-pointer shadow-md hover:bg-rose-600 hover:scale-105",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx(X, {
 					size: 12,
@@ -13637,8 +14664,8 @@ function ShortcutTile({ shortcut, index, isLight, accentColor, isDragging, isDra
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 				href: shortcut.url,
-				target: "_blank",
-				rel: "noopener noreferrer",
+				target: openLinksInNewTab ? "_blank" : "_self",
+				rel: openLinksInNewTab ? "noopener noreferrer" : void 0,
 				draggable: false,
 				className: "flex flex-col items-center w-full focus-visible:outline-none focus-visible:ring-2 rounded-2xl p-1",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -13658,6 +14685,7 @@ function ShortcutTile({ shortcut, index, isLight, accentColor, isDragging, isDra
 						children: initial
 					})
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					dir: "auto",
 					className: `mt-2.5 text-[13px] font-medium text-center w-full truncate px-1 ${isLight ? "text-slate-900" : "text-[#f5ece9] drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]"}`,
 					children: shortcut.title
 				})]
@@ -13665,10 +14693,12 @@ function ShortcutTile({ shortcut, index, isLight, accentColor, isDragging, isDra
 		]
 	});
 }
-function ShortcutsGrid({ page, onAddShortcut, onEditShortcut, onDeleteShortcut, onReorderShortcuts }) {
+function ShortcutsGrid({ page, language, openLinksInNewTab, onAddShortcut, onEditShortcut, onDeleteShortcut, onReorderShortcuts }) {
 	const [dragIndex, setDragIndex] = import_react.useState(null);
 	const [overIndex, setOverIndex] = import_react.useState(null);
 	const isLight = page.theme.mode === "light";
+	const t = getTranslations(language);
+	const pageTitle = getLocalizedPageName(page, language);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "w-full max-w-[1040px] mx-auto flex flex-col items-center",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -13677,10 +14707,10 @@ function ShortcutsGrid({ page, onAddShortcut, onEditShortcut, onDeleteShortcut, 
 				className: "flex items-baseline gap-2.5",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 					className: `text-lg font-semibold tracking-tight ${isLight ? "text-slate-900" : "text-white/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"}`,
-					children: page.name
+					children: pageTitle
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: `text-xs tabular-nums ${isLight ? "text-slate-600" : "text-white/60"}`,
-					children: page.shortcuts.length === 0 ? "لا توجد مواقع" : page.shortcuts.length === 1 ? "موقع واحد" : page.shortcuts.length === 2 ? "موقعان" : `${page.shortcuts.length} مواقع`
+					children: t.siteCount(page.shortcuts.length)
 				})]
 			})
 		}), page.shortcuts.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -13688,15 +14718,11 @@ function ShortcutsGrid({ page, onAddShortcut, onEditShortcut, onDeleteShortcut, 
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 					className: "text-base font-medium mb-1.5",
-					children: "هذه الصفحة جاهزة لمواقعك المفضلة"
+					children: t.emptyTitle
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 					className: `text-sm mb-5 ${isLight ? "text-slate-600" : "text-white/60"}`,
-					children: [
-						"أضف أول اختصار لتنظيم قسم \"",
-						page.name,
-						"\" بالطريقة التي تناسبك."
-					]
+					children: t.emptySubtitle(pageTitle)
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
@@ -13709,7 +14735,7 @@ function ShortcutsGrid({ page, onAddShortcut, onEditShortcut, onDeleteShortcut, 
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, {
 						size: 16,
 						"aria-hidden": "true"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إضافة أول موقع" })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t.addFirstSite })]
 				})
 			]
 		}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -13720,6 +14746,9 @@ function ShortcutsGrid({ page, onAddShortcut, onEditShortcut, onDeleteShortcut, 
 				index,
 				isLight,
 				accentColor: page.theme.accentColor,
+				openLinksInNewTab,
+				editLabel: t.editShortcutLabel(shortcut.title),
+				deleteLabel: t.deleteShortcutLabel(shortcut.title),
 				isDragging: dragIndex === index,
 				isDragOver: overIndex === index && dragIndex !== index,
 				onEdit: () => onEditShortcut(page.id, shortcut),
@@ -13751,7 +14780,7 @@ function ShortcutsGrid({ page, onAddShortcut, onEditShortcut, onDeleteShortcut, 
 				type: "button",
 				"data-shortcut-card": "true",
 				onClick: () => onAddShortcut(page.id),
-				"aria-label": `إضافة موقع إلى ${page.name}`,
+				"aria-label": t.addSiteTo(pageTitle),
 				className: "group flex flex-col items-center w-[96px] sm:w-[104px] p-1 rounded-2xl cursor-pointer transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: `w-[68px] h-[68px] rounded-[18px] border-[1.5px] border-dashed flex items-center justify-center transition-all duration-200 group-hover:scale-105 ${isLight ? "bg-white/45 border-slate-900/22 text-slate-600 group-hover:bg-white/80 group-hover:text-slate-900 group-hover:border-slate-900/40" : "bg-white/6 border-white/24 text-white/70 group-hover:bg-white/12 group-hover:text-white group-hover:border-white/45"}`,
@@ -13763,18 +14792,20 @@ function ShortcutsGrid({ page, onAddShortcut, onEditShortcut, onDeleteShortcut, 
 					})
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: `mt-2.5 text-[13px] font-medium text-center truncate w-full ${isLight ? "text-slate-800" : "text-[#f5ece9]/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]"}`,
-					children: "إضافة موقع"
+					children: t.addSite
 				})]
 			})]
 		})]
 	});
 }
 // src/components/ThemeModal.tsx
-function ThemeModal({ open, page, onClose, onSave }) {
+function ThemeModal({ open, page, language, onClose, onSave }) {
 	const [draft, setDraft] = import_react.useState(page.theme);
 	const [urlInput, setUrlInput] = import_react.useState("");
 	const [uploading, setUploading] = import_react.useState(false);
 	const [error, setError] = import_react.useState("");
+	const t = getTranslations(language);
+	const pageName = getLocalizedPageName(page, language);
 	import_react.useEffect(() => {
 		if (!open) return;
 		setDraft({ ...page.theme });
@@ -13809,7 +14840,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 			}));
 			setUrlInput("");
 		} catch {
-			setError("تعذر قراءة الصورة. جرّب ملفاً آخر.");
+			setError(t.errImageRead);
 		} finally {
 			setUploading(false);
 		}
@@ -13828,28 +14859,25 @@ function ThemeModal({ open, page, onClose, onSave }) {
 		"aria-labelledby": "theme-modal-title",
 		onClick: onClose,
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			dir: language === "ar" ? "rtl" : "ltr",
 			className: `w-full max-w-[490px] max-h-[90vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${surfaceClass}`,
 			onClick: (e) => e.stopPropagation(),
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: `flex items-center justify-between px-6 py-4 border-b ${isLight ? "border-slate-200" : "border-white/10"}`,
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "min-w-0",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 						id: "theme-modal-title",
 						className: "text-lg font-semibold truncate",
-						children: [
-							"ثيم وخلفية \"",
-							page.name,
-							"\""
-						]
+						children: t.themeModalTitle(pageName)
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: `text-xs mt-0.5 ${mutedText}`,
-						children: "يُطبَّق هذا الثيم على هذه الصفحة فقط دون التأثير على الصفحات الأخرى."
+						children: t.themeModalSub
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: onClose,
-					"aria-label": "إغلاق",
+					"aria-label": t.close,
 					className: `w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer shrink-0 ${isLight ? "hover:bg-slate-100 text-slate-600" : "hover:bg-white/10 text-white/70"}`,
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { size: 18 })
 				})]
@@ -13861,7 +14889,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 						className: "flex items-center justify-between mb-2",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: `text-xs font-medium ${mutedText}`,
-							children: "ثيمات جاهزة"
+							children: t.themePresetsLabel
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: `flex items-center gap-1 p-0.5 rounded-lg ${isLight ? "bg-slate-100" : "bg-white/8"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -13871,7 +14899,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 									mode: "dark"
 								})),
 								className: `px-2.5 py-1 rounded-md text-[11px] font-medium cursor-pointer transition-colors ${draft.mode === "dark" ? tabActive : tabIdle}`,
-								children: "نص فاتح (داكن)"
+								children: t.modeDarkLong
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => setDraft((prev) => ({
@@ -13879,7 +14907,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 									mode: "light"
 								})),
 								className: `px-2.5 py-1 rounded-md text-[11px] font-medium cursor-pointer transition-colors ${draft.mode === "light" ? tabActive : tabIdle}`,
-								children: "نص داكن (فاتح)"
+								children: t.modeLightLong
 							})]
 						})]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -13906,7 +14934,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 									})
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									className: `px-2 py-1.5 text-[11px] font-medium truncate ${isLight ? "bg-slate-50 text-slate-800" : "bg-white/6 text-white/90"}`,
-									children: preset.name
+									children: t.themeNames[preset.id] ?? preset.name
 								})]
 							}, preset.id);
 						})
@@ -13916,7 +14944,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 							htmlFor: "themeAccentPicker",
 							className: `block text-xs font-medium mb-2 ${mutedText}`,
-							children: "لون التمييز"
+							children: t.accentColorLabel
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -13938,7 +14966,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "overlaySlider",
 								className: `text-xs font-medium ${mutedText}`,
-								children: "تعتيم الخلفية"
+								children: t.overlayLabel
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 								className: `text-xs tabular-nums ${mutedText}`,
 								children: [Math.round(draft.overlayOpacity * 100), "%"]
@@ -13965,7 +14993,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 								className: "flex items-center justify-between",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: `text-xs font-medium ${mutedText}`,
-									children: "صورة خلفية مخصصة"
+									children: t.customBgSection
 								}), (draft.customBgImage || urlInput) && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => {
@@ -13976,7 +15004,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 										}));
 									},
 									className: "text-xs text-rose-400 hover:underline cursor-pointer",
-									children: "إزالة الصورة"
+									children: t.removeImage
 								})]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
@@ -13986,7 +15014,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 										size: 16,
 										"aria-hidden": "true"
 									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: uploading ? "جارٍ معالجة الصورة..." : "رفع صورة من الجهاز (JPG, PNG, WebP)" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: uploading ? t.uploading : t.uploadBgLong }),
 									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 										type: "file",
 										accept: "image/*",
@@ -13998,10 +15026,11 @@ function ThemeModal({ open, page, onClose, onSave }) {
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 								htmlFor: "bgUrlInput",
 								className: `block text-[11px] mb-1 ${mutedText}`,
-								children: "أو الصق رابط صورة مباشر"
+								children: t.pasteBgUrlLabel
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								id: "bgUrlInput",
 								type: "url",
+								dir: "ltr",
 								value: urlInput,
 								onChange: (e) => setUrlInput(e.target.value),
 								placeholder: "https://example.com/wallpaper.jpg",
@@ -14026,14 +15055,14 @@ function ThemeModal({ open, page, onClose, onSave }) {
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, {
 								size: 13,
 								"aria-hidden": "true"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "إعادة ضبط" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: t.reset })]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-2",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: onClose,
 								className: `rounded-xl px-4 py-2.5 text-sm font-medium cursor-pointer transition-colors ${isLight ? "bg-slate-100 text-slate-700 hover:bg-slate-200" : "bg-white/10 text-white/80 hover:bg-white/16"}`,
-								children: "إلغاء"
+								children: t.cancel
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "submit",
 								disabled: uploading,
@@ -14042,7 +15071,7 @@ function ThemeModal({ open, page, onClose, onSave }) {
 									backgroundColor: draft.accentColor,
 									color: draft.mode === "light" ? "#ffffff" : "#181211"
 								},
-								children: "حفظ الثيم"
+								children: t.saveThemeBtn
 							})]
 						})]
 					})
@@ -14052,34 +15081,41 @@ function ThemeModal({ open, page, onClose, onSave }) {
 	});
 }
 // src/components/TopBar.tsx
-function formatClock(now) {
-	let hours = now.getHours();
+function formatClock(now, clock24Hour, language) {
 	const minutes = String(now.getMinutes()).padStart(2, "0");
-	const ampm = hours >= 12 ? "PM" : "AM";
-	hours = hours % 12 || 12;
-	const dateStr = now.toLocaleDateString("en-US", {
+	const locale = language === "ar" ? "en-US" : "en-US";
+	const dateStr = now.toLocaleDateString(locale, {
 		weekday: "short",
 		month: "short",
 		day: "numeric"
 	});
+	if (clock24Hour) return `${String(now.getHours()).padStart(2, "0")}:${minutes} ${dateStr}`;
+	let hours = now.getHours();
+	const ampm = hours >= 12 ? "PM" : "AM";
+	hours = hours % 12 || 12;
 	return `${hours}:${minutes} ${ampm} ${dateStr}`;
 }
-function TopBar({ themeMode, accentColor, onOpenTheme }) {
-	const [clockText, setClockText] = import_react.useState(() => formatClock(/* @__PURE__ */ new Date()));
+function TopBar({ themeMode, accentColor, settings, onOpenTheme, onOpenSettings, onOpenCommandPalette }) {
+	const [clockText, setClockText] = import_react.useState(() => formatClock(/* @__PURE__ */ new Date(), settings.clock24Hour, settings.language));
 	const [query, setQuery] = import_react.useState("");
 	const [aiHint, setAiHint] = import_react.useState(false);
 	const inputRef = import_react.useRef(null);
+	const t = getTranslations(settings.language);
+	const linkTarget = settings.openLinksInNewTab ? "_blank" : "_self";
+	const linkRel = settings.openLinksInNewTab ? "noopener noreferrer" : void 0;
 	import_react.useEffect(() => {
+		setClockText(formatClock(/* @__PURE__ */ new Date(), settings.clock24Hour, settings.language));
 		const timer = window.setInterval(() => {
-			setClockText(formatClock(/* @__PURE__ */ new Date()));
+			setClockText(formatClock(/* @__PURE__ */ new Date(), settings.clock24Hour, settings.language));
 		}, 1e3);
 		return () => window.clearInterval(timer);
-	}, []);
+	}, [settings.clock24Hour, settings.language]);
 	const isLight = themeMode === "light";
 	const glassClass = isLight ? "bg-white/70 border-slate-900/12 text-slate-900 shadow-[0_8px_24px_rgba(15,23,42,0.08)]" : "bg-white/12 border-white/22 text-white shadow-[0_6px_20px_rgba(0,0,0,0.3)]";
 	const btnHoverClass = isLight ? "hover:bg-white/95 hover:border-slate-900/20" : "hover:bg-white/22 hover:border-white/40";
 	function navigateTo(url) {
-		window.open(url, "_blank", "noopener,noreferrer");
+		if (settings.openLinksInNewTab) window.open(url, "_blank", "noopener,noreferrer");
+		else window.location.href = url;
 	}
 	function handleSearchSubmit(e) {
 		e.preventDefault();
@@ -14098,7 +15134,7 @@ function TopBar({ themeMode, accentColor, onOpenTheme }) {
 		navigateTo(target);
 	}
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("header", {
-		className: "fixed top-0 left-0 right-0 z-30 h-[72px] px-4 sm:px-7 flex items-center justify-between gap-3 sm:gap-6 pointer-events-none",
+		className: "fixed top-0 left-0 right-0 z-30 h-[72px] px-3 sm:px-7 flex items-center justify-between gap-2 sm:gap-5 pointer-events-none",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "pointer-events-auto hidden md:flex items-center shrink-0",
@@ -14112,15 +15148,12 @@ function TopBar({ themeMode, accentColor, onOpenTheme }) {
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "pointer-events-auto flex-1 max-w-[620px] mx-auto",
+				className: "pointer-events-auto flex-1 max-w-[620px] mx-auto min-w-0",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 					onSubmit: handleSearchSubmit,
 					role: "search",
-					className: `flex items-center backdrop-blur-xl border rounded-full py-1.5 ps-4 pe-2 transition-all duration-200 ${glassClass} focus-within:ring-2`,
-					style: {
-						boxShadow: isLight ? "0 8px 24px rgba(15, 23, 42, 0.08)" : "0 6px 20px rgba(0, 0, 0, 0.3)",
-						["--tw-ring-color"]: `${accentColor}66`
-					},
+					className: `flex items-center backdrop-blur-xl border rounded-full py-1.5 ps-3.5 sm:ps-4 pe-1.5 sm:pe-2 transition-all duration-200 ${glassClass} focus-within:ring-2`,
+					style: { ["--tw-ring-color"]: `${accentColor}66` },
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
 							size: 18,
@@ -14135,17 +15168,28 @@ function TopBar({ themeMode, accentColor, onOpenTheme }) {
 								setQuery(e.target.value);
 								if (aiHint) setAiHint(false);
 							},
-							placeholder: aiHint ? "اكتب سؤالك للبحث بالذكاء الاصطناعي..." : "ابحث في Google أو أدخل رابطاً...",
-							"aria-label": "ابحث في Google أو أدخل رابطاً",
+							placeholder: aiHint ? t.searchAiHint : t.searchPlaceholder,
+							"aria-label": t.searchAria,
 							autoComplete: "off",
-							className: `w-full min-w-0 bg-transparent border-none outline-none text-[15px] ${isLight ? "text-slate-900 placeholder:text-slate-500" : "text-white placeholder:text-white/60"}`
+							className: `w-full min-w-0 bg-transparent border-none outline-none text-[14px] sm:text-[15px] ${isLight ? "text-slate-900 placeholder:text-slate-500" : "text-white placeholder:text-white/60"}`
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: onOpenCommandPalette,
+							title: t.quickJumpTitle,
+							"aria-label": t.quickJumpTitle,
+							className: `hidden sm:inline-flex items-center justify-center rounded-full p-1.5 me-1 transition-colors cursor-pointer shrink-0 ${isLight ? "text-slate-500 hover:bg-slate-900/8 hover:text-slate-900" : "text-white/60 hover:bg-white/14 hover:text-white"}`,
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Command, {
+								size: 15,
+								"aria-hidden": "true"
+							})
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: handleAiSearch,
-							title: "بحث Google AI",
-							"aria-label": "بحث Google AI",
-							className: `ms-2 shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-95 focus-visible:outline-none focus-visible:ring-2 ${isLight ? "bg-slate-900/6 border-slate-900/12 text-slate-800 hover:bg-slate-900/12" : "bg-white/10 border-white/18 text-white hover:bg-white/20"}`,
+							title: t.aiSearchTitle,
+							"aria-label": t.aiSearchTitle,
+							className: `ms-1 shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-95 focus-visible:outline-none focus-visible:ring-2 ${isLight ? "bg-slate-900/6 border-slate-900/12 text-slate-800 hover:bg-slate-900/12" : "bg-white/10 border-white/18 text-white hover:bg-white/20"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, {
 								size: 14,
 								style: { color: accentColor },
@@ -14156,13 +15200,13 @@ function TopBar({ themeMode, accentColor, onOpenTheme }) {
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "pointer-events-auto flex items-center gap-2 sm:gap-2.5 shrink-0",
+				className: "pointer-events-auto flex items-center gap-1.5 sm:gap-2.5 shrink-0",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: onOpenTheme,
-						title: "تخصيص ثيم وخلفية الصفحة الحالية",
-						"aria-label": "تخصيص ثيم الصفحة الحالية",
+						title: t.themeBtnTitle,
+						"aria-label": t.themeBtnTitle,
 						className: `min-h-[40px] min-w-[40px] inline-flex items-center justify-center backdrop-blur-xl border rounded-xl px-2.5 transition-all duration-200 cursor-pointer whitespace-nowrap hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 ${glassClass} ${btnHoverClass}`,
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(Palette, {
 							size: 18,
@@ -14170,34 +15214,47 @@ function TopBar({ themeMode, accentColor, onOpenTheme }) {
 							"aria-hidden": "true"
 						})
 					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("a", {
-						href: "https://mail.google.com",
-						target: "_blank",
-						rel: "noopener noreferrer",
-						title: "Gmail",
-						className: `hidden sm:inline-flex min-h-[40px] items-center justify-center backdrop-blur-xl border rounded-xl px-3.5 text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 ${glassClass} ${btnHoverClass}`,
-						children: "Gmail"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("a", {
-						href: "https://images.google.com",
-						target: "_blank",
-						rel: "noopener noreferrer",
-						title: "Images",
-						className: `hidden lg:inline-flex min-h-[40px] items-center justify-center backdrop-blur-xl border rounded-xl px-3.5 text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 ${glassClass} ${btnHoverClass}`,
-						children: "Images"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("a", {
-						href: "https://about.google/products/",
-						target: "_blank",
-						rel: "noopener noreferrer",
-						title: "Google Apps",
-						"aria-label": "تطبيقات Google",
-						className: `hidden sm:inline-flex min-h-[40px] min-w-[40px] items-center justify-center backdrop-blur-xl border rounded-xl px-2.5 transition-all duration-200 whitespace-nowrap shrink-0 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 ${glassClass} ${btnHoverClass}`,
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(LayoutGrid, {
+					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: onOpenSettings,
+						title: t.settingsBtnTitle,
+						"aria-label": t.settingsBtnTitle,
+						className: `min-h-[40px] min-w-[40px] inline-flex items-center justify-center backdrop-blur-xl border rounded-xl px-2.5 transition-all duration-200 cursor-pointer whitespace-nowrap hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 ${glassClass} ${btnHoverClass}`,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Settings, {
 							size: 18,
 							"aria-hidden": "true"
 						})
-					})
+					}),
+					settings.showQuickLinks && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
+							href: "https://mail.google.com",
+							target: linkTarget,
+							rel: linkRel,
+							title: "Gmail",
+							className: `hidden sm:inline-flex min-h-[40px] items-center justify-center backdrop-blur-xl border rounded-xl px-3.5 text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 ${glassClass} ${btnHoverClass}`,
+							children: "Gmail"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
+							href: "https://images.google.com",
+							target: linkTarget,
+							rel: linkRel,
+							title: "Images",
+							className: `hidden lg:inline-flex min-h-[40px] items-center justify-center backdrop-blur-xl border rounded-xl px-3.5 text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 ${glassClass} ${btnHoverClass}`,
+							children: "Images"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("a", {
+							href: "https://about.google/products/",
+							target: linkTarget,
+							rel: linkRel,
+							title: t.appsTitle,
+							"aria-label": t.appsTitle,
+							className: `hidden sm:inline-flex min-h-[40px] min-w-[40px] items-center justify-center backdrop-blur-xl border rounded-xl px-2.5 transition-all duration-200 whitespace-nowrap shrink-0 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 ${glassClass} ${btnHoverClass}`,
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(LayoutGrid, {
+								size: 18,
+								"aria-hidden": "true"
+							})
+						})
+					] })
 				]
 			})
 		]
@@ -14231,6 +15288,8 @@ function App() {
 	const [pageModalOpen, setPageModalOpen] = import_react.useState(false);
 	const [editingPage, setEditingPage] = import_react.useState(null);
 	const [themeModalOpen, setThemeModalOpen] = import_react.useState(false);
+	const [settingsModalOpen, setSettingsModalOpen] = import_react.useState(false);
+	const [commandOpen, setCommandOpen] = import_react.useState(false);
 	const [shortcutModalState, setShortcutModalState] = import_react.useState({
 		open: false,
 		sourcePageId: "",
@@ -14246,18 +15305,31 @@ function App() {
 		return idx >= 0 ? idx : 0;
 	}, [workspace.pages, workspace.activePageId]);
 	const activePage = workspace.pages[activeIndex] ?? workspace.pages[0];
-	const anyModalOpen = pageModalOpen || themeModalOpen || shortcutModalState.open;
+	const { settings } = workspace;
+	const isRtl = settings.language === "ar";
+	const t = getTranslations(settings.language);
+	const anyModalOpen = pageModalOpen || themeModalOpen || settingsModalOpen || commandOpen || shortcutModalState.open;
 	import_react.useEffect(() => {
 		try {
 			window.localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(workspace));
 			if (storageWarning) setStorageWarning("");
 		} catch {
-			setStorageWarning("مساحة التخزين المحلي ممتلئة. جرّب صورة خلفية أصغر حجماً.");
+			setStorageWarning(t.storageFullWarning);
 		}
-	}, [workspace, storageWarning]);
+	}, [
+		workspace,
+		storageWarning,
+		t.storageFullWarning
+	]);
 	import_react.useEffect(() => {
+		document.documentElement.lang = settings.language;
+		document.documentElement.dir = isRtl ? "rtl" : "ltr";
 		document.documentElement.dataset.themeMode = activePage.theme.mode;
-	}, [activePage.theme.mode]);
+	}, [
+		settings.language,
+		isRtl,
+		activePage.theme.mode
+	]);
 	const goToIndex = import_react.useCallback((index) => {
 		const bounded = Math.max(0, Math.min(index, workspace.pages.length - 1));
 		const target = workspace.pages[bounded];
@@ -14269,13 +15341,26 @@ function App() {
 	}, [workspace.pages]);
 	import_react.useEffect(() => {
 		function handleKeyDown(e) {
+			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+				e.preventDefault();
+				setCommandOpen((prev) => !prev);
+				return;
+			}
 			if (anyModalOpen) return;
 			const target = e.target;
 			if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) return;
-			if (e.key === "ArrowLeft") {
+			if (isRtl) {
+				if (e.key === "ArrowLeft") {
+					e.preventDefault();
+					goToIndex(activeIndex + 1);
+				} else if (e.key === "ArrowRight") {
+					e.preventDefault();
+					goToIndex(activeIndex - 1);
+				}
+			} else if (e.key === "ArrowRight") {
 				e.preventDefault();
 				goToIndex(activeIndex + 1);
-			} else if (e.key === "ArrowRight") {
+			} else if (e.key === "ArrowLeft") {
 				e.preventDefault();
 				goToIndex(activeIndex - 1);
 			}
@@ -14285,6 +15370,7 @@ function App() {
 	}, [
 		activeIndex,
 		anyModalOpen,
+		isRtl,
 		goToIndex
 	]);
 	function handleWheel(e) {
@@ -14293,7 +15379,7 @@ function App() {
 			const now = Date.now();
 			if (now - wheelLockRef.current < 420) return;
 			wheelLockRef.current = now;
-			if (e.deltaX < 0) goToIndex(activeIndex + 1);
+			if ((isRtl ? -e.deltaX : e.deltaX) > 0) goToIndex(activeIndex + 1);
 			else goToIndex(activeIndex - 1);
 		}
 	}
@@ -14330,7 +15416,7 @@ function App() {
 		if (session.lockedAxis !== "x") return;
 		session.lastX = e.clientX;
 		session.lastTime = performance.now();
-		setDragOffsetPx(computeRubberBandOffset(deltaX, activeIndex, workspace.pages.length, true));
+		setDragOffsetPx(computeRubberBandOffset(deltaX, activeIndex, workspace.pages.length, isRtl));
 	}
 	function finishPointerSwipe(e) {
 		const session = swipeSessionRef.current;
@@ -14346,13 +15432,45 @@ function App() {
 				deltaX,
 				velocityX,
 				containerWidth: width,
-				isRtl: true
+				isRtl
 			});
 			goToIndex(nextIndex);
 		}
 		swipeSessionRef.current = null;
 		setIsDragging(false);
 		setDragOffsetPx(0);
+	}
+	function handleUpdateSettings(patch) {
+		setWorkspace((prev) => updateSettings(prev, patch));
+	}
+	function handleExportBackup() {
+		const dateStamp = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+		const blob = new Blob([JSON.stringify(workspace, null, 2)], { type: "application/json" });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement("a");
+		a.href = url;
+		a.download = `os-new-tab-backup-${dateStamp}.json`;
+		a.click();
+		window.setTimeout(() => URL.revokeObjectURL(url), 1e3);
+	}
+	function handleImportBackup(jsonText) {
+		try {
+			const parsed = JSON.parse(jsonText);
+			if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.pages) || !parsed.pages.length) return false;
+			const next = migrateOrLoadState(jsonText);
+			setWorkspace(next);
+			return true;
+		} catch {
+			return false;
+		}
+	}
+	function handleResetWorkspace() {
+		setWorkspace(createDefaultWorkspace());
+		setSettingsModalOpen(false);
+	}
+	function openShortcutTarget(shortcut) {
+		if (settings.openLinksInNewTab) window.open(shortcut.url, "_blank", "noopener,noreferrer");
+		else window.location.href = shortcut.url;
 	}
 	function openAddPageModal() {
 		setEditingPage(null);
@@ -14415,11 +15533,13 @@ function App() {
 		});
 	}
 	const editingPageIndex = editingPage ? workspace.pages.findIndex((p) => p.id === editingPage.id) : -1;
+	const trackOffsetPercent = isRtl ? activeIndex * 100 : -activeIndex * 100;
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		"data-active-page-id": activePage.id,
 		"data-active-page-index": activeIndex,
 		"data-active-theme": activePage.theme.presetId,
 		"data-theme-mode": activePage.theme.mode,
+		"data-language": settings.language,
 		className: "relative w-screen h-screen overflow-hidden select-none",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -14444,11 +15564,14 @@ function App() {
 			/* @__PURE__ */ import_jsx_runtime.jsx(TopBar, {
 				themeMode: activePage.theme.mode,
 				accentColor: activePage.theme.accentColor,
-				onOpenTheme: () => setThemeModalOpen(true)
+				settings,
+				onOpenTheme: () => setThemeModalOpen(true),
+				onOpenSettings: () => setSettingsModalOpen(true),
+				onOpenCommandPalette: () => setCommandOpen(true)
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("main", {
 				ref: viewportRef,
-				dir: "rtl",
+				dir: isRtl ? "rtl" : "ltr",
 				"data-testid": "swipe-viewport",
 				onWheel: handleWheel,
 				onPointerDown: handlePointerDown,
@@ -14459,15 +15582,17 @@ function App() {
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					"data-testid": "swipe-track",
 					className: `flex h-full will-change-transform ${isDragging ? "" : "swipe-track-transition transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"}`,
-					style: { transform: `translate3d(calc(${activeIndex * 100}% + ${dragOffsetPx}px), 0, 0)` },
+					style: { transform: `translate3d(calc(${trackOffsetPercent}% + ${dragOffsetPx}px), 0, 0)` },
 					children: workspace.pages.map((page, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("section", {
-						dir: "rtl",
+						dir: isRtl ? "rtl" : "ltr",
 						role: "tabpanel",
-						"aria-label": page.name,
+						"aria-label": getLocalizedPageName(page, settings.language),
 						"aria-hidden": idx !== activeIndex,
 						className: "w-full h-full shrink-0 overflow-y-auto os-scroll pt-[96px] sm:pt-[118px] pb-[124px] px-4 sm:px-10 cursor-auto",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(ShortcutsGrid, {
 							page,
+							language: settings.language,
+							openLinksInNewTab: settings.openLinksInNewTab,
 							onAddShortcut: openAddShortcut,
 							onEditShortcut: openEditShortcut,
 							onDeleteShortcut: (pageId, shortcutId) => setWorkspace((prev) => deleteShortcut(prev, pageId, shortcutId)),
@@ -14484,6 +15609,7 @@ function App() {
 			/* @__PURE__ */ import_jsx_runtime.jsx(BottomDock, {
 				pages: workspace.pages,
 				activeIndex,
+				language: settings.language,
 				themeMode: activePage.theme.mode,
 				accentColor: activePage.theme.accentColor,
 				onSelectPage: (pageId) => setWorkspace((prev) => prev.activePageId === pageId ? prev : {
@@ -14495,11 +15621,42 @@ function App() {
 				onPrevPage: () => goToIndex(activeIndex - 1),
 				onNextPage: () => goToIndex(activeIndex + 1)
 			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(SettingsModal, {
+				open: settingsModalOpen,
+				settings,
+				themeMode: activePage.theme.mode,
+				accentColor: activePage.theme.accentColor,
+				onClose: () => setSettingsModalOpen(false),
+				onUpdateSettings: handleUpdateSettings,
+				onExportBackup: handleExportBackup,
+				onImportBackup: handleImportBackup,
+				onResetAll: handleResetWorkspace
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(CommandPalette, {
+				open: commandOpen,
+				pages: workspace.pages,
+				settings,
+				themeMode: activePage.theme.mode,
+				accentColor: activePage.theme.accentColor,
+				onClose: () => setCommandOpen(false),
+				onSelectPage: (pageId) => setWorkspace((prev) => prev.activePageId === pageId ? prev : {
+					...prev,
+					activePageId: pageId
+				}),
+				onOpenShortcut: openShortcutTarget,
+				onAddPage: openAddPageModal,
+				onAddSite: () => openAddShortcut(activePage.id),
+				onOpenTheme: () => setThemeModalOpen(true),
+				onOpenSettings: () => setSettingsModalOpen(true),
+				onToggleLanguage: () => handleUpdateSettings({ language: settings.language === "ar" ? "en" : "ar" }),
+				onToggleLinkMode: () => handleUpdateSettings({ openLinksInNewTab: !settings.openLinksInNewTab })
+			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(PageModal, {
 				open: pageModalOpen,
 				editingPage,
 				pageIndex: editingPageIndex,
 				pageCount: workspace.pages.length,
+				language: settings.language,
 				activeThemeMode: activePage.theme.mode,
 				onClose: () => {
 					setPageModalOpen(false);
@@ -14512,6 +15669,7 @@ function App() {
 			/* @__PURE__ */ import_jsx_runtime.jsx(ThemeModal, {
 				open: themeModalOpen,
 				page: activePage,
+				language: settings.language,
 				onClose: () => setThemeModalOpen(false),
 				onSave: handleSaveTheme
 			}),
@@ -14520,6 +15678,7 @@ function App() {
 				pages: workspace.pages,
 				sourcePageId: shortcutModalState.sourcePageId || activePage.id,
 				editingShortcut: shortcutModalState.editing,
+				language: settings.language,
 				themeMode: activePage.theme.mode,
 				accentColor: activePage.theme.accentColor,
 				onClose: () => setShortcutModalState({

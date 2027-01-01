@@ -7,6 +7,15 @@ export interface PageIcon {
 
 export type ThemeMode = 'dark' | 'light';
 
+export type Language = 'ar' | 'en';
+
+export interface AppSettings {
+  language: Language;
+  openLinksInNewTab: boolean;
+  clock24Hour: boolean;
+  showQuickLinks: boolean;
+}
+
 export interface PageTheme {
   presetId: string;
   mode: ThemeMode;
@@ -48,6 +57,7 @@ export interface WorkspaceState {
   version: number;
   activePageId: string;
   pages: WorkspacePage[];
+  settings: AppSettings;
 }
 
 export interface PageIconOption {

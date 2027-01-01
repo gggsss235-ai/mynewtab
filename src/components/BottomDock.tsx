@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Pencil, Plus } from 'lucide-react';
-import type { ThemeMode, WorkspacePage } from '../types';
+import { getLocalizedPageName, getTranslations } from '../i18n/translations';
+import type { Language, ThemeMode, WorkspacePage } from '../types';
 import { PageIconDisplay } from './PageIconDisplay';
 
 interface BottomDockProps {
   pages: WorkspacePage[];
   activeIndex: number;
+  language: Language;
   themeMode: ThemeMode;
   accentColor: string;
   onSelectPage: (pageId: string) => void;
@@ -18,6 +20,7 @@ interface BottomDockProps {
 export function BottomDock({
   pages,
   activeIndex,
+  language,
   themeMode,
   accentColor,
   onSelectPage,
@@ -27,6 +30,8 @@ export function BottomDock({
   onNextPage,
 }: BottomDockProps) {
   const activeTabRef = useRef<HTMLButtonElement | null>(null);
+  const t = getTranslations(language);
+  const isRtl = language === 'ar';
 
   useEffect(() => {
     activeTabRef.current?.scrollIntoView({
@@ -38,6 +43,7 @@ export function BottomDock({
 
   const isLight = themeMode === 'light';
   const activePage = pages[activeIndex] ?? pages[0];
+  const activePageName = activePage ? getLocalizedPageName(activePage, language) : '';
   const canPrev = activeIndex > 0;
   const canNext = activeIndex < pages.length - 1;
 
@@ -48,18 +54,18 @@ export function BottomDock({
   return (
     <div className="fixed bottom-0 left-0 right-0 z-30 pb-[max(14px,env(safe-area-inset-bottom))] px-3 sm:px-7 pointer-events-none">
       <div className="w-full flex items-end justify-center relative">
-        {/* Subtle bottom-right/left brand label preserving original OS New Tab footer */}
+        {/* Subtle brand label preserving original OS New Tab footer */}
         <span
           className={`hidden md:block absolute start-0 bottom-2 text-xs font-medium select-none ${
             isLight ? 'text-slate-600' : 'text-white/65 drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)]'
           }`}
         >
-          OS New Tab
+          {t.appName}
         </span>
 
         {/* Floating Bottom Page Dock */}
         <nav
-          aria-label="التنقل بين الصفحات"
+          aria-label={t.pagesNavAria}
           className="pointer-events-auto flex flex-col items-center gap-2 max-w-full"
         >
           {/* Compact dot position indicator */}
@@ -87,35 +93,40 @@ export function BottomDock({
 
           {/* Dock Bar */}
           <div
-            dir="rtl"
+            dir={isRtl ? 'rtl' : 'ltr'}
             className={`flex items-center gap-1 sm:gap-1.5 p-1.5 backdrop-blur-2xl border rounded-2xl max-w-[calc(100vw-24px)] ${dockBg}`}
           >
-            {/* Previous page button (right side in RTL) */}
+            {/* Previous page button */}
             {pages.length > 1 && (
               <button
                 type="button"
                 onClick={onPrevPage}
                 disabled={!canPrev}
-                aria-label="الصفحة السابقة"
-                title="الصفحة السابقة"
+                aria-label={t.prevPage}
+                title={t.prevPage}
                 className={`hidden sm:inline-flex min-h-[40px] min-w-[34px] items-center justify-center rounded-xl transition-colors cursor-pointer shrink-0 disabled:opacity-25 disabled:cursor-default ${
                   isLight
                     ? 'text-slate-700 hover:bg-slate-900/8'
                     : 'text-white/75 hover:bg-white/12 hover:text-white'
                 }`}
               >
-                <ChevronRight size={17} aria-hidden="true" />
+                {isRtl ? (
+                  <ChevronRight size={17} aria-hidden="true" />
+                ) : (
+                  <ChevronLeft size={17} aria-hidden="true" />
+                )}
               </button>
             )}
 
-            {/* Horizontally scrollable Page Tabs (keeps Edit + Add pinned on mobile) */}
+            {/* Horizontally scrollable Page Tabs */}
             <div
               className="flex items-center gap-1 min-w-0 overflow-x-auto no-scrollbar"
               role="tablist"
-              aria-label="الصفحات"
+              aria-label={t.pagesTablistAria}
             >
               {pages.map((page, idx) => {
                 const isActive = idx === activeIndex;
+                const displayName = getLocalizedPageName(page, language);
                 return (
                   <button
                     key={page.id}
@@ -128,7 +139,7 @@ export function BottomDock({
                       e.preventDefault();
                       onEditPage(page);
                     }}
-                    title={page.name}
+                    title={displayName}
                     className={`dock-pill-transition relative min-h-[44px] px-2.5 sm:px-3.5 rounded-xl flex items-center gap-1.5 sm:gap-2 text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
                       isActive
                         ? isLight
@@ -152,31 +163,35 @@ export function BottomDock({
                     >
                       <PageIconDisplay icon={page.icon} size={17} />
                     </span>
-                    <span className="max-w-[76px] sm:max-w-[120px] truncate">{page.name}</span>
+                    <span className="max-w-[76px] sm:max-w-[120px] truncate">{displayName}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Next page button (left side in RTL) */}
+            {/* Next page button */}
             {pages.length > 1 && (
               <button
                 type="button"
                 onClick={onNextPage}
                 disabled={!canNext}
-                aria-label="الصفحة التالية"
-                title="الصفحة التالية"
+                aria-label={t.nextPage}
+                title={t.nextPage}
                 className={`hidden sm:inline-flex min-h-[40px] min-w-[34px] items-center justify-center rounded-xl transition-colors cursor-pointer shrink-0 disabled:opacity-25 disabled:cursor-default ${
                   isLight
                     ? 'text-slate-700 hover:bg-slate-900/8'
                     : 'text-white/75 hover:bg-white/12 hover:text-white'
                 }`}
               >
-                <ChevronLeft size={17} aria-hidden="true" />
+                {isRtl ? (
+                  <ChevronLeft size={17} aria-hidden="true" />
+                ) : (
+                  <ChevronRight size={17} aria-hidden="true" />
+                )}
               </button>
             )}
 
-            {/* Subtle vertical divider */}
+            {/* Vertical divider */}
             <div
               className={`w-px h-6 mx-0.5 shrink-0 ${
                 isLight ? 'bg-slate-900/12' : 'bg-white/16'
@@ -184,13 +199,13 @@ export function BottomDock({
               aria-hidden="true"
             />
 
-            {/* Edit Active Page button (always pinned visible) */}
+            {/* Edit Active Page button */}
             {activePage && (
               <button
                 type="button"
                 onClick={() => onEditPage(activePage)}
-                title={`تخصيص صفحة ${activePage.name}`}
-                aria-label={`تعديل الصفحة الحالية ${activePage.name}`}
+                title={t.editCurrentPage(activePageName)}
+                aria-label={t.editCurrentPage(activePageName)}
                 className={`min-h-[44px] min-w-[38px] sm:min-w-[40px] inline-flex items-center justify-center rounded-xl transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 ${
                   isLight
                     ? 'text-slate-700 hover:bg-slate-900/8'
@@ -201,12 +216,12 @@ export function BottomDock({
               </button>
             )}
 
-            {/* Add New Page button (always pinned visible) */}
+            {/* Add New Page button */}
             <button
               type="button"
               onClick={onAddPage}
-              title="إضافة صفحة جديدة"
-              aria-label="إضافة صفحة جديدة"
+              title={t.addPageTitle}
+              aria-label={t.addPageTitle}
               className="min-h-[44px] min-w-[40px] px-2.5 sm:px-3.5 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs sm:text-[13px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2"
               style={{
                 backgroundColor: accentColor,
@@ -214,18 +229,18 @@ export function BottomDock({
               }}
             >
               <Plus size={16} strokeWidth={2.4} aria-hidden="true" />
-              <span className="hidden sm:inline">إضافة صفحة</span>
+              <span className="hidden sm:inline">{t.addPage}</span>
             </button>
           </div>
         </nav>
 
-        {/* Subtle swipe hint on desktop opposite corner */}
+        {/* Subtle swipe/Ctrl+K hint */}
         <span
           className={`hidden lg:block absolute end-0 bottom-2 text-xs select-none ${
             isLight ? 'text-slate-500' : 'text-white/50'
           }`}
         >
-          اسحب أو استخدم الأسهم للتنقل
+          {t.swipeHint}
         </span>
       </div>
     </div>

@@ -7,7 +7,8 @@ import {
   QUICK_EMOJIS,
   THEME_PRESETS,
 } from '../data/themes';
-import type { PageIcon, PageIconKind, PageTheme, WorkspacePage } from '../types';
+import { getLocalizedPageName, getTranslations } from '../i18n/translations';
+import type { Language, PageIcon, PageIconKind, PageTheme, WorkspacePage } from '../types';
 import { readImageAsDataUrl } from '../utils/imageUpload';
 import { PageIconDisplay } from './PageIconDisplay';
 
@@ -16,6 +17,7 @@ interface PageModalProps {
   editingPage: WorkspacePage | null;
   pageIndex: number;
   pageCount: number;
+  language: Language;
   activeThemeMode: 'dark' | 'light';
   onClose: () => void;
   onSave: (data: { name: string; icon: PageIcon; theme: PageTheme }) => void;
@@ -28,6 +30,7 @@ export function PageModal({
   editingPage,
   pageIndex,
   pageCount,
+  language,
   activeThemeMode,
   onClose,
   onSave,
@@ -44,12 +47,15 @@ export function PageModal({
   const [uploading, setUploading] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
+  const t = getTranslations(language);
+  const isRtl = language === 'ar';
+
   useEffect(() => {
     if (!open) return;
     setError('');
     setConfirmDelete(false);
     if (editingPage) {
-      setName(editingPage.name);
+      setName(getLocalizedPageName(editingPage, language));
       setIconTab(editingPage.icon.kind);
       setLucideIcon(editingPage.icon.kind === 'lucide' ? editingPage.icon.value : 'folder');
       setEmojiValue(editingPage.icon.kind === 'emoji' ? editingPage.icon.value : '✨');
@@ -64,7 +70,7 @@ export function PageModal({
       setImageUrlInput('');
       setTheme(createThemeFromPreset(nextPreset.id));
     }
-  }, [open, editingPage, pageCount]);
+  }, [open, editingPage, pageCount, language]);
 
   useEffect(() => {
     if (!open) return;
@@ -95,7 +101,7 @@ export function PageModal({
       setImageUrlInput(dataUrl);
       setIconTab('image');
     } catch {
-      setError('تعذر تحميل صورة الأيقونة.');
+      setError(t.errIconUpload);
     } finally {
       setUploading(false);
     }
@@ -110,7 +116,7 @@ export function PageModal({
       const dataUrl = await readImageAsDataUrl(file, 1600, 0.8);
       setTheme((prev) => ({ ...prev, customBgImage: dataUrl }));
     } catch {
-      setError('تعذر تحميل صورة الخلفية.');
+      setError(t.errBgUpload);
     } finally {
       setUploading(false);
     }
@@ -120,11 +126,11 @@ export function PageModal({
     e.preventDefault();
     const trimmed = name.trim();
     if (!trimmed) {
-      setError('يرجى إدخال اسم للصفحة.');
+      setError(t.errPageName);
       return;
     }
     if (iconTab === 'image' && !currentIcon.value) {
-      setError('يرجى إدخال رابط صورة الأيقونة أو رفع صورة.');
+      setError(t.errIconImage);
       return;
     }
     onSave({ name: trimmed, icon: currentIcon, theme });
@@ -140,9 +146,7 @@ export function PageModal({
   const tabIdle = isLight
     ? 'text-slate-600 hover:bg-slate-200/70'
     : 'text-white/65 hover:bg-white/10';
-  const tabActive = isLight
-    ? 'bg-white text-slate-900 shadow-sm'
-    : 'bg-white/18 text-white';
+  const tabActive = isLight ? 'bg-white text-slate-900 shadow-sm' : 'bg-white/18 text-white';
 
   return (
     <div
@@ -153,10 +157,10 @@ export function PageModal({
       onClick={onClose}
     >
       <div
+        dir={isRtl ? 'rtl' : 'ltr'}
         className={`w-full max-w-[540px] max-h-[90vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${surfaceClass}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div
           className={`flex items-center justify-between px-6 py-4 border-b ${
             isLight ? 'border-slate-200' : 'border-white/10'
@@ -172,13 +176,15 @@ export function PageModal({
               <PageIconDisplay icon={currentIcon} size={20} />
             </div>
             <h3 id="page-modal-title" className="text-lg font-semibold truncate">
-              {editingPage ? `تخصيص "${editingPage.name}"` : 'إضافة صفحة جديدة'}
+              {editingPage
+                ? t.editPageTitle(getLocalizedPageName(editingPage, language))
+                : t.addPageTitle}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="إغلاق"
+            aria-label={t.close}
             className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
               isLight ? 'hover:bg-slate-100 text-slate-600' : 'hover:bg-white/10 text-white/70'
             }`}
@@ -187,12 +193,10 @@ export function PageModal({
           </button>
         </div>
 
-        {/* Form Body */}
         <form onSubmit={handleSubmit} className="overflow-y-auto os-scroll px-6 py-5 space-y-5">
-          {/* Page Name */}
           <div>
             <label htmlFor="pageNameInput" className={`block text-xs font-medium mb-1.5 ${mutedText}`}>
-              اسم الصفحة
+              {t.pageNameLabel}
             </label>
             <input
               id="pageNameInput"
@@ -202,26 +206,25 @@ export function PageModal({
                 setName(e.target.value);
                 if (error) setError('');
               }}
-              placeholder="مثال: العمل، التواصل، الألعاب..."
+              placeholder={t.pageNamePlaceholder}
               maxLength={28}
               autoFocus
               className={`w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors ${inputClass}`}
             />
           </div>
 
-          {/* Icon Customization */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className={`text-xs font-medium ${mutedText}`}>أيقونة الصفحة</span>
+              <span className={`text-xs font-medium ${mutedText}`}>{t.pageIconLabel}</span>
               <div
                 className={`flex items-center gap-1 p-1 rounded-xl ${
                   isLight ? 'bg-slate-100' : 'bg-white/8'
                 }`}
               >
                 {([
-                  ['lucide', 'أيقونات'],
-                  ['emoji', 'إيموجي'],
-                  ['image', 'صورة'],
+                  ['lucide', t.iconTabIcons],
+                  ['emoji', t.iconTabEmoji],
+                  ['image', t.iconTabImage],
                 ] as const).map(([kind, label]) => (
                   <button
                     key={kind}
@@ -241,13 +244,14 @@ export function PageModal({
               <div className="grid grid-cols-6 sm:grid-cols-8 gap-2">
                 {PAGE_ICON_OPTIONS.map((opt) => {
                   const selected = lucideIcon === opt.id;
+                  const label = t.iconLabels[opt.id] ?? opt.label;
                   return (
                     <button
                       key={opt.id}
                       type="button"
                       onClick={() => setLucideIcon(opt.id)}
-                      title={opt.label}
-                      aria-label={opt.label}
+                      title={label}
+                      aria-label={label}
                       aria-pressed={selected}
                       className={`h-10 rounded-xl flex items-center justify-center border transition-all cursor-pointer ${
                         selected
@@ -273,17 +277,15 @@ export function PageModal({
 
             {iconTab === 'emoji' && (
               <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={emojiValue}
-                    onChange={(e) => setEmojiValue(e.target.value)}
-                    placeholder="اكتب أي إيموجي مثل 🎯"
-                    aria-label="إيموجي مخصص"
-                    maxLength={8}
-                    className={`flex-1 rounded-xl border px-3.5 py-2 text-sm outline-none ${inputClass}`}
-                  />
-                </div>
+                <input
+                  type="text"
+                  value={emojiValue}
+                  onChange={(e) => setEmojiValue(e.target.value)}
+                  placeholder={t.customEmojiPlaceholder}
+                  aria-label={t.customEmojiAria}
+                  maxLength={8}
+                  className={`w-full rounded-xl border px-3.5 py-2 text-sm outline-none ${inputClass}`}
+                />
                 <div className="grid grid-cols-8 gap-1.5">
                   {QUICK_EMOJIS.map((em) => {
                     const selected = emojiValue === em;
@@ -292,7 +294,7 @@ export function PageModal({
                         key={em}
                         type="button"
                         onClick={() => setEmojiValue(em)}
-                        aria-label={`اختر إيموجي ${em}`}
+                        aria-label={em}
                         className={`h-9 rounded-lg text-lg flex items-center justify-center border transition-all cursor-pointer ${
                           selected
                             ? isLight
@@ -319,7 +321,7 @@ export function PageModal({
                   value={imageUrlInput.startsWith('data:') ? '' : imageUrlInput}
                   onChange={(e) => setImageUrlInput(e.target.value)}
                   placeholder="https://example.com/icon.png"
-                  aria-label="رابط صورة الأيقونة"
+                  aria-label={t.iconUrlAria}
                   className={`w-full rounded-xl border px-3.5 py-2 text-sm outline-none ${inputClass}`}
                 />
                 <label
@@ -330,7 +332,7 @@ export function PageModal({
                   }`}
                 >
                   <Upload size={14} aria-hidden="true" />
-                  <span>{uploading ? 'جارٍ التحميل...' : 'رفع أيقونة من الجهاز'}</span>
+                  <span>{uploading ? t.uploading : t.uploadIconBtn}</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -342,10 +344,9 @@ export function PageModal({
             )}
           </div>
 
-          {/* Independent Page Theme */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className={`text-xs font-medium ${mutedText}`}>ثيم الصفحة المستقل</span>
+              <span className={`text-xs font-medium ${mutedText}`}>{t.pageThemeLabel}</span>
               <div
                 className={`flex items-center gap-1 p-0.5 rounded-lg ${
                   isLight ? 'bg-slate-100' : 'bg-white/8'
@@ -358,7 +359,7 @@ export function PageModal({
                     theme.mode === 'dark' ? tabActive : tabIdle
                   }`}
                 >
-                  داكن
+                  {t.modeDark}
                 </button>
                 <button
                   type="button"
@@ -367,7 +368,7 @@ export function PageModal({
                     theme.mode === 'light' ? tabActive : tabIdle
                   }`}
                 >
-                  فاتح
+                  {t.modeLight}
                 </button>
               </div>
             </div>
@@ -375,6 +376,7 @@ export function PageModal({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {THEME_PRESETS.map((preset) => {
                 const selected = theme.presetId === preset.id && !theme.customBgImage;
+                const presetLabel = t.themeNames[preset.id] ?? preset.name;
                 return (
                   <button
                     key={preset.id}
@@ -389,7 +391,7 @@ export function PageModal({
                         overlayOpacity: preset.overlayOpacity,
                       })
                     }
-                    className={`group rounded-xl overflow-hidden border text-start transition-all cursor-pointer ${
+                    className={`rounded-xl overflow-hidden border text-start transition-all cursor-pointer ${
                       selected
                         ? 'ring-2 ring-offset-1 ring-offset-transparent'
                         : isLight
@@ -419,21 +421,17 @@ export function PageModal({
                         isLight ? 'bg-slate-50 text-slate-800' : 'bg-white/6 text-white/90'
                       }`}
                     >
-                      {preset.name}
+                      {presetLabel}
                     </div>
                   </button>
                 );
               })}
             </div>
 
-            {/* Accent Color + Optional Custom Wallpaper */}
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <label
-                  htmlFor="pageAccentColor"
-                  className={`text-xs font-medium ${mutedText}`}
-                >
-                  لون التمييز
+                <label htmlFor="pageAccentColor" className={`text-xs font-medium ${mutedText}`}>
+                  {t.accentColorLabel}
                 </label>
                 <input
                   id="pageAccentColor"
@@ -456,7 +454,7 @@ export function PageModal({
                   }`}
                 >
                   <ImagePlus size={14} aria-hidden="true" />
-                  <span>{theme.customBgImage ? 'تغيير الخلفية' : 'خلفية مخصصة'}</span>
+                  <span>{theme.customBgImage ? t.changeBgLabel : t.customBgLabel}</span>
                   <input type="file" accept="image/*" onChange={handleBgUpload} className="hidden" />
                 </label>
                 {theme.customBgImage && (
@@ -465,14 +463,13 @@ export function PageModal({
                     onClick={() => setTheme((prev) => ({ ...prev, customBgImage: '' }))}
                     className={`text-xs underline cursor-pointer ${mutedText}`}
                   >
-                    إزالة
+                    {t.remove}
                   </button>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Reorder & Delete when editing existing page */}
           {editingPage && (
             <div
               className={`pt-4 border-t flex flex-wrap items-center justify-between gap-3 ${
@@ -481,34 +478,42 @@ export function PageModal({
             >
               {onMove && pageCount > 1 && (
                 <div className="flex items-center gap-1.5">
-                  <span className={`text-xs ${mutedText} me-1`}>ترتيب:</span>
+                  <span className={`text-xs ${mutedText} me-1`}>{t.orderLabel}</span>
                   <button
                     type="button"
                     disabled={pageIndex <= 0}
                     onClick={() => onMove(pageIndex, pageIndex - 1)}
-                    aria-label="تحريك الصفحة لليسار"
+                    aria-label={t.moveEarlier}
                     className={`h-8 px-2.5 rounded-lg border inline-flex items-center gap-1 text-xs cursor-pointer disabled:opacity-35 disabled:cursor-default ${
                       isLight
                         ? 'border-slate-300 hover:bg-slate-100'
                         : 'border-white/14 hover:bg-white/10'
                     }`}
                   >
-                    <ArrowRight size={13} aria-hidden="true" />
-                    <span>تقديم</span>
+                    {isRtl ? (
+                      <ArrowRight size={13} aria-hidden="true" />
+                    ) : (
+                      <ArrowLeft size={13} aria-hidden="true" />
+                    )}
+                    <span>{t.moveEarlier}</span>
                   </button>
                   <button
                     type="button"
                     disabled={pageIndex >= pageCount - 1}
                     onClick={() => onMove(pageIndex, pageIndex + 1)}
-                    aria-label="تحريك الصفحة لليمين"
+                    aria-label={t.moveLater}
                     className={`h-8 px-2.5 rounded-lg border inline-flex items-center gap-1 text-xs cursor-pointer disabled:opacity-35 disabled:cursor-default ${
                       isLight
                         ? 'border-slate-300 hover:bg-slate-100'
                         : 'border-white/14 hover:bg-white/10'
                     }`}
                   >
-                    <span>تأخير</span>
-                    <ArrowLeft size={13} aria-hidden="true" />
+                    <span>{t.moveLater}</span>
+                    {isRtl ? (
+                      <ArrowLeft size={13} aria-hidden="true" />
+                    ) : (
+                      <ArrowRight size={13} aria-hidden="true" />
+                    )}
                   </button>
                 </div>
               )}
@@ -517,20 +522,20 @@ export function PageModal({
                 <div>
                   {confirmDelete ? (
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-rose-400">حذف الصفحة ومواقعها؟</span>
+                      <span className="text-xs text-rose-400">{t.deletePageConfirm}</span>
                       <button
                         type="button"
                         onClick={() => onDelete(editingPage.id)}
                         className="h-8 px-3 rounded-lg bg-rose-500 text-white text-xs font-semibold cursor-pointer hover:bg-rose-600"
                       >
-                        تأكيد
+                        {t.confirm}
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDelete(false)}
                         className={`h-8 px-2.5 rounded-lg text-xs cursor-pointer ${mutedText}`}
                       >
-                        تراجع
+                        {t.undo}
                       </button>
                     </div>
                   ) : (
@@ -540,7 +545,7 @@ export function PageModal({
                       className="h-8 px-3 rounded-lg text-xs font-medium text-rose-400 hover:bg-rose-500/15 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <Trash2 size={14} aria-hidden="true" />
-                      <span>حذف الصفحة</span>
+                      <span>{t.deletePage}</span>
                     </button>
                   )}
                 </div>
@@ -554,7 +559,6 @@ export function PageModal({
             </p>
           )}
 
-          {/* Footer Buttons */}
           <div className="flex items-center justify-end gap-2.5 pt-1">
             <button
               type="button"
@@ -565,7 +569,7 @@ export function PageModal({
                   : 'bg-white/10 text-white/80 hover:bg-white/16'
               }`}
             >
-              إلغاء
+              {t.cancel}
             </button>
             <button
               type="submit"
@@ -576,7 +580,7 @@ export function PageModal({
                 color: theme.mode === 'light' ? '#ffffff' : '#181211',
               }}
             >
-              {editingPage ? 'حفظ التغييرات' : 'إنشاء الصفحة'}
+              {editingPage ? t.saveChangesBtn : t.createPageBtn}
             </button>
           </div>
         </form>

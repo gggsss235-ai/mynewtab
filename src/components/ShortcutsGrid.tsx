@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { Pencil, Plus, X } from 'lucide-react';
 import type { DragEvent } from 'react';
-import type { Shortcut, WorkspacePage } from '../types';
+import { getLocalizedPageName, getTranslations } from '../i18n/translations';
+import type { Language, Shortcut, WorkspacePage } from '../types';
 import { getFaviconUrl } from '../utils/workspaceLogic';
 
 interface ShortcutsGridProps {
   page: WorkspacePage;
+  language: Language;
+  openLinksInNewTab: boolean;
   onAddShortcut: (pageId: string) => void;
   onEditShortcut: (pageId: string, shortcut: Shortcut) => void;
   onDeleteShortcut: (pageId: string, shortcutId: string) => void;
@@ -17,6 +20,9 @@ function ShortcutTile({
   index,
   isLight,
   accentColor,
+  openLinksInNewTab,
+  editLabel,
+  deleteLabel,
   isDragging,
   isDragOver,
   onEdit,
@@ -31,6 +37,9 @@ function ShortcutTile({
   index: number;
   isLight: boolean;
   accentColor: string;
+  openLinksInNewTab: boolean;
+  editLabel: string;
+  deleteLabel: string;
   isDragging: boolean;
   isDragOver: boolean;
   onEdit: () => void;
@@ -67,8 +76,8 @@ function ShortcutTile({
           e.stopPropagation();
           onEdit();
         }}
-        title={`تعديل ${shortcut.title}`}
-        aria-label={`تعديل ${shortcut.title}`}
+        title={editLabel}
+        aria-label={editLabel}
         className={`absolute -top-1.5 start-2 z-10 w-6 h-6 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-150 cursor-pointer shadow-md border ${
           isLight
             ? 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -85,8 +94,8 @@ function ShortcutTile({
           e.stopPropagation();
           onDelete();
         }}
-        title={`حذف ${shortcut.title}`}
-        aria-label={`حذف ${shortcut.title}`}
+        title={deleteLabel}
+        aria-label={deleteLabel}
         className="absolute -top-1.5 end-2 z-10 w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-150 cursor-pointer shadow-md hover:bg-rose-600 hover:scale-105"
       >
         <X size={12} strokeWidth={2.4} aria-hidden="true" />
@@ -94,8 +103,8 @@ function ShortcutTile({
 
       <a
         href={shortcut.url}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={openLinksInNewTab ? '_blank' : '_self'}
+        rel={openLinksInNewTab ? 'noopener noreferrer' : undefined}
         draggable={false}
         className="flex flex-col items-center w-full focus-visible:outline-none focus-visible:ring-2 rounded-2xl p-1"
       >
@@ -124,6 +133,7 @@ function ShortcutTile({
         </div>
 
         <span
+          dir="auto"
           className={`mt-2.5 text-[13px] font-medium text-center w-full truncate px-1 ${
             isLight
               ? 'text-slate-900'
@@ -139,6 +149,8 @@ function ShortcutTile({
 
 export function ShortcutsGrid({
   page,
+  language,
+  openLinksInNewTab,
   onAddShortcut,
   onEditShortcut,
   onDeleteShortcut,
@@ -147,10 +159,12 @@ export function ShortcutsGrid({
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [overIndex, setOverIndex] = useState<number | null>(null);
   const isLight = page.theme.mode === 'light';
+  const t = getTranslations(language);
+  const pageTitle = getLocalizedPageName(page, language);
 
   return (
     <div className="w-full max-w-[1040px] mx-auto flex flex-col items-center">
-      {/* Subtle page title header so users immediately recognize the active section */}
+      {/* Subtle page title header */}
       <div className="w-full flex items-center justify-between mb-6 px-2">
         <div className="flex items-baseline gap-2.5">
           <h2
@@ -160,20 +174,14 @@ export function ShortcutsGrid({
                 : 'text-white/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]'
             }`}
           >
-            {page.name}
+            {pageTitle}
           </h2>
           <span
             className={`text-xs tabular-nums ${
               isLight ? 'text-slate-600' : 'text-white/60'
             }`}
           >
-            {page.shortcuts.length === 0
-              ? 'لا توجد مواقع'
-              : page.shortcuts.length === 1
-                ? 'موقع واحد'
-                : page.shortcuts.length === 2
-                  ? 'موقعان'
-                  : `${page.shortcuts.length} مواقع`}
+            {t.siteCount(page.shortcuts.length)}
           </span>
         </div>
       </div>
@@ -186,9 +194,9 @@ export function ShortcutsGrid({
               : 'bg-white/6 border-white/20 text-white/80'
           }`}
         >
-          <p className="text-base font-medium mb-1.5">هذه الصفحة جاهزة لمواقعك المفضلة</p>
+          <p className="text-base font-medium mb-1.5">{t.emptyTitle}</p>
           <p className={`text-sm mb-5 ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
-            أضف أول اختصار لتنظيم قسم &quot;{page.name}&quot; بالطريقة التي تناسبك.
+            {t.emptySubtitle(pageTitle)}
           </p>
           <button
             type="button"
@@ -200,7 +208,7 @@ export function ShortcutsGrid({
             }}
           >
             <Plus size={16} aria-hidden="true" />
-            <span>إضافة أول موقع</span>
+            <span>{t.addFirstSite}</span>
           </button>
         </div>
       ) : (
@@ -215,6 +223,9 @@ export function ShortcutsGrid({
               index={index}
               isLight={isLight}
               accentColor={page.theme.accentColor}
+              openLinksInNewTab={openLinksInNewTab}
+              editLabel={t.editShortcutLabel(shortcut.title)}
+              deleteLabel={t.deleteShortcutLabel(shortcut.title)}
               isDragging={dragIndex === index}
               isDragOver={overIndex === index && dragIndex !== index}
               onEdit={() => onEditShortcut(page.id, shortcut)}
@@ -252,7 +263,7 @@ export function ShortcutsGrid({
             type="button"
             data-shortcut-card="true"
             onClick={() => onAddShortcut(page.id)}
-            aria-label={`إضافة موقع إلى ${page.name}`}
+            aria-label={t.addSiteTo(pageTitle)}
             className="group flex flex-col items-center w-[96px] sm:w-[104px] p-1 rounded-2xl cursor-pointer transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2"
           >
             <div
@@ -271,7 +282,7 @@ export function ShortcutsGrid({
                   : 'text-[#f5ece9]/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]'
               }`}
             >
-              إضافة موقع
+              {t.addSite}
             </span>
           </button>
         </div>

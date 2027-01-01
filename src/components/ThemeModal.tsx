@@ -2,21 +2,26 @@ import { useEffect, useState } from 'react';
 import { RotateCcw, Upload, X } from 'lucide-react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { createThemeFromPreset, THEME_PRESETS } from '../data/themes';
-import type { PageTheme, WorkspacePage } from '../types';
+import { getLocalizedPageName, getTranslations } from '../i18n/translations';
+import type { Language, PageTheme, WorkspacePage } from '../types';
 import { readImageAsDataUrl } from '../utils/imageUpload';
 
 interface ThemeModalProps {
   open: boolean;
   page: WorkspacePage;
+  language: Language;
   onClose: () => void;
   onSave: (theme: PageTheme) => void;
 }
 
-export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
+export function ThemeModal({ open, page, language, onClose, onSave }: ThemeModalProps) {
   const [draft, setDraft] = useState<PageTheme>(page.theme);
   const [urlInput, setUrlInput] = useState('');
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+
+  const t = getTranslations(language);
+  const pageName = getLocalizedPageName(page, language);
 
   useEffect(() => {
     if (!open) return;
@@ -59,7 +64,7 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
       setDraft((prev) => ({ ...prev, customBgImage: dataUrl }));
       setUrlInput('');
     } catch {
-      setError('تعذر قراءة الصورة. جرّب ملفاً آخر.');
+      setError(t.errImageRead);
     } finally {
       setUploading(false);
     }
@@ -83,6 +88,7 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
       onClick={onClose}
     >
       <div
+        dir={language === 'ar' ? 'rtl' : 'ltr'}
         className={`w-full max-w-[490px] max-h-[90vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${surfaceClass}`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -93,16 +99,14 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
         >
           <div className="min-w-0">
             <h3 id="theme-modal-title" className="text-lg font-semibold truncate">
-              ثيم وخلفية "{page.name}"
+              {t.themeModalTitle(pageName)}
             </h3>
-            <p className={`text-xs mt-0.5 ${mutedText}`}>
-              يُطبَّق هذا الثيم على هذه الصفحة فقط دون التأثير على الصفحات الأخرى.
-            </p>
+            <p className={`text-xs mt-0.5 ${mutedText}`}>{t.themeModalSub}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="إغلاق"
+            aria-label={t.close}
             className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
               isLight ? 'hover:bg-slate-100 text-slate-600' : 'hover:bg-white/10 text-white/70'
             }`}
@@ -112,10 +116,9 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
         </div>
 
         <form onSubmit={handleSubmit} className="overflow-y-auto os-scroll px-6 py-5 space-y-5">
-          {/* Theme Presets */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className={`text-xs font-medium ${mutedText}`}>ثيمات جاهزة</span>
+              <span className={`text-xs font-medium ${mutedText}`}>{t.themePresetsLabel}</span>
               <div
                 className={`flex items-center gap-1 p-0.5 rounded-lg ${
                   isLight ? 'bg-slate-100' : 'bg-white/8'
@@ -128,7 +131,7 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
                     draft.mode === 'dark' ? tabActive : tabIdle
                   }`}
                 >
-                  نص فاتح (داكن)
+                  {t.modeDarkLong}
                 </button>
                 <button
                   type="button"
@@ -137,7 +140,7 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
                     draft.mode === 'light' ? tabActive : tabIdle
                   }`}
                 >
-                  نص داكن (فاتح)
+                  {t.modeLightLong}
                 </button>
               </div>
             </div>
@@ -183,7 +186,7 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
                         isLight ? 'bg-slate-50 text-slate-800' : 'bg-white/6 text-white/90'
                       }`}
                     >
-                      {preset.name}
+                      {t.themeNames[preset.id] ?? preset.name}
                     </div>
                   </button>
                 );
@@ -191,11 +194,10 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
             </div>
           </div>
 
-          {/* Accent Color & Overlay Opacity */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="themeAccentPicker" className={`block text-xs font-medium mb-2 ${mutedText}`}>
-                لون التمييز
+                {t.accentColorLabel}
               </label>
               <div className="flex items-center gap-3">
                 <input
@@ -214,7 +216,7 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label htmlFor="overlaySlider" className={`text-xs font-medium ${mutedText}`}>
-                  تعتيم الخلفية
+                  {t.overlayLabel}
                 </label>
                 <span className={`text-xs tabular-nums ${mutedText}`}>
                   {Math.round(draft.overlayOpacity * 100)}%
@@ -236,14 +238,13 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
             </div>
           </div>
 
-          {/* Custom Background Image Upload / URL */}
           <div
             className={`pt-4 border-t space-y-3 ${
               isLight ? 'border-slate-200' : 'border-white/10'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className={`text-xs font-medium ${mutedText}`}>صورة خلفية مخصصة</span>
+              <span className={`text-xs font-medium ${mutedText}`}>{t.customBgSection}</span>
               {(draft.customBgImage || urlInput) && (
                 <button
                   type="button"
@@ -253,7 +254,7 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
                   }}
                   className="text-xs text-rose-400 hover:underline cursor-pointer"
                 >
-                  إزالة الصورة
+                  {t.removeImage}
                 </button>
               )}
             </div>
@@ -266,17 +267,18 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
               }`}
             >
               <Upload size={16} aria-hidden="true" />
-              <span>{uploading ? 'جارٍ معالجة الصورة...' : 'رفع صورة من الجهاز (JPG, PNG, WebP)'}</span>
+              <span>{uploading ? t.uploading : t.uploadBgLong}</span>
               <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
             </label>
 
             <div>
               <label htmlFor="bgUrlInput" className={`block text-[11px] mb-1 ${mutedText}`}>
-                أو الصق رابط صورة مباشر
+                {t.pasteBgUrlLabel}
               </label>
               <input
                 id="bgUrlInput"
                 type="url"
+                dir="ltr"
                 value={urlInput}
                 onChange={(e) => setUrlInput(e.target.value)}
                 placeholder="https://example.com/wallpaper.jpg"
@@ -291,7 +293,6 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
             </p>
           )}
 
-          {/* Actions */}
           <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
             <button
               type="button"
@@ -306,7 +307,7 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
               }`}
             >
               <RotateCcw size={13} aria-hidden="true" />
-              <span>إعادة ضبط</span>
+              <span>{t.reset}</span>
             </button>
 
             <div className="flex items-center gap-2">
@@ -319,7 +320,7 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
                     : 'bg-white/10 text-white/80 hover:bg-white/16'
                 }`}
               >
-                إلغاء
+                {t.cancel}
               </button>
               <button
                 type="submit"
@@ -330,7 +331,7 @@ export function ThemeModal({ open, page, onClose, onSave }: ThemeModalProps) {
                   color: draft.mode === 'light' ? '#ffffff' : '#181211',
                 }}
               >
-                حفظ الثيم
+                {t.saveThemeBtn}
               </button>
             </div>
           </div>

@@ -1,18 +1,29 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
 import { BottomDock } from './components/BottomDock';
+import { CommandPalette } from './components/CommandPalette';
 import { PageModal } from './components/PageModal';
+import { SettingsModal } from './components/SettingsModal';
 import { ShortcutModal } from './components/ShortcutModal';
 import { ShortcutsGrid } from './components/ShortcutsGrid';
 import { ThemeModal } from './components/ThemeModal';
 import { TopBar } from './components/TopBar';
 import {
+  createDefaultWorkspace,
   LEGACY_BG_KEY,
   LEGACY_SHORTCUTS_KEY,
   WORKSPACE_STORAGE_KEY,
 } from './data/defaults';
 import { getThemePreset } from './data/themes';
-import type { PageIcon, PageTheme, Shortcut, WorkspacePage, WorkspaceState } from './types';
+import { getLocalizedPageName, getTranslations } from './i18n/translations';
+import type {
+  AppSettings,
+  PageIcon,
+  PageTheme,
+  Shortcut,
+  WorkspacePage,
+  WorkspaceState,
+} from './types';
 import {
   addShortcut,
   computeRubberBandOffset,
@@ -24,6 +35,7 @@ import {
   reorderPages,
   reorderShortcuts,
   updatePage,
+  updateSettings,
   updateShortcut,
 } from './utils/workspaceLogic';
 
@@ -64,6 +76,8 @@ export default function App() {
   const [pageModalOpen, setPageModalOpen] = useState(false);
   const [editingPage, setEditingPage] = useState<WorkspacePage | null>(null);
   const [themeModalOpen, setThemeModalOpen] = useState(false);
+  const [settingsModalOpen, setSettingsModalOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [shortcutModalState, setShortcutModalState] = useState<{
     open: boolean;
     sourcePageId: string;
@@ -90,7 +104,15 @@ export default function App() {
   }, [workspace.pages, workspace.activePageId]);
 
   const activePage = workspace.pages[activeIndex] ?? workspace.pages[0];
-  const anyModalOpen = pageModalOpen || themeModalOpen || shortcutModalState.open;
+  const { settings } = workspace;
+  const isRtl = settings.language === 'ar';
+  const t = getTranslations(settings.language);
+  const anyModalOpen =
+    pageModalOpen ||
+    themeModalOpen ||
+    settingsModalOpen ||
+    commandOpen ||
+    shortcutModalState.open;
 
   // Persist workspace safely to localStorage
   useEffect(() => {
@@ -98,14 +120,16 @@ export default function App() {
       window.localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(workspace));
       if (storageWarning) setStorageWarning('');
     } catch {
-      setStorageWarning('مساحة التخزين المحلي ممتلئة. جرّب صورة خلفية أصغر حجماً.');
+      setStorageWarning(t.storageFullWarning);
     }
-  }, [workspace, storageWarning]);
+  }, [workspace, storageWarning, t.storageFullWarning]);
 
-  // Sync document theme tone for better native scrollbar/selection ergonomics
+  // Sync document lang, direction & theme mode globally
   useEffect(() => {
+    document.documentElement.lang = settings.language;
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
     document.documentElement.dataset.themeMode = activePage.theme.mode;
-  }, [activePage.theme.mode]);
+  }, [settings.language, isRtl, activePage.theme.mode]);
 
   const goToIndex = useCallback(
     (index: number) => {
@@ -119,9 +143,15 @@ export default function App() {
     [workspace.pages],
   );
 
-  // Keyboard navigation between pages when no input or modal is focused
+  // Global keyboard shortcuts: Ctrl+K Quick Launcher & Arrow keys page switch
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+        return;
+      }
+
       if (anyModalOpen) return;
       const target = e.target as HTMLElement | null;
       if (
@@ -134,18 +164,28 @@ export default function App() {
         return;
       }
 
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        goToIndex(activeIndex + 1);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        goToIndex(activeIndex - 1);
+      if (isRtl) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToIndex(activeIndex + 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToIndex(activeIndex - 1);
+        }
+      } else {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToIndex(activeIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToIndex(activeIndex - 1);
+        }
       }
     }
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeIndex, anyModalOpen, goToIndex]);
+  }, [activeIndex, anyModalOpen, isRtl, goToIndex]);
 
   // Horizontal trackpad / wheel swipe gesture
   function handleWheel(e: ReactWheelEvent<HTMLDivElement>) {
@@ -154,7 +194,8 @@ export default function App() {
       const now = Date.now();
       if (now - wheelLockRef.current < 420) return;
       wheelLockRef.current = now;
-      if (e.deltaX < 0) {
+      const delta = isRtl ? -e.deltaX : e.deltaX;
+      if (delta > 0) {
         goToIndex(activeIndex + 1);
       } else {
         goToIndex(activeIndex - 1);
@@ -169,9 +210,7 @@ export default function App() {
 
     const target = e.target as HTMLElement | null;
     if (
-      target?.closest(
-        'button, a, input, select, textarea, [data-shortcut-card="true"]',
-      )
+      target?.closest('button, a, input, select, textarea, [data-shortcut-card="true"]')
     ) {
       return;
     }
@@ -214,7 +253,7 @@ export default function App() {
 
     session.lastX = e.clientX;
     session.lastTime = performance.now();
-    setDragOffsetPx(computeRubberBandOffset(deltaX, activeIndex, workspace.pages.length, true));
+    setDragOffsetPx(computeRubberBandOffset(deltaX, activeIndex, workspace.pages.length, isRtl));
   }
 
   function finishPointerSwipe(e: ReactPointerEvent<HTMLDivElement>) {
@@ -233,7 +272,7 @@ export default function App() {
         deltaX,
         velocityX,
         containerWidth: width,
-        isRtl: true,
+        isRtl,
       });
       goToIndex(nextIndex);
     }
@@ -241,6 +280,49 @@ export default function App() {
     swipeSessionRef.current = null;
     setIsDragging(false);
     setDragOffsetPx(0);
+  }
+
+  // Settings & Backup Handlers
+  function handleUpdateSettings(patch: Partial<AppSettings>) {
+    setWorkspace((prev) => updateSettings(prev, patch));
+  }
+
+  function handleExportBackup() {
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    const blob = new Blob([JSON.stringify(workspace, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `os-new-tab-backup-${dateStamp}.json`;
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function handleImportBackup(jsonText: string): boolean {
+    try {
+      const parsed = JSON.parse(jsonText);
+      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.pages) || !parsed.pages.length) {
+        return false;
+      }
+      const next = migrateOrLoadState(jsonText);
+      setWorkspace(next);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function handleResetWorkspace() {
+    setWorkspace(createDefaultWorkspace());
+    setSettingsModalOpen(false);
+  }
+
+  function openShortcutTarget(shortcut: Shortcut) {
+    if (settings.openLinksInNewTab) {
+      window.open(shortcut.url, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = shortcut.url;
+    }
   }
 
   // Page modal handlers
@@ -274,13 +356,11 @@ export default function App() {
     setWorkspace((prev) => reorderPages(prev, fromIndex, toIndex));
   }
 
-  // Theme modal handler (updates only active page)
   function handleSaveTheme(theme: PageTheme) {
     setWorkspace((prev) => updatePage(prev, activePage.id, { theme }));
     setThemeModalOpen(false);
   }
 
-  // Shortcut modal handlers
   function openAddShortcut(pageId: string) {
     setShortcutModalState({ open: true, sourcePageId: pageId, editing: null });
   }
@@ -329,12 +409,15 @@ export default function App() {
     ? workspace.pages.findIndex((p) => p.id === editingPage.id)
     : -1;
 
+  const trackOffsetPercent = isRtl ? activeIndex * 100 : -activeIndex * 100;
+
   return (
     <div
       data-active-page-id={activePage.id}
       data-active-page-index={activeIndex}
       data-active-theme={activePage.theme.presetId}
       data-theme-mode={activePage.theme.mode}
+      data-language={settings.language}
       className="relative w-screen h-screen overflow-hidden select-none"
     >
       {/* Cross-fading Independent Per-Page Background Layers */}
@@ -351,7 +434,6 @@ export default function App() {
                 ...getPageBackgroundStyle(page),
               }}
             >
-              {/* Measured contrast scrim */}
               <div
                 className="absolute inset-0"
                 style={{
@@ -369,13 +451,16 @@ export default function App() {
       <TopBar
         themeMode={activePage.theme.mode}
         accentColor={activePage.theme.accentColor}
+        settings={settings}
         onOpenTheme={() => setThemeModalOpen(true)}
+        onOpenSettings={() => setSettingsModalOpen(true)}
+        onOpenCommandPalette={() => setCommandOpen(true)}
       />
 
-      {/* Full-Viewport Swipeable Pages Track (RTL layout matches Arabic page dock order) */}
+      {/* Full-Viewport Swipeable Pages Track */}
       <main
         ref={viewportRef}
-        dir="rtl"
+        dir={isRtl ? 'rtl' : 'ltr'}
         data-testid="swipe-viewport"
         onWheel={handleWheel}
         onPointerDown={handlePointerDown}
@@ -394,20 +479,22 @@ export default function App() {
               : 'swipe-track-transition transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]'
           }`}
           style={{
-            transform: `translate3d(calc(${activeIndex * 100}% + ${dragOffsetPx}px), 0, 0)`,
+            transform: `translate3d(calc(${trackOffsetPercent}% + ${dragOffsetPx}px), 0, 0)`,
           }}
         >
           {workspace.pages.map((page, idx) => (
             <section
               key={page.id}
-              dir="rtl"
+              dir={isRtl ? 'rtl' : 'ltr'}
               role="tabpanel"
-              aria-label={page.name}
+              aria-label={getLocalizedPageName(page, settings.language)}
               aria-hidden={idx !== activeIndex}
               className="w-full h-full shrink-0 overflow-y-auto os-scroll pt-[96px] sm:pt-[118px] pb-[124px] px-4 sm:px-10 cursor-auto"
             >
               <ShortcutsGrid
                 page={page}
+                language={settings.language}
+                openLinksInNewTab={settings.openLinksInNewTab}
                 onAddShortcut={openAddShortcut}
                 onEditShortcut={openEditShortcut}
                 onDeleteShortcut={(pageId, shortcutId) =>
@@ -422,7 +509,6 @@ export default function App() {
         </div>
       </main>
 
-      {/* Subtle storage quota warning if user uploads huge image */}
       {storageWarning && (
         <div
           role="status"
@@ -436,6 +522,7 @@ export default function App() {
       <BottomDock
         pages={workspace.pages}
         activeIndex={activeIndex}
+        language={settings.language}
         themeMode={activePage.theme.mode}
         accentColor={activePage.theme.accentColor}
         onSelectPage={(pageId) =>
@@ -449,12 +536,52 @@ export default function App() {
         onNextPage={() => goToIndex(activeIndex + 1)}
       />
 
+      {/* Settings Modal */}
+      <SettingsModal
+        open={settingsModalOpen}
+        settings={settings}
+        themeMode={activePage.theme.mode}
+        accentColor={activePage.theme.accentColor}
+        onClose={() => setSettingsModalOpen(false)}
+        onUpdateSettings={handleUpdateSettings}
+        onExportBackup={handleExportBackup}
+        onImportBackup={handleImportBackup}
+        onResetAll={handleResetWorkspace}
+      />
+
+      {/* Ctrl+K Quick Launcher */}
+      <CommandPalette
+        open={commandOpen}
+        pages={workspace.pages}
+        settings={settings}
+        themeMode={activePage.theme.mode}
+        accentColor={activePage.theme.accentColor}
+        onClose={() => setCommandOpen(false)}
+        onSelectPage={(pageId) =>
+          setWorkspace((prev) =>
+            prev.activePageId === pageId ? prev : { ...prev, activePageId: pageId },
+          )
+        }
+        onOpenShortcut={openShortcutTarget}
+        onAddPage={openAddPageModal}
+        onAddSite={() => openAddShortcut(activePage.id)}
+        onOpenTheme={() => setThemeModalOpen(true)}
+        onOpenSettings={() => setSettingsModalOpen(true)}
+        onToggleLanguage={() =>
+          handleUpdateSettings({ language: settings.language === 'ar' ? 'en' : 'ar' })
+        }
+        onToggleLinkMode={() =>
+          handleUpdateSettings({ openLinksInNewTab: !settings.openLinksInNewTab })
+        }
+      />
+
       {/* Add / Edit Page Modal */}
       <PageModal
         open={pageModalOpen}
         editingPage={editingPage}
         pageIndex={editingPageIndex}
         pageCount={workspace.pages.length}
+        language={settings.language}
         activeThemeMode={activePage.theme.mode}
         onClose={() => {
           setPageModalOpen(false);
@@ -469,6 +596,7 @@ export default function App() {
       <ThemeModal
         open={themeModalOpen}
         page={activePage}
+        language={settings.language}
         onClose={() => setThemeModalOpen(false)}
         onSave={handleSaveTheme}
       />
@@ -479,6 +607,7 @@ export default function App() {
         pages={workspace.pages}
         sourcePageId={shortcutModalState.sourcePageId || activePage.id}
         editingShortcut={shortcutModalState.editing}
+        language={settings.language}
         themeMode={activePage.theme.mode}
         accentColor={activePage.theme.accentColor}
         onClose={() => setShortcutModalState({ open: false, sourcePageId: '', editing: null })}

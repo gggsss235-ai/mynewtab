@@ -14,7 +14,9 @@ import {
   parseSearchTarget,
   reorderPages,
   reorderShortcuts,
+  searchWorkspaceItems,
   updatePage,
+  updateSettings,
   updateShortcut,
 } from './workspaceLogic';
 
@@ -197,4 +199,24 @@ test('migrateOrLoadState migrates legacy OS New Tab shortcuts and background cle
   assert.equal(migrated.pages[0].shortcuts[0].title, 'Legacy Site');
   assert.equal(migrated.pages[0].theme.customBgImage, 'https://example.org/bg.jpg');
   assert.equal(migrated.pages.length, 3);
+  assert.equal(migrated.settings.openLinksInNewTab, false);
+  assert.equal(migrated.settings.language, 'ar');
+});
+
+test('updateSettings changes link mode and language independently', () => {
+  const initial = createDefaultWorkspace();
+  const next = updateSettings(initial, { language: 'en', openLinksInNewTab: true, clock24Hour: true });
+  assert.equal(next.settings.language, 'en');
+  assert.equal(next.settings.openLinksInNewTab, true);
+  assert.equal(next.settings.clock24Hour, true);
+  assert.equal(next.settings.showQuickLinks, true);
+  assert.equal(initial.settings.openLinksInNewTab, false);
+});
+
+test('searchWorkspaceItems filters across all pages and shortcuts', () => {
+  const state = createDefaultWorkspace();
+  const res = searchWorkspaceItems(state.pages, 'github');
+  assert.equal(res.shortcuts.length, 1);
+  assert.equal(res.shortcuts[0].shortcut.title, 'GitHub');
+  assert.equal(res.shortcuts[0].page.id, 'page_work');
 });
