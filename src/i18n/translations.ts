@@ -129,6 +129,19 @@ export interface TranslationDict {
   iconLabels: Record<string, string>;
   storageFullWarning: string;
   defaultPageNames: Record<string, string>;
+  // PWA & Offline
+  pwaSectionTitle: string;
+  pwaReadyHint: string;
+  pwaGuideHint: string;
+  pwaInstallBtn: string;
+  pwaInstallShort: string;
+  pwaHowToBtn: string;
+  pwaAndroidTitle: string;
+  pwaAndroidSteps: string;
+  pwaIosTitle: string;
+  pwaIosStep1: string;
+  pwaIosStep2: string;
+  offlineBanner: string;
 }
 
 const AR: TranslationDict = {
@@ -293,6 +306,18 @@ const AR: TranslationDict = {
     page_work: 'العمل',
     page_social: 'التواصل',
   },
+  pwaSectionTitle: 'تثبيت التطبيق على الهاتف أو الحاسوب',
+  pwaReadyHint: 'أضف OS New Tab إلى الشاشة الرئيسية ليفتح كتطبيق مستقل بدون شريط المتصفح.',
+  pwaGuideHint: 'يمكنك تثبيته كتطبيق على Android أو iPhone للوصول السريع دون اتصال.',
+  pwaInstallBtn: 'تثبيت التطبيق',
+  pwaInstallShort: 'تثبيت',
+  pwaHowToBtn: 'طريقة التثبيت',
+  pwaAndroidTitle: 'Android (Chrome)',
+  pwaAndroidSteps: 'اضغط قائمة المتصفح (⋮) ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».',
+  pwaIosTitle: 'iPhone / iPad (Safari)',
+  pwaIosStep1: '1. اضغط زر المشاركة (Share) في شريط Safari.',
+  pwaIosStep2: '2. اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).',
+  offlineBanner: 'وضع بدون إنترنت — يتم عرض بياناتك المحفوظة.',
 };
 
 const EN: TranslationDict = {
@@ -456,6 +481,18 @@ const EN: TranslationDict = {
     page_work: 'Work',
     page_social: 'Social',
   },
+  pwaSectionTitle: 'Install as App (Phone & Desktop)',
+  pwaReadyHint: 'Add OS New Tab to your home screen to launch it fullscreen without browser chrome.',
+  pwaGuideHint: 'Install on Android or iPhone for one-tap access and offline support.',
+  pwaInstallBtn: 'Install App',
+  pwaInstallShort: 'Install',
+  pwaHowToBtn: 'How to install',
+  pwaAndroidTitle: 'Android (Chrome)',
+  pwaAndroidSteps: 'Tap the browser menu (⋮), then choose "Add to Home screen" or "Install app".',
+  pwaIosTitle: 'iPhone / iPad (Safari)',
+  pwaIosStep1: '1. Tap the Share button in the Safari toolbar.',
+  pwaIosStep2: '2. Scroll down and tap "Add to Home Screen".',
+  offlineBanner: 'Offline mode — showing your saved workspace.',
 };
 
 export function getTranslations(language: Language): TranslationDict {

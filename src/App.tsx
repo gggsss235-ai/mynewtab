@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from 'react';
 import { BottomDock } from './components/BottomDock';
 import { CommandPalette } from './components/CommandPalette';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PageModal } from './components/PageModal';
 import { SettingsModal } from './components/SettingsModal';
 import { ShortcutModal } from './components/ShortcutModal';
@@ -517,6 +518,8 @@ export default function App() {
           {storageWarning}
         </div>
       )}
+
+      <OfflineIndicator language={settings.language} />
 
       {/* Floating Bottom Page Dock */}
       <BottomDock

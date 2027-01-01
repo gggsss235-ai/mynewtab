@@ -3,6 +3,7 @@ import { Download, RotateCcw, Upload, X } from 'lucide-react';
 import type { ChangeEvent } from 'react';
 import { getTranslations } from '../i18n/translations';
 import type { AppSettings, ThemeMode } from '../types';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface SettingsModalProps {
   open: boolean;
@@ -233,6 +234,23 @@ export function SettingsModal({
               </button>
             </div>
           </div>
+
+          {/* Install App (PWA — hidden inside Chrome extension & standalone mode) */}
+          {typeof window !== 'undefined' &&
+            window.location.protocol !== 'chrome-extension:' &&
+            !(
+              window.matchMedia?.('(display-mode: standalone)').matches ||
+              (window.navigator as unknown as { standalone?: boolean }).standalone === true
+            ) && (
+              <div className={`pt-4 border-t ${dividerClass}`}>
+                <PWAInstallButton
+                  language={settings.language}
+                  themeMode={themeMode}
+                  accentColor={accentColor}
+                  variant="settings"
+                />
+              </div>
+            )}
 
           {/* Backup & Restore */}
           <div className={`pt-4 border-t ${dividerClass} space-y-3`}>

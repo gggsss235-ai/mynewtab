@@ -4,6 +4,7 @@ import type { FormEvent } from 'react';
 import { getTranslations } from '../i18n/translations';
 import type { AppSettings, ThemeMode } from '../types';
 import { parseSearchTarget } from '../utils/workspaceLogic';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface TopBarProps {
   themeMode: ThemeMode;
@@ -170,8 +171,15 @@ export function TopBar({
         </form>
       </div>
 
-      {/* Zone 3: Theme, Settings & Optional Quick Links */}
+      {/* Zone 3: Install App (PWA), Theme, Settings & Optional Quick Links */}
       <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <PWAInstallButton
+          language={settings.language}
+          themeMode={themeMode}
+          accentColor={accentColor}
+          variant="compact"
+        />
+
         <button
           type="button"
           onClick={onOpenTheme}

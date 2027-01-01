@@ -1,0 +1,26 @@
+OS New Tab v2.1.0 — Android / iPhone (PWA App)
+===============================================
+
+BEST & EASIEST METHOD (Recommended):
+Open the hosted GitHub Pages / HTTPS URL of this app directly on your phone:
+  - Android (Chrome): Tap menu (⋮) -> "Install app" or "Add to Home screen".
+    (Or tap Settings -> Install App inside OS New Tab.)
+  - iPhone / iPad (Safari): Tap Share -> "Add to Home Screen".
+
+HOSTING THIS FOLDER YOURSELF:
+Upload the contents of this folder to any free static HTTPS host
+(GitHub Pages, Netlify Drop, Cloudflare Pages, or Vercel).
+Note: Chrome/Safari require HTTPS (or localhost) to install a PWA icon and
+enable offline caching — opening index.html directly via file:// will NOT work.
+
+-------------------------------------------------------------------------------
+
+أسهل وأفضل طريقة للتثبيت على الهاتف (موصى بها):
+افتح رابط الموقع المباشر عبر GitHub Pages أو أي استضافة HTTPS من هاتفك:
+  - Android (Chrome): اضغط القائمة (⋮) <- "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".
+    (أو من داخل التطبيق: الإعدادات <- تثبيت التطبيق.)
+  - iPhone / iPad (Safari): اضغط زر المشاركة <- "إضافة إلى الشاشة الرئيسية".
+
+يمكنك أيضاً رفع محتويات هذا المجلد مباشرة على أي استضافة مجانية مثل:
+GitHub Pages أو Netlify Drop أو Cloudflare Pages أو Vercel.
+ملاحظة: يتطلب تثبيت التطبيق (PWA) فتحه عبر HTTPS أو localhost وليس كملف محلي file://.
