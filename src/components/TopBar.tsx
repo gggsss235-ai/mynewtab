@@ -97,7 +97,7 @@ export function TopBar({
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-30 h-[72px] px-3 sm:px-7 flex items-center justify-between gap-2 sm:gap-5 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-30 min-h-[72px] pt-[env(safe-area-inset-top)] px-3 sm:px-7 flex items-center justify-between gap-2 sm:gap-5 pointer-events-none">
       {/* Zone 1: Live Clock & Date */}
       <div className="pointer-events-auto hidden md:flex items-center shrink-0">
         <div dir="ltr" className={`backdrop-blur-xl border rounded-xl px-4 py-2 ${glassClass}`}>
@@ -112,14 +112,14 @@ export function TopBar({
         <form
           onSubmit={handleSearchSubmit}
           role="search"
-          className={`flex items-center backdrop-blur-xl border rounded-full py-1.5 ps-3.5 sm:ps-4 pe-1.5 sm:pe-2 transition-all duration-200 ${glassClass} focus-within:ring-2`}
+          className={`flex items-center backdrop-blur-xl border rounded-full py-1.5 ps-3 sm:ps-4 pe-1.5 sm:pe-2 transition-all duration-200 ${glassClass} focus-within:ring-2`}
           style={{
             ['--tw-ring-color' as string]: `${accentColor}66`,
           }}
         >
           <Search
-            size={18}
-            className={`shrink-0 me-2.5 ${isLight ? 'text-slate-500' : 'text-white/70'}`}
+            size={17}
+            className={`shrink-0 me-2 sm:me-2.5 ${isLight ? 'text-slate-500' : 'text-white/70'}`}
             aria-hidden="true"
           />
           <input
@@ -133,7 +133,7 @@ export function TopBar({
             placeholder={aiHint ? t.searchAiHint : t.searchPlaceholder}
             aria-label={t.searchAria}
             autoComplete="off"
-            className={`w-full min-w-0 bg-transparent border-none outline-none text-[14px] sm:text-[15px] ${
+            className={`w-full min-w-0 bg-transparent border-none outline-none text-[13px] sm:text-[15px] truncate ${
               isLight
                 ? 'text-slate-900 placeholder:text-slate-500'
                 : 'text-white placeholder:text-white/60'
@@ -159,13 +159,13 @@ export function TopBar({
             onClick={handleAiSearch}
             title={t.aiSearchTitle}
             aria-label={t.aiSearchTitle}
-            className={`ms-1 shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-95 focus-visible:outline-none focus-visible:ring-2 ${
+            className={`ms-1 shrink-0 inline-flex items-center gap-1 rounded-full border px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-95 focus-visible:outline-none focus-visible:ring-2 ${
               isLight
                 ? 'bg-slate-900/6 border-slate-900/12 text-slate-800 hover:bg-slate-900/12'
                 : 'bg-white/10 border-white/18 text-white hover:bg-white/20'
             }`}
           >
-            <Sparkles size={14} style={{ color: accentColor }} aria-hidden="true" />
+            <Sparkles size={13} style={{ color: accentColor }} aria-hidden="true" />
             <span>AI</span>
           </button>
         </form>

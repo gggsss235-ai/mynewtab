@@ -599,7 +599,7 @@ export default function App() {
       data-active-theme={activePage.theme.presetId}
       data-theme-mode={activePage.theme.mode}
       data-language={settings.language}
-      className="relative w-screen h-screen overflow-hidden select-none"
+      className="relative w-screen h-dvh overflow-hidden select-none"
     >
       {/* Cross-fading Independent Per-Page Background Layers */}
       <div className="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true">
@@ -677,7 +677,7 @@ export default function App() {
               role="tabpanel"
               aria-label={getLocalizedPageName(page, settings.language)}
               aria-hidden={idx !== activeIndex}
-              className="w-full h-full shrink-0 overflow-y-auto overflow-x-hidden touch-pan-y os-scroll pt-[96px] sm:pt-[118px] pb-[124px] px-4 sm:px-10 cursor-auto"
+              className="w-full h-full shrink-0 overflow-y-auto overflow-x-hidden touch-pan-y os-scroll pt-[calc(88px+env(safe-area-inset-top))] sm:pt-[118px] pb-[calc(140px+env(safe-area-inset-bottom))] px-4 sm:px-10 cursor-auto"
             >
               <ShortcutsGrid
                 page={page}

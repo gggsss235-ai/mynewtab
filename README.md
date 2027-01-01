@@ -17,7 +17,7 @@
     <img src="https://img.shields.io/badge/Live%20Web%20%26%20Mobile%20App-Open%20Now-34d399?style=for-the-badge&labelColor=13221c" alt="Open Live Mobile & Web App" />
   </a>
   <a href="https://github.com/gggsss235-ai/mynewtab/releases">
-    <img src="https://img.shields.io/badge/Desktop%20Extension-v2.1.0%20ZIP-e6a972?style=for-the-badge&labelColor=241c1a" alt="Download Chrome Extension" />
+    <img src="https://img.shields.io/badge/Desktop%20Extension-v2.1.1%20ZIP-e6a972?style=for-the-badge&labelColor=241c1a" alt="Download Chrome Extension" />
   </a>
 </p>
 
@@ -83,7 +83,7 @@ Only the **desktop Chrome Extension** is packaged in **Releases**:
    ```
 3. Enable **Developer mode** (top-right toggle).
 4. Click **Load unpacked** and select the extracted folder.
-5. Open a new tab — **OS New Tab v2.1.0** is ready!
+5. Open a new tab — **OS New Tab v2.1.1** is ready!
 
 ### خطوات التثبيت على الكمبيوتر
 1. حمّل ملف `chrome-extension-v2_windows.zip` من قسم **[Releases](https://github.com/gggsss235-ai/mynewtab/releases)** أو مجلد `releases/` وفك الضغط عنه.
@@ -146,7 +146,7 @@ npm run package:releases
 
 ```text
 ├── .github/workflows/     # Auto-deploy live PWA (Pages) & Desktop Release ZIP
-├── chrome-extension-v2/   # Ready-to-load Chrome MV3 extension (v2.1.0)
+├── chrome-extension-v2/   # Ready-to-load Chrome MV3 extension (v2.1.1)
 ├── pwa-app/               # Built web/mobile PWA deployed to GitHub Pages
 ├── releases/              # Desktop Chrome Extension ZIP (chrome-extension-v2_windows.zip)
 ├── scripts/               # Dual-target build & validation script
