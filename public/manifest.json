@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "OS New Tab",
+  "version": "2.0.0",
+  "description": "Modern multi-page new tab workspace with smooth swipe navigation, custom page icons, independent per-page themes, Google search, and AI search.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": []
+}
