@@ -36,7 +36,7 @@
 
 ## ✨ Features / المميزات
 
-| Feature | الوصف |
+| Feature | Description |
 | :--- | :--- |
 | **Multi-Page Workspaces** | Create unlimited named pages (Home, Work, Social, Gaming…) with a floating bottom navigation dock. |
 | **Smooth Swipe Navigation** | Switch pages smoothly via touch swipe, mouse drag, horizontal trackpad scroll, or arrow keys. |
