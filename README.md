@@ -23,8 +23,6 @@
 
 
 
-[Live Mobile App](https://gggsss235-ai.github.io/mynewtab/) • [Desktop Extension](#-desktop-chrome-extension-release) • [Screenshots](#-screenshots--لقطات-الشاشة) • [Development](#-development--التطوير-المحلي)
-
 </div>
 
 ---
