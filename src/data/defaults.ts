@@ -15,14 +15,14 @@ export const DEFAULT_SETTINGS: AppSettings = {
 
 export const ORIGINAL_DEFAULT_SHORTCUTS: Shortcut[] = [
   { id: 'sc_1', title: 'YouTube', url: 'https://www.youtube.com', customIcon: '', bgColor: '#3f2723' },
-  { id: 'sc_2', title: 'Udemy', url: 'https://www.udemy.com', customIcon: '', bgColor: '#3e2723' },
-  { id: 'sc_3', title: 'Google', url: 'https://www.google.com', customIcon: '', bgColor: '#3b2b27' },
-  { id: 'sc_4', title: 'YGOPRODeck', url: 'https://ygoprodeck.com', customIcon: '', bgColor: '#2e211e' },
-  { id: 'sc_5', title: 'FileCR', url: 'https://filecr.com', customIcon: '', bgColor: '#2b262d' },
-  { id: 'sc_6', title: 'Gemini', url: 'https://gemini.google.com', customIcon: '', bgColor: '#222c38' },
-  { id: 'sc_7', title: 'Claude AI', url: 'https://claude.ai', customIcon: '', bgColor: '#442b23' },
-  { id: 'sc_8', title: 'Learn Coding', url: 'https://www.freecodecamp.org', customIcon: '', bgColor: '#212e2b' },
-  { id: 'sc_9', title: 'Mod', url: 'https://www.nexusmods.com', customIcon: '', bgColor: '#3e3226' },
+  { id: 'sc_2', title: 'Google', url: 'https://www.google.com', customIcon: '', bgColor: '#3b2b27' },
+  { id: 'sc_3', title: 'Udemy', url: 'https://www.udemy.com', customIcon: '', bgColor: '#3e2723' },
+  { id: 'sc_4', title: 'Wikipedia', url: 'https://www.wikipedia.org', customIcon: '', bgColor: '#2f2928' },
+  { id: 'sc_5', title: 'Translate', url: 'https://translate.google.com', customIcon: '', bgColor: '#243040' },
+  { id: 'sc_6', title: 'Maps', url: 'https://maps.google.com', customIcon: '', bgColor: '#23332d' },
+  { id: 'sc_7', title: 'Gemini', url: 'https://gemini.google.com', customIcon: '', bgColor: '#222c38' },
+  { id: 'sc_8', title: 'ChatGPT', url: 'https://chatgpt.com', customIcon: '', bgColor: '#212e2b' },
+  { id: 'sc_9', title: 'Netflix', url: 'https://www.netflix.com', customIcon: '', bgColor: '#3a1f21' },
 ];
 
 export const WORK_DEFAULT_SHORTCUTS: Shortcut[] = [

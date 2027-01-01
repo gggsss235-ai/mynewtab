@@ -49,19 +49,19 @@
 <div align="center">
 
 ### Default Home — Espresso Warm (Arabic RTL)
-<img src="docs/preview-home.png" alt="OS New Tab Home - Espresso Warm Arabic RTL" width="92%" />
+<img src="docs/screen-home.png" alt="OS New Tab Home - Espresso Warm Arabic RTL" width="92%" />
 
 ### Work Page — Slate Ocean (English LTR)
 <img src="docs/preview-work-en.png" alt="OS New Tab Work - Slate Ocean English LTR" width="92%" />
 
 ### Quick Launcher (`Ctrl+K` / `⌘+K`)
-<img src="docs/preview-command-palette.png" alt="OS New Tab Quick Launcher Command Palette" width="92%" />
+<img src="docs/screen-command-palette.png" alt="OS New Tab Quick Launcher Command Palette" width="92%" />
 
 ### Light Theme — Cloud Daylight
 <img src="docs/preview-light.png" alt="OS New Tab Light Theme Cloud Daylight" width="92%" />
 
 ### Mobile Responsive View
-<img src="docs/preview-mobile.png" alt="OS New Tab Mobile View" width="280" />
+<img src="docs/screen-mobile.png" alt="OS New Tab Mobile View" width="280" />
 
 </div>
 
